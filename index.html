@@ -212,6 +212,7 @@ tr:last-child td{border-bottom:0}
       <button data-v="init">Initiation Form</button>
       <button data-v="quote">Quotation</button>
       <button data-v="plan">Schedule</button>
+      <button data-v="reports">Reports</button>
       <button data-v="users" id="navUsers" class="hide">Users</button>
       <button data-v="activity" id="navActivity" class="hide">Activity</button>
     </nav>
@@ -363,6 +364,7 @@ const TITLES={
   init:['New Project Initiation Form','DocuMan & ERP project onboarding — fill, save, print as A4'],
   quote:['Quotation','Quotation with scope matrix — fill, save, print as A4'],
   plan:['Schedule','Timeline and budget position for every project'],
+  reports:['Reports','Portfolio and per-project reports — print or download'],
   users:['Users','Accounts, roles and project access'],
   activity:['Activity','Who changed what, newest first']
 };
@@ -379,7 +381,7 @@ function render(){
     expenses:'<button class="btn sm" onclick="openExpense()">+ Add expense</button>'
   }[v]||'');
   $('#viewActions').innerHTML=actions;
-  $('#view').innerHTML=({dash:viewDash,projects:viewProjects,billing:viewBilling,budget:viewBudget,invoices:viewInvoices,receipts:viewReceipts,expenses:viewExpenses,md:viewMD,init:viewInit,quote:viewQuote,plan:viewPlan,users:viewUsers,activity:viewActivity})[v]();
+  $('#view').innerHTML=({dash:viewDash,projects:viewProjects,billing:viewBilling,budget:viewBudget,invoices:viewInvoices,receipts:viewReceipts,expenses:viewExpenses,md:viewMD,init:viewInit,quote:viewQuote,plan:viewPlan,reports:viewReports,users:viewUsers,activity:viewActivity})[v]();
 }
 
 /* ---------- users & roles ---------- */
@@ -590,6 +592,136 @@ async function cycleMs(id){
   const m=state.milestones.find(x=>x.id===id);if(!m)return;
   const next={billed:'pending',pending:'not_started',not_started:'billed'}[m.status]||'not_started';
   try{await api('billing_milestones?id=eq.'+id,{method:'PATCH',body:{status:next}});await loadAll();openProjectBilling(m.project_id);render();}catch(e){alert(e.message);}
+}
+
+/* ---------- reports ---------- */
+function reportRows(p){
+  const b=billingOf(p.id);
+  const bg=budgetOf(p.id);
+  const inv=state.invoices.filter(i=>i.project_id===p.id);
+  const rec=state.receipts.filter(r=>r.project_id===p.id);
+  const exp=state.expenses.filter(e=>e.project_id===p.id);
+  const bud=state.budget.filter(x=>x.project_id===p.id);
+  const invoiced=inv.reduce((s,i)=>s+Number(i.amount||0)+Number(i.tax||0),0);
+  const received=rec.reduce((s,r)=>s+Number(r.amount||0),0);
+  const spend=exp.reduce((s,e)=>s+Number(e.amount||0)+Number(e.tax||0),0)+bud.reduce((s,x)=>s+Number(x.actual_cost||0),0);
+  return {p,b,bg,inv,rec,exp,bud,invoiced,received,spend,outstanding:invoiced-received};
+}
+function csvEscape(v){
+  const s=String(v??'');
+  return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;
+}
+function downloadCsv(name,rows){
+  const csv=rows.map(r=>r.map(csvEscape).join(',')).join('\r\n');
+  const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);
+}
+function exportPortfolioCsv(){
+  const rows=[['Project','Client','Lead','Status','Contract value','Approved budget','Actual spend','Budget used %','Billed %','To claim %','Invoiced','Received','Outstanding']];
+  state.projects.forEach(p=>{
+    const r=reportRows(p);
+    rows.push([p.name,p.client||'',p.project_lead||'',p.status||'',Number(p.contract_value||0),r.bg.approved,r.spend,r.bg.used==null?'':r.bg.used,r.b.total?r.b.billed:'',r.b.total?r.b.left:'',r.invoiced,r.received,r.outstanding]);
+  });
+  downloadCsv('ate-portfolio-'+today()+'.csv',rows);
+}
+function exportProjectCsv(id){
+  const p=state.projects.find(x=>x.id===id);if(!p)return;
+  const r=reportRows(p);
+  const rows=[['Project',p.name],['Client',p.client||''],['Lead',p.project_lead||''],['Status',p.status||''],
+    ['Contract value',Number(p.contract_value||0)],['Approved budget',r.bg.approved],['Actual spend',r.spend],
+    ['Budget used %',r.bg.used==null?'':r.bg.used],['Billed %',r.b.total?r.b.billed:''],['To claim %',r.b.total?r.b.left:''],
+    ['Invoiced',r.invoiced],['Received',r.received],['Outstanding',r.outstanding],[],
+    ['Invoices'],['Invoice number','Date','Milestone','Amount','Tax','Status'],
+    ...r.inv.map(i=>[i.invoice_number||'',i.invoice_date||'',i.milestone||'',Number(i.amount||0),Number(i.tax||0),i.status||'']),[],
+    ['Receipts'],['Date','Reference','Mode','Amount'],
+    ...r.rec.map(x=>[x.receipt_date||'',x.reference||'',x.mode||'',Number(x.amount||0)]),[],
+    ['Expenses'],['Date','Category','Description','Vendor','Amount','Tax','Status'],
+    ...r.exp.map(e=>[e.expense_date||'',e.category||'',e.description||'',e.vendor||'',Number(e.amount||0),Number(e.tax||0),e.approval_status||''])];
+  downloadCsv('ate-'+p.name.replace(/[^a-z0-9]+/gi,'-').toLowerCase()+'-'+today()+'.csv',rows);
+}
+function printReport(id){
+  const p=state.projects.find(x=>x.id===id);if(!p)return;
+  const r=reportRows(p);
+  const invRows=r.inv.map(i=>`<tr><td>${esc(i.invoice_number||'')}</td><td>${esc(i.invoice_date||'')}</td><td>${esc(i.milestone||'')}</td><td class="num">${money(i.amount)}</td><td class="num">${money(i.tax)}</td><td>${esc(i.status||'')}</td></tr>`).join('')||'<tr><td colspan="6">No invoices.</td></tr>';
+  const recRows=r.rec.map(x=>`<tr><td>${esc(x.receipt_date||'')}</td><td>${esc(x.reference||'')}</td><td>${esc(x.mode||'')}</td><td class="num">${money(x.amount)}</td></tr>`).join('')||'<tr><td colspan="4">No receipts.</td></tr>';
+  const expRows=r.exp.map(e=>`<tr><td>${esc(e.expense_date||'')}</td><td>${esc(e.category||'')}</td><td>${esc(e.description||'')}</td><td>${esc(e.vendor||'')}</td><td class="num">${money(Number(e.amount||0)+Number(e.tax||0))}</td></tr>`).join('')||'<tr><td colspan="5">No expenses.</td></tr>';
+  const w=window.open('','_blank');
+  w.document.write(`<!doctype html><html><head><title>ATE — ${esc(p.name)} — Project Report</title><style>
+    @page{size:A4 portrait;margin:12mm}
+    body{font-family:'Segoe UI',Arial,sans-serif;font-size:11.5px;color:#2B2F33;margin:0;padding:16px;background:#fff}
+    .head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #1F7A4D;padding-bottom:10px;margin-bottom:12px}
+    .head h1{margin:0;font-size:18px;color:#0D1B2A}.head small{color:#5A6470;display:block;margin-top:2px}
+    .meta{font-size:11px;text-align:right}
+    .st{background:#F2F5F8;border-left:4px solid #1F7A4D;color:#0D1B2A;font-weight:700;font-size:11.5px;padding:4px 8px;margin:12px 0 6px;text-transform:uppercase}
+    table{width:100%;border-collapse:collapse;font-size:10.5px;margin-top:4px}
+    th,td{border:1px solid #CBD5E1;padding:5px 7px;text-align:left}
+    th{background:#0D1B2A;color:#fff;font-weight:600;font-size:10px}
+    .num{text-align:right}
+    .kv{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 12px;font-size:11px}
+    .kv div{border:1px solid #CBD5E1;border-radius:5px;padding:6px 8px}
+    .kv b{display:block;font-size:10px;text-transform:uppercase;color:#5A6470;font-weight:600}
+    .kv span{font-size:13px;color:#0D1B2A;font-weight:600}
+  </style></head><body>
+  <div class="head"><div><h1>AIR TREATMENT ENGINEERING</h1><small>Project Report · ${esc(p.name)}</small></div>
+  <div class="meta"><b>${esc(p.project_code||'')}</b><br>${today()}</div></div>
+  <div class="kv">
+    <div><b>Client</b><span>${esc(p.client||'—')}</span></div>
+    <div><b>Project lead</b><span>${esc(p.project_lead||'—')}</span></div>
+    <div><b>Status</b><span>${esc(p.status||'—')}</span></div>
+    <div><b>Contract value</b><span>${money(p.contract_value)}</span></div>
+    <div><b>Approved budget</b><span>${money(r.bg.approved)}</span></div>
+    <div><b>Budget used</b><span>${r.bg.used==null?'not set':r.bg.used+'%'}</span></div>
+  </div>
+  <div class="st">Commercial position</div>
+  <table><tbody>
+    <tr><td>Billed</td><td class="num">${r.b.total?pct(r.b.billed):'—'}</td><td>To claim</td><td class="num">${r.b.total?pct(r.b.left):'—'}</td></tr>
+    <tr><td>Invoiced</td><td class="num">${money(r.invoiced)}</td><td>Received</td><td class="num">${money(r.received)}</td></tr>
+    <tr><td>Outstanding</td><td class="num">${money(r.outstanding)}</td><td>Actual spend</td><td class="num">${money(r.spend)}</td></tr>
+  </tbody></table>
+  <div class="st">Invoices</div>
+  <table><thead><tr><th>Number</th><th>Date</th><th>Milestone</th><th class="num">Amount</th><th class="num">Tax</th><th>Status</th></tr></thead><tbody>${invRows}</tbody></table>
+  <div class="st">Receipts</div>
+  <table><thead><tr><th>Date</th><th>Reference</th><th>Mode</th><th class="num">Amount</th></tr></thead><tbody>${recRows}</tbody></table>
+  <div class="st">Expenses</div>
+  <table><thead><tr><th>Date</th><th>Category</th><th>Description</th><th>Vendor</th><th class="num">Total</th></tr></thead><tbody>${expRows}</tbody></table>
+  </body></html>`);
+  w.document.close();w.focus();setTimeout(()=>w.print(),300);
+}
+function viewReports(){
+  const rows=state.projects.map(p=>reportRows(p));
+  const withData=rows.filter(r=>r.invoiced||r.received||r.spend||r.bg.approved);
+  const totInv=rows.reduce((s,r)=>s+r.invoiced,0);
+  const totRec=rows.reduce((s,r)=>s+r.received,0);
+  const totSpend=rows.reduce((s,r)=>s+r.spend,0);
+  const totBudget=rows.reduce((s,r)=>s+r.bg.approved,0);
+  const table=withData.length?`<div class="card" style="margin-bottom:16px"><div style="overflow:auto"><table>
+    <thead><tr><th>Project</th><th class="num">Budget</th><th class="num">Spend</th><th class="num">Used</th><th class="num">Invoiced</th><th class="num">Received</th><th class="num">Outstanding</th><th></th></tr></thead>
+    <tbody>${withData.map(r=>`<tr>
+      <td><b>${esc(r.p.name)}</b></td>
+      <td class="num">${money(r.bg.approved)}</td><td class="num">${money(r.spend)}</td>
+      <td class="num">${r.bg.used==null?'—':r.bg.used+'%'}</td>
+      <td class="num">${money(r.invoiced)}</td><td class="num">${money(r.received)}</td><td class="num">${money(r.outstanding)}</td>
+      <td><button class="btn ghost sm" onclick="printReport(${r.p.id})">Print</button> <button class="btn ghost sm" onclick="exportProjectCsv(${r.p.id})">CSV</button></td>
+    </tr>`).join('')}</tbody></table></div></div>`:'<div class="card" style="margin-bottom:16px"><div class="empty">No project has financial data yet. Add invoices, receipts, expenses or a budget to build a report.</div></div>';
+  return `<div class="kpis six" style="margin-bottom:16px">
+    <div class="kpi"><small>Projects</small><b>${state.projects.length}</b><span>in the ledger</span></div>
+    <div class="kpi"><small>With data</small><b>${withData.length}</b><span>reportable projects</span></div>
+    <div class="kpi"><small>Total budget</small><b>${money(totBudget)}</b><span>approved</span></div>
+    <div class="kpi"><small>Total spend</small><b>${money(totSpend)}</b><span>actual</span></div>
+    <div class="kpi"><small>Invoiced</small><b>${money(totInv)}</b><span>including tax</span></div>
+    <div class="kpi ${totRec?'good':''}"><small>Received</small><b>${money(totRec)}</b><span>receipts booked</span></div>
+  </div>
+  <div class="card" style="margin-bottom:16px">
+    <div class="row" style="justify-content:space-between;align-items:center">
+      <div><h3 style="margin:0">Portfolio report</h3><div style="font-size:11px;color:var(--muted);margin-top:2px">Every project with contract, budget, spend, billing and cash</div></div>
+      <button class="btn sm" onclick="exportPortfolioCsv()">Download CSV</button>
+    </div>
+  </div>
+  ${table}
+  <div class="card"><div class="empty" style="padding:0">Per-project reports include invoices, receipts and expenses. Print opens an A4 sheet you can save as PDF.</div></div>`;
 }
 
 /* ---------- schedule ---------- */
