@@ -1,0 +1,7 @@
+{
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/login", "destination": "/index.html" },
+    { "source": "/((?!index\\.html).*)", "destination": "/index.html" }
+  ]
+}
