@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ATE Finance</title>
+<title>Air Treatment Engineering — Finance</title>
 <style>
 :root{
   --navy:#0D1B2A; --navy2:#1B2D42; --accent:#1F7A4D; --page:#F2F5F8; --surface:#FFFFFF;
@@ -62,8 +62,9 @@ input.i:focus,select.i:focus,textarea.i:focus{border-color:var(--accent);box-sha
 /* ---------- app ---------- */
 #app{min-height:100vh;display:grid;grid-template-columns:236px 1fr}
 aside{background:var(--navy);padding:20px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh;overflow:auto}
-aside .brand{display:flex;align-items:center;gap:10px;padding:4px 8px 18px}
-aside .brand b{font-size:15px;color:#fff}
+aside .brand{display:flex;align-items:center;gap:8px;padding:4px 6px 18px}
+aside .brand img{height:22px;width:auto;display:block}
+aside .brand b{font-size:13px;color:#fff;line-height:1.25;display:block}
 aside .brand small{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#5fd39a}
 nav button{display:flex;align-items:center;gap:10px;width:100%;background:transparent;border:0;color:#b9c6d4;padding:10px 12px;border-radius:9px;cursor:pointer;text-align:left;font-size:13.5px}
 nav button:hover{background:var(--navy2);color:#fff}
@@ -137,7 +138,7 @@ tr:last-child td{border-bottom:0}
 <div id="login">
   <section class="hero">
     <div class="brandrow">
-      <span class="logo">ATE</span>
+      <span class="logo" style="padding:6px 10px;display:inline-flex;align-items:center"><img src="/logo.png" alt="Air Treatment Engineering" style="height:34px;width:auto;display:block"></span>
       <span class="pill">Project Control</span>
     </div>
     <div>
@@ -155,7 +156,7 @@ tr:last-child td{border-bottom:0}
   <section class="loginside">
     <div class="logincard">
       <h2>Welcome back</h2>
-      <p class="sub">Sign in to ATE Finance.</p>
+      <p class="sub">Sign in to Air Treatment Engineering Finance.</p>
       <form id="loginForm" autocomplete="on">
         <label class="f"><span>Email</span>
           <input class="i" id="email" name="email" type="email" required placeholder="you@company.com" autocomplete="username">
@@ -176,7 +177,7 @@ tr:last-child td{border-bottom:0}
 <!-- ============ APP ============ -->
 <div id="app" class="hide">
   <aside>
-    <div class="brand"><span class="logo" style="padding:5px 9px;font-size:12px">ATE</span><div><b>ATE Finance</b><small>Project control</small></div></div>
+    <div class="brand"><span class="logo" style="padding:5px 8px;display:inline-flex;align-items:center"><img src="/logo.png" alt="Air Treatment Engineering" style="height:26px;width:auto;display:block"></span><div><b>Air Treatment Engineering</b><small>Project control</small></div></div>
     <nav id="nav">
       <button data-v="dash" class="on">Dashboard</button>
       <button data-v="projects">Projects</button>
