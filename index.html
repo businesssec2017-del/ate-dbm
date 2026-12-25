@@ -267,11 +267,23 @@ const projName=id=>{const p=state.projects.find(x=>x.id===id);return p?p.name:'â
 const msOf=id=>state.milestones.filter(m=>m.project_id===id).sort((a,b)=>a.seq-b.seq);
 function billingOf(id){
   const ms=msOf(id);
-  const billed=ms.filter(m=>m.status==='billed').reduce((s,m)=>s+Number(m.pct||0),0);
-  const pending=ms.filter(m=>m.status==='pending').reduce((s,m)=>s+Number(m.pct||0),0);
-  const left=ms.filter(m=>m.status==='not_started').reduce((s,m)=>s+Number(m.pct||0),0);
-  const total=ms.reduce((s,m)=>s+Number(m.pct||0),0);
-  return {billed,pending,left,total};
+  const p=state.projects.find(x=>x.id===id)||{};
+  const fromColour={
+    billed:ms.filter(m=>m.status==='billed').reduce((s,m)=>s+Number(m.pct||0),0),
+    pending:ms.filter(m=>m.status==='pending').reduce((s,m)=>s+Number(m.pct||0),0),
+    left:ms.filter(m=>m.status==='not_started').reduce((s,m)=>s+Number(m.pct||0),0),
+    total:ms.reduce((s,m)=>s+Number(m.pct||0),0)
+  };
+  // Project-level percentages come from the workbook: column K = billed %, column L = to be billed %.
+  const k=p.billed_pct==null?null:Number(p.billed_pct);
+  const l=p.to_bill_pct==null?null:Number(p.to_bill_pct);
+  if(k!=null){
+    const billed=k;
+    const left=l!=null?l:Math.max(0,fromColour.total-k);
+    const pending=Math.max(0,fromColour.total-billed-left);
+    return {billed,pending,left,total:fromColour.total||100,source:'K'};
+  }
+  return {...fromColour,source:'colour'};
 }
 function totals(){
   const budget=state.projects.reduce((s,p)=>s+Number(p.approved_budget||0),0);
@@ -311,9 +323,11 @@ function render(){
 function viewDash(){
   const t=totals();
   const all=state.milestones;
-  const billed=all.filter(m=>m.status==='billed').reduce((s,m)=>s+Number(m.pct||0),0);
-  const pending=all.filter(m=>m.status==='pending').reduce((s,m)=>s+Number(m.pct||0),0);
-  const left=all.filter(m=>m.status==='not_started').reduce((s,m)=>s+Number(m.pct||0),0);
+  // Portfolio totals follow the workbook column K (billed %) and column L (to be billed %).
+  const withK=state.projects.filter(p=>p.billed_pct!=null);
+  const billed=withK.reduce((s,p)=>s+Number(p.billed_pct||0),0);
+  const left=withK.reduce((s,p)=>s+Number(p.to_bill_pct||0),0);
+  const pending=Math.max(0,all.reduce((s,m)=>s+Number(m.pct||0),0)-billed-left);
   const total=billed+pending+left||1;
   const list=state.projects.filter(p=>
     (state.status==='All'||p.status===state.status) &&
@@ -342,9 +356,9 @@ function viewDash(){
   }).join('');
   return `<div class="kpis">
     <div class="kpi"><small>Projects</small><b>${state.projects.length}</b><span>In the ledger</span></div>
-    <div class="kpi good"><small>Billed</small><b>${pct(billed/total*100)}</b><span>${all.filter(m=>m.status==='billed').length} milestones claimed</span></div>
-    <div class="kpi warn"><small>Pending</small><b>${pct(pending/total*100)}</b><span>${all.filter(m=>m.status==='pending').length} in progress</span></div>
-    <div class="kpi"><small>To be claimed</small><b>${pct(left/total*100)}</b><span>${all.filter(m=>m.status==='not_started').length} not started</span></div>
+    <div class="kpi good"><small>Billed</small><b>${pct(billed/total*100)}</b><span>Column K, ${withK.length} projects</span></div>
+    <div class="kpi warn"><small>Pending</small><b>${pct(pending/total*100)}</b><span>In progress, to complete</span></div>
+    <div class="kpi"><small>To be claimed</small><b>${pct(left/total*100)}</b><span>Column L, to be billed</span></div>
     <div class="kpi"><small>Invoiced</small><b>${money(t.invoiced)}</b><span>Including tax</span></div>
     <div class="kpi ${t.outstanding>0?'warn':'good'}"><small>Outstanding</small><b>${money(t.outstanding)}</b><span>Invoiced less received</span></div>
   </div>
