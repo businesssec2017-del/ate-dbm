@@ -152,6 +152,18 @@ tr:last-child td{border-bottom:0}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
 @media(max-width:900px){#login{grid-template-columns:1fr}.hero{display:none}#app{grid-template-columns:1fr}aside{flex-direction:row;overflow:auto;height:auto;position:static;padding:10px}aside .brand,aside .who,aside .sp{display:none}nav{display:flex;gap:4px}nav button{white-space:nowrap}main{padding:16px}.grid2,.grid3{grid-template-columns:1fr}}
+/* Phone: the 13-item nav was one 1185px strip inside a 390px viewport, so
+   Reports / Users / Activity sat off-screen behind a sideways swipe. Wrap it
+   into rows so every item is visible without scrolling. */
+@media(max-width:900px){
+  aside{display:block;padding:8px 10px}
+  nav{display:flex;flex-wrap:wrap;gap:4px}
+  nav button{width:auto;flex:0 0 auto;padding:7px 10px;font-size:12px;border-radius:8px}
+  .pcard .row{flex-wrap:nowrap}
+  .pcard .row>div:first-child{min-width:0;flex:1}
+  .pcard h4{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pcard .meta{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
 /* Mobile login: the brand panel is hidden, so show a compact brand header
    above the form instead of dropping the identity entirely. */
 .mobrand{display:none}
