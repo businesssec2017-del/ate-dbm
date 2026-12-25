@@ -456,6 +456,62 @@ function spendByProject(){
   return state.projects.map(p=>({p,actual:budgetOf(p.id).actual}))
     .filter(x=>x.actual>0).sort((a,b)=>b.actual-a.actual);
 }
+function dashboardRows(){
+  return state.projects.map(p=>{
+    const b=billingOf(p.id);
+    const bg=budgetOf(p.id);
+    return {p,b,bg};
+  });
+}
+function exportDashboardCsv(){
+  const rows=[['Project','Client','Lead','Status','Billed %','Pending %','To claim %','Budget approved','Actual spend','Budget used %']];
+  dashboardRows().forEach(({p,b,bg})=>{
+    rows.push([p.name,p.client||'',p.project_lead||'',p.status||'',
+      b.total?b.billed:'',b.total?b.pending:'',b.total?b.left:'',
+      bg.approved,bg.actual,bg.used===null?'':bg.used]);
+  });
+  downloadCsv('ate-dashboard-'+today()+'.csv',rows);
+}
+function printDashboard(){
+  const t=totals();
+  const bt=budgetTotals();
+  const a=avgBudgetUsed();
+  const rows=dashboardRows();
+  const body=rows.map(({p,b,bg})=>`<tr><td>${esc(p.name)}</td><td>${esc(p.client||'')}</td><td>${esc(p.project_lead||'')}</td>
+    <td class="num">${b.total?pct(b.billed):'—'}</td><td class="num">${b.total?pct(b.pending):'—'}</td><td class="num">${b.total?pct(b.left):'—'}</td>
+    <td class="num">${money(bg.approved)}</td><td class="num">${money(bg.actual)}</td><td class="num">${bg.used===null?'—':bg.used+'%'}</td>
+    <td>${esc(p.status||'')}</td></tr>`).join('');
+  const w=window.open('','_blank');
+  w.document.write(`<!doctype html><html><head><title>ATE — Dashboard Report</title><style>
+    @page{size:A4 landscape;margin:12mm}
+    body{font-family:'Segoe UI',Arial,sans-serif;font-size:11px;color:#2B2F33;margin:0;padding:16px;background:#fff}
+    .head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #1F7A4D;padding-bottom:10px;margin-bottom:12px}
+    .head h1{margin:0;font-size:17px;color:#0D1B2A}.head small{color:#5A6470;display:block;margin-top:2px}
+    .kv{display:grid;grid-template-columns:repeat(4,1fr);gap:6px 12px;margin-bottom:12px}
+    .kv div{border:1px solid #CBD5E1;border-radius:5px;padding:6px 8px}
+    .kv b{display:block;font-size:9px;text-transform:uppercase;color:#5A6470;font-weight:600}
+    .kv span{font-size:13px;color:#0D1B2A;font-weight:600}
+    table{width:100%;border-collapse:collapse;font-size:9.5px;margin-top:6px}
+    th,td{border:1px solid #CBD5E1;padding:4px 6px;text-align:left}
+    th{background:#0D1B2A;color:#fff;font-weight:600;font-size:9px}
+    .num{text-align:right}
+  </style></head><body>
+  <div class="head"><div><h1>AIR TREATMENT ENGINEERING</h1><small>Dashboard Report · ${rows.length} projects</small></div>
+  <div style="text-align:right;font-size:11px">${today()}</div></div>
+  <div class="kv">
+    <div><b>Projects</b><span>${state.projects.length}</span></div>
+    <div><b>Invoiced</b><span>${money(t.invoiced)}</span></div>
+    <div><b>Received</b><span>${money(t.received)}</span></div>
+    <div><b>Outstanding</b><span>${money(t.outstanding)}</span></div>
+    <div><b>Budget approved</b><span>${money(bt.approved)}</span></div>
+    <div><b>Actual spend</b><span>${money(bt.actual)}</span></div>
+    <div><b>Budget used</b><span>${bt.used===null?'—':bt.used+'%'}</span></div>
+    <div><b>Avg budget used</b><span>${a.avg===null?'—':a.avg+'% ('+a.n+' of '+a.total+' budgeted)'}</span></div>
+  </div>
+  <table><thead><tr><th>Project</th><th>Client</th><th>Lead</th><th class="num">Billed</th><th class="num">Pending</th><th class="num">To claim</th><th class="num">Budget</th><th class="num">Spend</th><th class="num">Used</th><th>Status</th></tr></thead>
+  <tbody>${body}</tbody></table></body></html>`);
+  w.document.close();w.focus();setTimeout(()=>w.print(),300);
+}
 function viewDash(){
   const t=totals();
   const all=state.milestones;
@@ -496,7 +552,13 @@ function viewDash(){
       </div>
     </div>`;
   }).join('');
-  return `<div class="kpis six">
+  return `<div class="card" style="margin-bottom:16px">
+    <div class="row" style="justify-content:space-between;align-items:center">
+      <div><h3 style="margin:0">Dashboard report</h3><div style="font-size:11px;color:var(--muted);margin-top:2px">Portfolio position · ${state.projects.length} projects</div></div>
+      <div class="row"><button class="btn sm" onclick="exportDashboardCsv()">Download CSV</button><button class="btn ghost sm" onclick="printDashboard()">Print</button></div>
+    </div>
+  </div>
+  <div class="kpis six">
     <div class="kpi"><small>Projects</small><b>${state.projects.length}</b><span>In the ledger</span></div>
     <div class="kpi good"><small>Billed</small><b>${pct(billed/total*100)}</b><span>Col K · ${withK.length} projects</span></div>
     <div class="kpi warn"><small>Pending</small><b>${pct(pending/total*100)}</b><span>In progress</span></div>
