@@ -204,6 +204,7 @@ tr:last-child td{border-bottom:0}
       <button data-v="md">MD Report</button>
       <button data-v="init">Initiation Form</button>
       <button data-v="quote">Quotation</button>
+      <button data-v="plan">Schedule</button>
       <button data-v="users" id="navUsers" class="hide">Users</button>
       <button data-v="activity" id="navActivity" class="hide">Activity</button>
     </nav>
@@ -354,6 +355,7 @@ const TITLES={
   md:['MD Report','KPSR Sir requirements — weekly money collection report'],
   init:['New Project Initiation Form','DocuMan & ERP project onboarding — fill, save, print as A4'],
   quote:['Quotation','Quotation with scope matrix — fill, save, print as A4'],
+  plan:['Schedule','Timeline and budget position for every project'],
   users:['Users','Accounts, roles and project access'],
   activity:['Activity','Who changed what, newest first']
 };
@@ -370,7 +372,7 @@ function render(){
     expenses:'<button class="btn sm" onclick="openExpense()">+ Add expense</button>'
   }[v]||'');
   $('#viewActions').innerHTML=actions;
-  $('#view').innerHTML=({dash:viewDash,projects:viewProjects,billing:viewBilling,budget:viewBudget,invoices:viewInvoices,receipts:viewReceipts,expenses:viewExpenses,md:viewMD,init:viewInit,quote:viewQuote,users:viewUsers,activity:viewActivity})[v]();
+  $('#view').innerHTML=({dash:viewDash,projects:viewProjects,billing:viewBilling,budget:viewBudget,invoices:viewInvoices,receipts:viewReceipts,expenses:viewExpenses,md:viewMD,init:viewInit,quote:viewQuote,plan:viewPlan,users:viewUsers,activity:viewActivity})[v]();
 }
 
 /* ---------- users & roles ---------- */
@@ -554,6 +556,59 @@ async function cycleMs(id){
   const m=state.milestones.find(x=>x.id===id);if(!m)return;
   const next={billed:'pending',pending:'not_started',not_started:'billed'}[m.status]||'not_started';
   try{await api('billing_milestones?id=eq.'+id,{method:'PATCH',body:{status:next}});await loadAll();openProjectBilling(m.project_id);render();}catch(e){alert(e.message);}
+}
+
+/* ---------- schedule ---------- */
+function daysBetween(a,b){
+  const s=Date.parse(a),e=Date.parse(b);
+  if(Number.isNaN(s)||Number.isNaN(e))return null;
+  return Math.round((e-s)/86400000);
+}
+function planOf(p){
+  const today=today();
+  const total=daysBetween(p.start_date,p.target_date);
+  const elapsed=daysBetween(p.start_date,today);
+  const remaining=total!==null&&elapsed!==null?total-elapsed:null;
+  const timePct=total!==null&&total>0&&elapsed!==null?Math.max(0,Math.min(100,Math.round(elapsed/total*100))):null;
+  const bg=budgetOf(p.id);
+  return {total,elapsed,remaining,timePct,bg};
+}
+function viewPlan(){
+  const list=state.projects.filter(p=>p.start_date||p.target_date);
+  const undated=state.projects.length-list.length;
+  const overdue=list.filter(p=>{const x=planOf(p);return x.remaining!==null&&x.remaining<0;}).length;
+  const soon=list.filter(p=>{const x=planOf(p);return x.remaining!==null&&x.remaining>=0&&x.remaining<30;}).length;
+  const cards=list.map(p=>{
+    const x=planOf(p);
+    const rem=x.remaining;
+    const remColor=rem===null?'var(--muted)':rem<0?'var(--danger)':rem<30?'var(--warning)':'var(--success)';
+    const remText=rem===null?'—':rem<0?Math.abs(rem)+' overdue':String(rem);
+    const used=x.bg.used;
+    return `<div class="card" style="margin-bottom:14px">
+      <div class="row" style="justify-content:space-between;align-items:flex-start">
+        <div><h3 style="margin:0">${esc(p.name)}</h3>
+          <div style="font-size:11px;color:var(--muted);margin-top:2px">${esc(p.project_code||'—')} · ${esc(p.client||'—')} · ${esc(p.location||'—')}</div></div>
+        <span class="badge ${p.status==='Active'?'b-ok':p.status==='On Hold'?'b-warn':'b-mut'}">${esc(p.status||'—')}</span>
+      </div>
+      <div class="kpis" style="margin:14px 0 0;grid-template-columns:repeat(4,minmax(0,1fr))">
+        <div class="kpi"><small>Start</small><b style="font-size:15px">${esc(p.start_date||'—')}</b></div>
+        <div class="kpi"><small>Target completion</small><b style="font-size:15px">${esc(p.target_date||'—')}</b></div>
+        <div class="kpi"><small>Days left</small><b style="font-size:15px;color:${remColor}">${remText}</b></div>
+        <div class="kpi"><small>Budget used</small><b style="font-size:15px">${used==null?'not set':used+'%'}</b></div>
+      </div>
+      ${x.timePct!==null?`<div style="margin-top:12px">
+        <div class="row" style="justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:4px"><span>Timeline elapsed</span><span>${x.timePct}%</span></div>
+        <div class="bar"><i style="width:${x.timePct}%;background:#3b82f6"></i></div>
+      </div>`:''}
+    </div>`;
+  }).join('');
+  return `<div class="kpis six" style="margin-bottom:16px">
+    <div class="kpi"><small>Scheduled</small><b>${list.length}</b><span>projects with dates</span></div>
+    <div class="kpi ${overdue?'bad':'good'}"><small>Overdue</small><b>${overdue}</b><span>past target date</span></div>
+    <div class="kpi ${soon?'warn':'good'}"><small>Due soon</small><b>${soon}</b><span>under 30 days</span></div>
+    <div class="kpi"><small>No dates</small><b>${undated}</b><span>start or target missing</span></div>
+  </div>
+  ${cards||'<div class="card"><div class="empty">No project has a start or target date set yet. Add dates from Projects → Edit.</div></div>'}`;
 }
 
 /* ---------- budget gauge ---------- */
