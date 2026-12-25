@@ -197,9 +197,11 @@ tr:last-child td{border-bottom:0}
       <button data-v="md">MD Report</button>
       <button data-v="init">Initiation Form</button>
       <button data-v="quote">Quotation</button>
+      <button data-v="users" id="navUsers" class="hide">Users</button>
+      <button data-v="activity" id="navActivity" class="hide">Activity</button>
     </nav>
     <div class="sp"></div>
-    <div class="who"><b id="whoEmail">—</b><span style="display:block;margin:6px 0 8px">Signed in</span><button class="btn sm" id="logoutBtn" style="width:100%">Sign out</button></div>
+    <div class="who"><b id="whoEmail">—</b><span style="display:block;margin:6px 0 8px" id="whoRole">Signed in</span><button class="btn sm" id="logoutBtn" style="width:100%">Sign out</button></div>
   </aside>
   <main>
     <header class="top">
@@ -216,8 +218,10 @@ tr:last-child td{border-bottom:0}
 const SB_URL='https://qnosbneuvvvqnkglmdoy.supabase.co';
 const SB_KEY='sb_publishable_-Hz-NEx1yOH8FpAk_X9SxQ_K9EJ88VG';
 const $=s=>document.querySelector(s);
-const S={token:localStorage.getItem('ate_token')||'',email:localStorage.getItem('ate_email')||''};
-const state={projects:[],budget:[],invoices:[],receipts:[],expenses:[],milestones:[],quotations:[],view:'dash',q:'',status:'All',openProject:null};
+const S={token:localStorage.getItem('ate_token')||'',email:localStorage.getItem('ate_email')||'',role:'',userId:''};
+const state={projects:[],budget:[],invoices:[],receipts:[],expenses:[],milestones:[],quotations:[],view:'dash',q:'',status:'All',openProject:null,profiles:[],profileProjects:[],activity:[]};
+const canWrite=()=>S.role==='Admin'||S.role==='Accountant';
+const isAdmin=()=>S.role==='Admin';
 
 const money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:0});
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -231,6 +235,7 @@ async function api(path,{method='GET',body,headers={}}={}){
     body:body?JSON.stringify(body):undefined
   });
   if(r.status===401){logout();throw new Error('Session expired');}
+  if(r.status===403){let t=await r.text();throw new Error('Not allowed for your role. '+t);}
   if(!r.ok){let t=await r.text();throw new Error(t||('HTTP '+r.status));}
   const txt=await r.text();
   return txt?JSON.parse(txt):null;
@@ -244,8 +249,19 @@ async function signIn(email,password){
   });
   const j=await r.json();
   if(!r.ok)throw new Error(j.error_description||j.msg||'Wrong email or password');
-  S.token=j.access_token;S.email=j.user.email;
+  S.token=j.access_token;S.email=j.user.email;S.userId=j.user.id;
   localStorage.setItem('ate_token',S.token);localStorage.setItem('ate_email',S.email);
+}
+async function loadProfile(){
+  const rows=await api('profiles?select=*&user_id=eq.'+S.userId);
+  const p=(rows&&rows[0])||null;
+  S.role=p?p.role:'';
+  if(!p||!p.active){throw new Error('Your account is not active. Ask the ATE administrator.');}
+}
+async function logActivity(action,entity,entityId,summary,detail){
+  try{
+    await api('activity_log',{method:'POST',body:{actor_email:S.email,action,entity,entity_id:entityId==null?null:String(entityId),summary:summary||null,detail:detail||null}});
+  }catch(e){/* logging must never block the action */}
 }
 function logout(){
   S.token='';S.email='';
@@ -277,6 +293,16 @@ async function loadAll(){
     api('quotation_docs?select=*&order=created_at.desc'),
   ]);
   state.projects=p||[];state.budget=b||[];state.invoices=i||[];state.receipts=r||[];state.expenses=e||[];state.milestones=m||[];state.quotations=q||[];state.inits=f||[];state.qdocs=d||[];
+  if(isAdmin()){
+    const [pr,pp]=await Promise.all([
+      api('profiles?select=*&order=email.asc'),
+      api('profile_projects?select=*')
+    ]);
+    state.profiles=pr||[];state.profileProjects=pp||[];
+  }
+  if(isAdmin()||S.role==='Accountant'){
+    state.activity=(await api('activity_log?select=*&order=created_at.desc&limit=200'))||[];
+  }
 }
 const projName=id=>{const p=state.projects.find(x=>x.id===id);return p?p.name:'—';};
 const msOf=id=>state.milestones.filter(m=>m.project_id===id).sort((a,b)=>a.seq-b.seq);
@@ -320,22 +346,87 @@ const TITLES={
   expenses:['Expenses','Approved project spending'],
   md:['MD Report','KPSR Sir requirements — weekly money collection report'],
   init:['New Project Initiation Form','DocuMan & ERP project onboarding — fill, save, print as A4'],
-  quote:['Quotation','Quotation with scope matrix — fill, save, print as A4']
+  quote:['Quotation','Quotation with scope matrix — fill, save, print as A4'],
+  users:['Users','Accounts, roles and project access'],
+  activity:['Activity','Who changed what, newest first']
 };
 function render(){
   const v=state.view;
   $('#viewTitle').textContent=TITLES[v][0];
   $('#viewSub').textContent=TITLES[v][1];
   document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
-  const actions={
+  const actions=!canWrite()?'':({
     projects:'<button class="btn sm" onclick="openProject()">+ New project</button>',
     budget:'<button class="btn sm" onclick="openBudget()">+ Add budget line</button>',
     invoices:'<button class="btn sm" onclick="openInvoice()">+ New invoice</button>',
     receipts:'<button class="btn sm" onclick="openReceipt()">+ Record receipt</button>',
     expenses:'<button class="btn sm" onclick="openExpense()">+ Add expense</button>'
-  }[v]||'';
+  }[v]||'');
   $('#viewActions').innerHTML=actions;
-  $('#view').innerHTML=({dash:viewDash,projects:viewProjects,billing:viewBilling,budget:viewBudget,invoices:viewInvoices,receipts:viewReceipts,expenses:viewExpenses,md:viewMD,init:viewInit,quote:viewQuote})[v]();
+  $('#view').innerHTML=({dash:viewDash,projects:viewProjects,billing:viewBilling,budget:viewBudget,invoices:viewInvoices,receipts:viewReceipts,expenses:viewExpenses,md:viewMD,init:viewInit,quote:viewQuote,users:viewUsers,activity:viewActivity})[v]();
+}
+
+/* ---------- users & roles ---------- */
+function viewUsers(){
+  if(!isAdmin())return '<div class="card"><div class="empty">Only an Admin can manage users.</div></div>';
+  const list=state.profiles||[];
+  if(!list.length)return '<div class="card"><div class="empty">No users yet.</div></div>';
+  return `<div class="card"><div class="empty" style="padding:0 0 12px">Roles: Admin (everything), Accountant (all projects, can edit), Site Engineer (assigned projects only, read-only).</div>
+  <div style="overflow:auto"><table>
+    <thead><tr><th>Email</th><th>Name</th><th>Role</th><th>Active</th><th>Projects</th><th></th></tr></thead>
+    <tbody>${list.map(u=>{
+      const assigned=(state.profileProjects||[]).filter(x=>x.user_id===u.user_id);
+      const names=assigned.map(a=>projName(a.project_id)).join(', ')||'—';
+      return `<tr>
+      <td><b>${esc(u.email)}</b></td><td>${esc(u.full_name||'—')}</td>
+      <td><span class="badge ${u.role==='Admin'?'b-ok':u.role==='Accountant'?'b-warn':'b-mut'}">${esc(u.role)}</span></td>
+      <td>${u.active?'Yes':'No'}</td>
+      <td style="max-width:280px">${esc(names)}</td>
+      <td><button class="btn ghost sm" onclick="openUser('${esc(u.user_id)}')">Edit</button></td>
+    </tr>`}).join('')}</tbody></table></div></div>`;
+}
+function openUser(userId){
+  const u=(state.profiles||[]).find(x=>x.user_id===userId);if(!u)return;
+  const assigned=(state.profileProjects||[]).filter(x=>x.user_id===userId).map(x=>x.project_id);
+  modal('Edit user',`
+    <p style="margin:0 0 12px;color:var(--muted);font-size:13px">${esc(u.email)}</p>
+    <label class="f"><span>Full name</span><input class="i" id="u_name" value="${esc(u.full_name||'')}"></label>
+    <label class="f"><span>Role</span><select class="i" id="u_role">${['Admin','Accountant','Site Engineer'].map(r=>`<option ${u.role===r?'selected':''}>${r}</option>`).join('')}</select></label>
+    <label class="f"><span>Status</span><select class="i" id="u_active">${['true','false'].map(v=>`<option value="${v}" ${String(u.active)===v?'selected':''}>${v==='true'?'Active':'Disabled'}</option>`).join('')}</select></label>
+    <div class="f"><span>Assigned projects (Site Engineer only)</span>
+      <div style="max-height:200px;overflow:auto;border:1px solid var(--border);border-radius:8px;padding:8px">
+      ${state.projects.map(p=>`<label style="display:flex;gap:8px;align-items:center;padding:3px 0"><input type="checkbox" class="u_proj" value="${p.id}" ${assigned.includes(p.id)?'checked':''}> ${esc(p.name)}</label>`).join('')||'<span class="empty">No projects.</span>'}
+      </div></div>
+    <div class="row" style="margin-top:16px"><button class="btn" style="width:auto;padding:0 18px" onclick="saveUser('${esc(userId)}')">Save</button><button class="btn ghost" onclick="closeModal()">Cancel</button></div>
+    <div id="mErr" class="err hide"></div>`);
+}
+async function saveUser(userId){
+  const u=(state.profiles||[]).find(x=>x.user_id===userId);if(!u)return;
+  const role=$('#u_role').value, active=$('#u_active').value==='true', name=$('#u_name').value.trim()||null;
+  const checked=[...document.querySelectorAll('.u_proj:checked')].map(x=>Number(x.value));
+  try{
+    await api('profiles?user_id=eq.'+userId,{method:'PATCH',body:{role,active,full_name:name}});
+    await api('profile_projects?user_id=eq.'+userId,{method:'DELETE',headers:{Prefer:'return=minimal'}});
+    if(checked.length)await api('profile_projects',{method:'POST',body:checked.map(pid=>({user_id:userId,project_id:pid}))});
+    await logActivity('role_change','profiles',userId,`${u.email} set to ${role}${active?'':' (disabled)'}`,{role,active,projects:checked});
+    closeModal();await loadAll();render();
+  }catch(ex){const e=$('#mErr');if(e){e.textContent=ex.message;e.classList.remove('hide');}else alert(ex.message);}
+}
+
+/* ---------- activity ---------- */
+function viewActivity(){
+  if(!(isAdmin()||S.role==='Accountant'))return '<div class="card"><div class="empty">Only Admin and Accountant can see the activity log.</div></div>';
+  const list=state.activity||[];
+  if(!list.length)return '<div class="card"><div class="empty">No activity recorded yet.</div></div>';
+  return `<div class="card"><div style="overflow:auto"><table>
+    <thead><tr><th>When</th><th>Who</th><th>Action</th><th>Entity</th><th>Detail</th></tr></thead>
+    <tbody>${list.map(a=>`<tr>
+      <td style="white-space:nowrap">${esc((a.created_at||'').replace('T',' ').slice(0,16))}</td>
+      <td>${esc(a.actor_email||'—')}</td>
+      <td><span class="badge ${a.action==='delete'?'b-bad':a.action==='insert'?'b-ok':'b-warn'}">${esc(a.action)}</span></td>
+      <td>${esc(a.entity)}${a.entity_id?' #'+esc(a.entity_id):''}</td>
+      <td>${esc(a.summary||'')}</td>
+    </tr>`).join('')}</tbody></table></div></div>`;
 }
 
 function viewDash(){
@@ -1048,22 +1139,58 @@ async function saveExpense(id){
   await save('expenses',id,{project_id:Number($('#e_proj').value),expense_date:$('#e_date').value||null,category:$('#e_cat').value.trim()||null,description:$('#e_desc').value.trim()||null,vendor:$('#e_vendor').value.trim()||null,voucher_ref:$('#e_ref').value.trim()||null,amount:Number($('#e_amt').value||0),tax:Number($('#e_tax').value||0),approval_status:$('#e_status').value,approved_by:$('#e_by').value.trim()||null,remarks:$('#e_rem').value.trim()||null});
 }
 
+const DUP_FIELDS={
+  expenses:['project_id','expense_date','amount','vendor','voucher_ref'],
+  invoices:['project_id','invoice_number','invoice_date','amount'],
+  receipts:['project_id','receipt_date','amount','reference'],
+  budget_lines:['project_id','category','description','estimated_cost','approved_budget']
+};
+function dupKey(row,fields){return fields.map(f=>String(row[f]??'').trim().toLowerCase()).join('|');}
+function findDuplicate(table,body){
+  const fields=DUP_FIELDS[table];if(!fields)return null;
+  const key=dupKey(body,fields);
+  return (state[table]||[]).find(r=>dupKey(r,fields)===key)||null;
+}
 async function save(table,id,body){
   try{
-    if(id)await api(table+'?id=eq.'+id,{method:'PATCH',body});
-    else await api(table,{method:'POST',body});
+    if(id){
+      await api(table+'?id=eq.'+id,{method:'PATCH',body});
+      await logActivity('update',table,id,`Updated ${table} #${id}`,body);
+    }else{
+      const dup=findDuplicate(table,body);
+      if(dup){
+        const ok=confirm('A matching record already exists (#'+dup.id+'). Save anyway?');
+        if(!ok)return;
+      }
+      const res=await api(table,{method:'POST',body});
+      const newId=res&&res[0]?res[0].id:null;
+      await logActivity('insert',table,newId,`Added ${table}${newId?' #'+newId:''}`,body);
+    }
     closeModal();await loadAll();render();
   }catch(ex){const e=$('#mErr');if(e){e.textContent=ex.message;e.classList.remove('hide');}else alert(ex.message);}
 }
 async function delRow(table,id){
+  if(!canWrite()){alert('Your role cannot delete records.');return;}
   if(!confirm('Delete this row?'))return;
-  try{await api(table+'?id=eq.'+id,{method:'DELETE',headers:{Prefer:'return=minimal'}});await loadAll();render();}catch(ex){alert(ex.message);}
+  try{
+    await api(table+'?id=eq.'+id,{method:'DELETE',headers:{Prefer:'return=minimal'}});
+    await logActivity('delete',table,id,`Deleted ${table} #${id}`,null);
+    await loadAll();render();
+  }catch(ex){alert(ex.message);}
 }
 
 /* ---------- boot ---------- */
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{state.view=b.dataset.v;render();});
 async function boot(){
+  if(!S.userId){
+    const me=await api('profiles?select=user_id&email=eq.'+encodeURIComponent(S.email));
+    if(me&&me[0])S.userId=me[0].user_id;
+  }
+  await loadProfile();
   $('#whoEmail').textContent=S.email;
+  $('#whoRole').textContent=S.role||'Signed in';
+  $('#navUsers').classList.toggle('hide',!isAdmin());
+  $('#navActivity').classList.toggle('hide',!(isAdmin()||S.role==='Accountant'));
   await loadAll();
   $('#login').classList.add('hide');
   $('#app').classList.remove('hide');
