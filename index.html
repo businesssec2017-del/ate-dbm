@@ -152,6 +152,17 @@ tr:last-child td{border-bottom:0}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
 @media(max-width:900px){#login{grid-template-columns:1fr}.hero{display:none}#app{grid-template-columns:1fr}aside{flex-direction:row;overflow:auto;height:auto;position:static;padding:10px}aside .brand,aside .who,aside .sp{display:none}nav{display:flex;gap:4px}nav button{white-space:nowrap}main{padding:16px}.grid2,.grid3{grid-template-columns:1fr}}
+/* Mobile login: the brand panel is hidden, so show a compact brand header
+   above the form instead of dropping the identity entirely. */
+.mobrand{display:none}
+@media(max-width:900px){
+  .mobrand{display:flex;align-items:center;gap:10px;margin-bottom:22px}
+  .mobrand img{height:30px;width:auto;display:block}
+  .mobrand b{font-size:13px;color:var(--navy);line-height:1.25}
+  .mobrand small{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .loginside{padding:32px 20px;align-items:flex-start}
+  .logincard h2{font-size:24px}
+}
 </style>
 </head>
 <body>
@@ -177,6 +188,7 @@ tr:last-child td{border-bottom:0}
   </section>
   <section class="loginside">
     <div class="logincard">
+      <div class="mobrand"><img src="/logo.png" alt="Air Treatment Engineering"><div><b>Air Treatment Engineering</b><small>Project Control</small></div></div>
       <h2>Welcome back</h2>
       <p class="sub">Sign in to Air Treatment Engineering Finance.</p>
       <form id="loginForm" autocomplete="on">
@@ -189,8 +201,7 @@ tr:last-child td{border-bottom:0}
         <button class="btn" id="signinBtn" type="submit" style="margin-top:20px">Sign in</button>
         <div id="loginErr" class="err hide"></div>
       </form>
-      <div class="or">or</div>
-      <p style="text-align:center;font-size:11px;color:var(--muted);margin:0">Use the account issued by the ATE finance administrator.</p>
+      <p style="text-align:center;font-size:11px;color:var(--muted);margin:18px 0 0">Use the account issued by the ATE finance administrator. Forgot your password? Ask them to reset it.</p>
       <p class="foot">© 2026 Air Treatment Engineering · Confidential</p>
     </div>
   </section>
@@ -280,18 +291,29 @@ async function logActivity(action,entity,entityId,summary,detail){
   }catch(e){/* logging must never block the action */}
 }
 function logout(){
-  S.token='';S.email='';
+  S.token='';S.email='';S.userId='';S.role='';
   localStorage.removeItem('ate_token');localStorage.removeItem('ate_email');
+  state.profiles=[];state.profileProjects=[];state.activity=[];
   $('#app').classList.add('hide');$('#login').classList.remove('hide');
+  const err=$('#loginErr');if(err)err.classList.add('hide');
+  const pw=$('#password');if(pw)pw.value='';
 }
 $('#showPw').onclick=()=>{const p=$('#password');p.type=p.type==='password'?'text':'password';$('#showPw').textContent=p.type==='password'?'Show':'Hide';};
 $('#loginForm').onsubmit=async e=>{
   e.preventDefault();
   const btn=$('#signinBtn'),err=$('#loginErr');
   err.classList.add('hide');btn.disabled=true;btn.textContent='Signing in…';
-  try{await signIn($('#email').value.trim(),$('#password').value);await boot();}
-  catch(ex){err.textContent=ex.message;err.classList.remove('hide');}
-  finally{btn.disabled=false;btn.textContent='Sign in';}
+  try{
+    await signIn($('#email').value.trim(),$('#password').value);
+    await boot();
+  }catch(ex){
+    // If the credentials were accepted but the account is inactive or the
+    // profile could not be read, drop the half-session so the next attempt
+    // starts clean instead of reusing a token that cannot load the app.
+    if(S.token){logout();}
+    err.textContent=ex.message||'Could not sign in. Try again.';
+    err.classList.remove('hide');
+  }finally{btn.disabled=false;btn.textContent='Sign in';}
 };
 $('#logoutBtn').onclick=logout;
 
@@ -1626,7 +1648,16 @@ async function delRow(table,id){
 
 /* ---------- boot ---------- */
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{state.view=b.dataset.v;render();});
+function userIdFromToken(token){
+  try{
+    const part=(token||'').split('.')[1];
+    if(!part)return '';
+    const json=JSON.parse(decodeURIComponent(escape(atob(part.replace(/-/g,'+').replace(/_/g,'/')))));
+    return json.sub||'';
+  }catch(e){return '';}
+}
 async function boot(){
+  if(!S.userId)S.userId=userIdFromToken(S.token);
   if(!S.userId){
     const me=await api('profiles?select=user_id&email=eq.'+encodeURIComponent(S.email));
     if(me&&me[0])S.userId=me[0].user_id;
