@@ -280,7 +280,7 @@ function billingOf(id){
   if(k!=null){
     const billed=k;
     const left=l!=null?l:Math.max(0,fromColour.total-k);
-    const pending=Math.max(0,fromColour.total-billed-left);
+    const pending=fromColour.pending;
     return {billed,pending,left,total:fromColour.total||100,source:'K'};
   }
   return {...fromColour,source:'colour'};
@@ -323,11 +323,12 @@ function render(){
 function viewDash(){
   const t=totals();
   const all=state.milestones;
-  // Portfolio totals follow the workbook column K (billed %) and column L (to be billed %).
+  // Portfolio totals: billed % from workbook column K, to-be-billed from column L,
+  // pending from the amber (in-progress) milestones.
   const withK=state.projects.filter(p=>p.billed_pct!=null);
   const billed=withK.reduce((s,p)=>s+Number(p.billed_pct||0),0);
   const left=withK.reduce((s,p)=>s+Number(p.to_bill_pct||0),0);
-  const pending=Math.max(0,all.reduce((s,m)=>s+Number(m.pct||0),0)-billed-left);
+  const pending=all.filter(m=>m.status==='pending').reduce((s,m)=>s+Number(m.pct||0),0);
   const total=billed+pending+left||1;
   const list=state.projects.filter(p=>
     (state.status==='All'||p.status===state.status) &&
