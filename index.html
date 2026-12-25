@@ -565,9 +565,9 @@ function daysBetween(a,b){
   return Math.round((e-s)/86400000);
 }
 function planOf(p){
-  const today=today();
+  const now=today();
   const total=daysBetween(p.start_date,p.target_date);
-  const elapsed=daysBetween(p.start_date,today);
+  const elapsed=daysBetween(p.start_date,now);
   const remaining=total!==null&&elapsed!==null?total-elapsed:null;
   const timePct=total!==null&&total>0&&elapsed!==null?Math.max(0,Math.min(100,Math.round(elapsed/total*100))):null;
   const bg=budgetOf(p.id);
