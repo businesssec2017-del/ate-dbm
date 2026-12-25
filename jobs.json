@@ -1,0 +1,6897 @@
+{
+ "overall": [
+  {
+   "row": 5,
+   "client": "Alwarpet Properties",
+   "year": "",
+   "job": "Olympia - Plot W11 IT Park",
+   "sheet": "Electrical",
+   "lead": "Mr. Bijoy",
+   "status": "Hold",
+   "code": "124-2023"
+  },
+  {
+   "row": 6,
+   "client": "Alwarpet Properties",
+   "year": "",
+   "job": "Olympia - VBJ IT Park",
+   "sheet": "Electrical",
+   "lead": "Mr. Bijoy",
+   "status": "110-2023",
+   "code": ""
+  },
+  {
+   "row": 7,
+   "client": "Khviraj foundation",
+   "year": "",
+   "job": "Olympia - Mahirishi Vidya Mandir",
+   "sheet": "Electrical",
+   "lead": "Mr. Bijoy",
+   "status": "Hold",
+   "code": "008-2022"
+  },
+  {
+   "row": 8,
+   "client": "Olympia Tech Park (Chennai) Pvt Ltd",
+   "year": "",
+   "job": "Basement Renovation Works",
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Bijoy",
+   "status": "leave it",
+   "code": ""
+  },
+  {
+   "row": 9,
+   "client": "Alwarpet Properties",
+   "year": "",
+   "job": "Olympia - Elite - Perungudi",
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Bijoy",
+   "status": "200-2024",
+   "code": ""
+  },
+  {
+   "row": 10,
+   "client": "Alwarpet Properties Pvt Ltd",
+   "year": "2025-2026",
+   "job": "W.S Industries - Porur",
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Bijoy",
+   "status": "245-2025",
+   "code": ""
+  },
+  {
+   "row": 11,
+   "client": "Alwarpet properties Pvt Ltd",
+   "year": "",
+   "job": "Olympia @ Guindy",
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Bijoy",
+   "status": "067-2021",
+   "code": ""
+  },
+  {
+   "row": 12,
+   "client": "Khivraj Vahan Private Limited",
+   "year": "",
+   "job": "Honda Showroom building @ Ambattur",
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Bijoy",
+   "status": "345-2026",
+   "code": ""
+  },
+  {
+   "row": 13,
+   "client": "ALWARPET PROPERTIES PVT LTD",
+   "year": "",
+   "job": "Khivraj Mansion",
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Bijoy",
+   "status": "332-2026",
+   "code": ""
+  },
+  {
+   "row": 14,
+   "client": "OLYMPIA TECH PARK ( CHENNAI) PRIVATE LIMITED",
+   "year": "",
+   "job": "OLYMPIA OFFICE 7TH FLOOR",
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Bijoy",
+   "status": "303-2026",
+   "code": ""
+  },
+  {
+   "row": 17,
+   "client": "Prestige OMR Ventures LLP",
+   "year": "",
+   "job": "Forum One Mall",
+   "sheet": "Electrical",
+   "lead": "Mr. Moganavel",
+   "status": "023-2021",
+   "code": ""
+  },
+  {
+   "row": 18,
+   "client": "Prestige OMR Ventures LLP",
+   "year": "",
+   "job": "Forum One Mall",
+   "sheet": "Electrical",
+   "lead": "Mr. Moganavel",
+   "status": "",
+   "code": ""
+  },
+  {
+   "row": 19,
+   "client": "Prestige OMR Ventures LLP - BIM Order",
+   "year": "",
+   "job": "Forum One Mall",
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Moganavel",
+   "status": "360.0",
+   "code": ""
+  },
+  {
+   "row": 20,
+   "client": "Prestige Garden Resorts Pvt Ltd",
+   "year": "",
+   "job": "W Hotel / 13 Degree North Mall",
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Richard",
+   "status": "174-2023",
+   "code": ""
+  },
+  {
+   "row": 21,
+   "client": "Prestige Hospitality Ventures Limited",
+   "year": "",
+   "job": "W Hotel Bengaluru",
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Richard",
+   "status": "",
+   "code": ""
+  },
+  {
+   "row": 22,
+   "client": "Prestige MRG Eco Ventures - Villa",
+   "year": "",
+   "job": "JW Marriott Estate Residences",
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Richard",
+   "status": "206-2024",
+   "code": ""
+  },
+  {
+   "row": 23,
+   "client": "Prestige MRG Eco Ventures - Hotel",
+   "year": "",
+   "job": "JW Marriott Plantation Estate (SAKLESHPUR)",
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Richard",
+   "status": "194-2024",
+   "code": ""
+  },
+  {
+   "row": 26,
+   "client": "Casagrand Fresh Pvt Ltd.,",
+   "year": "",
+   "job": "Casa Grand - Pammal",
+   "sheet": "Electrical",
+   "lead": "Mr. Prabakaran",
+   "status": "139-2023",
+   "code": ""
+  },
+  {
+   "row": 27,
+   "client": "Casagrand Fresh Pvt Ltd.,",
+   "year": "",
+   "job": "Casa Grand - Kundrathur",
+   "sheet": "Electrical",
+   "lead": "Mr. Prabakaran",
+   "status": "143-2023",
+   "code": ""
+  },
+  {
+   "row": 28,
+   "client": "Casagrand Vivaace Pvt Ltd.,",
+   "year": "",
+   "job": "Sholinganallur",
+   "sheet": "Electrical",
+   "lead": "Mr. Prabakaran",
+   "status": "179-2024",
+   "code": ""
+  },
+  {
+   "row": 29,
+   "client": "Casagrand Anchor Pvt Ltd.,",
+   "year": "",
+   "job": "CG-Suncity",
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Prabakaran",
+   "status": "183-2024",
+   "code": ""
+  },
+  {
+   "row": 30,
+   "client": "Casagrand Primier Builder Limited",
+   "year": "2026-2027",
+   "job": "CG- Pudur",
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Prabakaran",
+   "status": "325-2026",
+   "code": "new"
+  },
+  {
+   "row": 31,
+   "client": "CASAGRAND COVAAN PRIVATE LIMITED",
+   "year": "2026-2027",
+   "job": "CG - Sulur",
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Prabakaran",
+   "status": "367-2026",
+   "code": "new"
+  },
+  {
+   "row": 34,
+   "client": "Shilpa Architects",
+   "year": "",
+   "job": "Indian Bank Residence",
+   "sheet": "Electrical",
+   "lead": "Mr. Bijoy",
+   "status": "Hold",
+   "code": "013-2022"
+  },
+  {
+   "row": 35,
+   "client": "Shilpa Architects",
+   "year": "",
+   "job": "TNPCB",
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Bijoy",
+   "status": "228-2024",
+   "code": ""
+  },
+  {
+   "row": 36,
+   "client": "Shilpa Architects",
+   "year": "",
+   "job": "RK Salai",
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Bijoy",
+   "status": "247-2025",
+   "code": ""
+  },
+  {
+   "row": 37,
+   "client": "Shilpa Architects",
+   "year": "",
+   "job": "VGN",
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Bijoy",
+   "status": "251-2026",
+   "code": ""
+  },
+  {
+   "row": 38,
+   "client": "Shilpa Architects",
+   "year": "2026-2027",
+   "job": "GN Shetty Road @ T Nagar",
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Bijoy",
+   "status": "389-2026",
+   "code": ""
+  },
+  {
+   "row": 39,
+   "client": "Shilpa Architects",
+   "year": "2026-2027",
+   "job": "HD Raja Road",
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Bijoy",
+   "status": "336-2026",
+   "code": ""
+  },
+  {
+   "row": 40,
+   "client": "Shilpa Architects",
+   "year": "2026-2027",
+   "job": "Nehru Road @ Kottivakkam",
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Bijoy",
+   "status": "",
+   "code": ""
+  },
+  {
+   "row": 43,
+   "client": "Baashyam Developers P Ltd",
+   "year": "",
+   "job": "Baashyam - Adyar Gate Villa",
+   "sheet": "Electrical/HVAC & Others",
+   "lead": "Mr. Richard",
+   "status": "138-2023",
+   "code": ""
+  },
+  {
+   "row": 44,
+   "client": "Baashyam Construction P Ltd",
+   "year": "",
+   "job": "Baashyam - Poes Gardern - Royal Damera",
+   "sheet": "Electrical/HVAC & Others",
+   "lead": "Mr. Tamilselvan",
+   "status": "037-2022",
+   "code": ""
+  },
+  {
+   "row": 45,
+   "client": "Baashyam Construction P Ltd",
+   "year": "",
+   "job": "Baashyam - Koyembedu - Crown Residence",
+   "sheet": "Electrical/HVAC & Others",
+   "lead": "Mr. Tamilselvan",
+   "status": "038-2020",
+   "code": ""
+  },
+  {
+   "row": 46,
+   "client": "Baashyam Construction P Ltd",
+   "year": "",
+   "job": "Baashyam - Srinivasa Theater",
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Tamilselvan",
+   "status": "159-2023",
+   "code": "CH"
+  },
+  {
+   "row": 47,
+   "client": "Baashyam Construction P Ltd",
+   "year": "",
+   "job": "Baashyam - Boat club",
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Tamilselvan",
+   "status": "158-2023",
+   "code": ""
+  },
+  {
+   "row": 48,
+   "client": "Adyar Gate Hotels Ltd.,",
+   "year": "",
+   "job": "Intercontinental Chennai Mahabalipuram Resort",
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Richard",
+   "status": "219-2024",
+   "code": ""
+  },
+  {
+   "row": 49,
+   "client": "Baashyam Construction P Ltd",
+   "year": "",
+   "job": "Tower 14 & 15 CROWN RESIDENCES",
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Prabakaran",
+   "status": "038-2020",
+   "code": ""
+  },
+  {
+   "row": 54,
+   "client": "TVS Motor company limited",
+   "year": "",
+   "job": "Lobby Renovation",
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Prabakaran",
+   "status": "230-2025",
+   "code": ""
+  },
+  {
+   "row": 55,
+   "client": "TVS Holdings Ltd",
+   "year": "",
+   "job": "Maharaja Nagar @ Tirunelveli",
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Prabakaran",
+   "status": "227-2024",
+   "code": ""
+  },
+  {
+   "row": 56,
+   "client": "TVS Motor company limited",
+   "year": "2025-2026",
+   "job": "Coimbatore House G+1",
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Prabakaran",
+   "status": "267-2025",
+   "code": ""
+  },
+  {
+   "row": 57,
+   "client": "TVS Motor company limited",
+   "year": "2025-2026",
+   "job": "SV Residence @ Kotturpuram",
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Prabakaran",
+   "status": "261-2025",
+   "code": ""
+  },
+  {
+   "row": 58,
+   "client": "TVS Motor company limited",
+   "year": "",
+   "job": "10B Boat Club Residential Bungalow",
+   "sheet": "Active sheet",
+   "lead": "Mr. Prabakaran",
+   "status": "203-2024",
+   "code": ""
+  },
+  {
+   "row": 62,
+   "client": "DLF POWER & SERVICES LIMITED",
+   "year": "2026-2027",
+   "job": "Peer review of Fitout MEPFF works chennai",
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Karthick Pandian",
+   "status": "024-2022",
+   "code": ""
+  },
+  {
+   "row": 63,
+   "client": "DLF CYBER CITY DEVELOPERS LTD",
+   "year": "2026-2027",
+   "job": "IT Hyd Upgrad Work Hyderabad",
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Bijoy",
+   "status": "missing",
+   "code": ""
+  },
+  {
+   "row": 64,
+   "client": "DLF CYBER CITY DEVELOPERS LTD",
+   "year": "2026-2027",
+   "job": "IT Hyd Upgrad Work Chennai",
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Bijoy",
+   "status": "118-2023",
+   "code": ""
+  },
+  {
+   "row": 68,
+   "client": "QUADRA ARCHITECTS P. LTD.",
+   "year": "",
+   "job": "Madras Special Economic Zone Authority",
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Karthick Pandian",
+   "status": "",
+   "code": ""
+  },
+  {
+   "row": 69,
+   "client": "QUADRA ARCHITECTS P. LTD.",
+   "year": "",
+   "job": "M/s. IIT Madras Research Park",
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Karthick Pandian",
+   "status": "",
+   "code": ""
+  },
+  {
+   "row": 70,
+   "client": "QUADRA ARCHITECTS P. LTD.",
+   "year": "",
+   "job": "Plutus Wealth",
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Karthick Pandian",
+   "status": "329-2026 or 297-2026",
+   "code": "keep both"
+  },
+  {
+   "row": 71,
+   "client": "QUADRA ARCHITECTS P. LTD.",
+   "year": "",
+   "job": "HCL Tower 5 AI LAB",
+   "sheet": "",
+   "lead": "Mr. Karthick Pandian",
+   "status": "112-2022 or 080-2022",
+   "code": "keep both"
+  },
+  {
+   "row": 72,
+   "client": "QUADRA ARCHITECTS P. LTD.",
+   "year": "",
+   "job": "HCL Tower 7 - ODC2 Refurbishmet",
+   "sheet": "",
+   "lead": "Mr. Karthick Pandian",
+   "status": "101-2022",
+   "code": ""
+  },
+  {
+   "row": 73,
+   "client": "QUADRA ARCHITECTS P. LTD.",
+   "year": "",
+   "job": "I-Pro-734-Aham",
+   "sheet": "",
+   "lead": "Mr. Karthick Pandian",
+   "status": "328-2026",
+   "code": ""
+  },
+  {
+   "row": 74,
+   "client": "QUADRA ARCHITECTS P. LTD.",
+   "year": "",
+   "job": "Tablet india (Old caratlane office)",
+   "sheet": "",
+   "lead": "Mr. Karthick Pandian",
+   "status": "331-2026",
+   "code": ""
+  },
+  {
+   "row": 78,
+   "client": "Erode Textile mall Pvt Ltd",
+   "year": "",
+   "job": "Tex Valley Mall",
+   "sheet": "Electrical",
+   "lead": "",
+   "status": "IT",
+   "code": ""
+  },
+  {
+   "row": 79,
+   "client": "Blue Flower - Mancini",
+   "year": "",
+   "job": "BCO Office Space",
+   "sheet": "Electrical",
+   "lead": "",
+   "status": "151-2023",
+   "code": ""
+  },
+  {
+   "row": 80,
+   "client": "Fuso Glass I Pvt Ltd",
+   "year": "",
+   "job": "Office Building for Fuso Glasses",
+   "sheet": "Electrical",
+   "lead": "Mr. Bijoy",
+   "status": "010-2021",
+   "code": ""
+  },
+  {
+   "row": 81,
+   "client": "The Nellaimpathy tea Products c. ltd",
+   "year": "",
+   "job": "The Nellaimpathy tea Products c. ltd -At house",
+   "sheet": "Electrical",
+   "lead": "Mr. Bijoy",
+   "status": "175-2024",
+   "code": ""
+  },
+  {
+   "row": 82,
+   "client": "Siom reality",
+   "year": "",
+   "job": "Shopping mall @ 40mg Road kolkata",
+   "sheet": "Electrical/HVAC & Others",
+   "lead": "Mr. Kalif",
+   "status": "050-2022",
+   "code": ""
+  },
+  {
+   "row": 83,
+   "client": "Apeiros Build Pvt Ltd",
+   "year": "",
+   "job": "IOCL - Clean & Cold room - Aperios",
+   "sheet": "Electrical/HVAC & Others",
+   "lead": "Mr. Palanikumar",
+   "status": "051-2022",
+   "code": ""
+  },
+  {
+   "row": 84,
+   "client": "Apeiros Build Pvt Ltd",
+   "year": "",
+   "job": "IOCL - Scrubber design- Aperios",
+   "sheet": "Electrical/HVAC & Others",
+   "lead": "Mr. Palanikumar",
+   "status": "051-2022",
+   "code": ""
+  },
+  {
+   "row": 85,
+   "client": "Inland water",
+   "year": "",
+   "job": "Raj somani - Inland World",
+   "sheet": "Electrical/HVAC & Others",
+   "lead": "Mr. KPSR",
+   "status": "135-2023",
+   "code": ""
+  },
+  {
+   "row": 86,
+   "client": "Lupin limted",
+   "year": "",
+   "job": "Lupin - 2nd floor Modification works",
+   "sheet": "Electrical/HVAC & Others",
+   "lead": "Mr. KPSR",
+   "status": "069-2022",
+   "code": ""
+  },
+  {
+   "row": 87,
+   "client": "Anil Jain",
+   "year": "",
+   "job": "Pycroft road",
+   "sheet": "Electrical/HVAC & Others",
+   "lead": "Mr. Karthick Pandian",
+   "status": "178-2024",
+   "code": ""
+  },
+  {
+   "row": 88,
+   "client": "Crown Worldwide Group",
+   "year": "",
+   "job": "Crown Storage @ Mumbai",
+   "sheet": "Electrical/HVAC & Others",
+   "lead": "Mr. KPSR",
+   "status": "058-2022",
+   "code": ""
+  },
+  {
+   "row": 89,
+   "client": "Mr.Patel",
+   "year": "",
+   "job": "Patel Residence- Bangalore",
+   "sheet": "Electrical/HVAC & Others",
+   "lead": "Mr. Kalif",
+   "status": "071-2022",
+   "code": ""
+  },
+  {
+   "row": 90,
+   "client": "Hive Matrix",
+   "year": "",
+   "job": "Hive Matrix - Shakunthala Residence",
+   "sheet": "Electrical/HVAC & Others",
+   "lead": "Mr. KPSR",
+   "status": "115-2023",
+   "code": ""
+  },
+  {
+   "row": 91,
+   "client": "Tractors and Farm Equipment Ltd",
+   "year": "",
+   "job": "Tafe - Rajesthan - Infrastructure",
+   "sheet": "Electrical/HVAC & Others",
+   "lead": "Mr. Bijoy",
+   "status": "011-2022",
+   "code": ""
+  },
+  {
+   "row": 92,
+   "client": "Tractors and Farm Equipment Ltd",
+   "year": "",
+   "job": "Tafe - Rajesthan - Interior",
+   "sheet": "Electrical/HVAC & Others",
+   "lead": "Mr. Bijoy",
+   "status": "012-2021",
+   "code": ""
+  },
+  {
+   "row": 93,
+   "client": "Practice Design",
+   "year": "",
+   "job": "The Courtyard - Urbana",
+   "sheet": "Electrical/HVAC & Others",
+   "lead": "KPSR",
+   "status": "054-2018",
+   "code": ""
+  },
+  {
+   "row": 94,
+   "client": "RSS -Group janaseva trust",
+   "year": "",
+   "job": "Janseva Trust param",
+   "sheet": "Electrical/HVAC & Others",
+   "lead": "KPSR",
+   "status": "",
+   "code": ""
+  },
+  {
+   "row": 95,
+   "client": "Prime Realty LLP",
+   "year": "",
+   "job": "Prime Realty Ceejay Residence",
+   "sheet": "HVAC & Others",
+   "lead": "SKP",
+   "status": "077-2023",
+   "code": ""
+  },
+  {
+   "row": 96,
+   "client": "Chennai Super Kings",
+   "year": "",
+   "job": "CSK high performance center (stadium)- Kelambakkam",
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Nallasivaraman",
+   "status": "141-2023",
+   "code": ""
+  },
+  {
+   "row": 97,
+   "client": "Ambuja Neotia Hotel Ventures Ltd",
+   "year": "",
+   "job": "ANHVL - DIGHA - Sagar Kutir",
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Karthick Pandian",
+   "status": "190-2024",
+   "code": ""
+  },
+  {
+   "row": 98,
+   "client": "Urshita Realty Pvt Ltd",
+   "year": "",
+   "job": "URPL- SUNDARABAN",
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Karthick Pandian",
+   "status": "189-2024",
+   "code": ""
+  },
+  {
+   "row": 99,
+   "client": "Skylark Ropelines & Amusement Pvt Ltd",
+   "year": "",
+   "job": "SRAPL - HIMAL KUTIR",
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Karthick Pandian",
+   "status": "195-2024",
+   "code": ""
+  },
+  {
+   "row": 100,
+   "client": "SRI BALAJI VIDYAPEETH",
+   "year": "",
+   "job": "Palms Residence",
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Prabakaran",
+   "status": "196-2024",
+   "code": ""
+  },
+  {
+   "row": 101,
+   "client": "",
+   "year": "",
+   "job": "Palms Residence",
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Prabakaran",
+   "status": "196-204",
+   "code": ""
+  },
+  {
+   "row": 102,
+   "client": "Nadathur Home",
+   "year": "",
+   "job": "Bangalore",
+   "sheet": "",
+   "lead": "KPSR",
+   "status": "065-2022",
+   "code": ""
+  },
+  {
+   "row": 103,
+   "client": "Mr. Ashok Krishnaswamy ( Uimake Architects )",
+   "year": "",
+   "job": "SA Kaizen Voiz @Semmanchery",
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Bijoy",
+   "status": "163-2023",
+   "code": ""
+  },
+  {
+   "row": 104,
+   "client": "IYRA Developers Pvt Ltd",
+   "year": "",
+   "job": "1 OMR Project",
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Kalif",
+   "status": "204-2024",
+   "code": ""
+  },
+  {
+   "row": 105,
+   "client": "Venkataramanan Associates",
+   "year": "",
+   "job": "Syngenta, Goa project.",
+   "sheet": "HVAC & Others",
+   "lead": "KPSR",
+   "status": "113-2023",
+   "code": ""
+  },
+  {
+   "row": 106,
+   "client": "Dugar Housing Limited,",
+   "year": "",
+   "job": "Five Dugar @Nungambakkam",
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Prabakaran",
+   "status": "leave it",
+   "code": ""
+  },
+  {
+   "row": 107,
+   "client": "Mico World Foods LLP",
+   "year": "",
+   "job": "Mushroom factory in pune",
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Kalif",
+   "status": "246-2025",
+   "code": ""
+  },
+  {
+   "row": 108,
+   "client": "Amalgam Design Lab Pvt Ltd",
+   "year": "2025-2026",
+   "job": "RR15 Acre development",
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Moganavel",
+   "status": "264-2025",
+   "code": ""
+  },
+  {
+   "row": 109,
+   "client": "Premier Energies Photovoltaic P Ltd",
+   "year": "2025-2026",
+   "job": "500MW Cell Line",
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Nallasivaraman",
+   "status": "257-2025",
+   "code": ""
+  },
+  {
+   "row": 110,
+   "client": "Premier Energies Global Environment Private Limited",
+   "year": "2025-2026",
+   "job": "4GW Cell Line",
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Nallasivaraman",
+   "status": "260-2025",
+   "code": ""
+  },
+  {
+   "row": 111,
+   "client": "Premier Energies Global Environment Private Limited",
+   "year": "2025-2026",
+   "job": "4GW Module Line",
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Nallasivaraman",
+   "status": "260-2025",
+   "code": ""
+  },
+  {
+   "row": 112,
+   "client": "Tractors and Farm Equipment Ltd",
+   "year": "",
+   "job": "Laboratory @ Perambur",
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Nallasivaraman",
+   "status": "244-2025",
+   "code": ""
+  },
+  {
+   "row": 113,
+   "client": "Coromadel International Limited",
+   "year": "",
+   "job": "CIL Corporate Office - Base Building",
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Bijoy",
+   "status": "210-2024",
+   "code": ""
+  },
+  {
+   "row": 114,
+   "client": "Coromadel International Limited",
+   "year": "",
+   "job": "CIL Corporate Office - Interior Fit out works",
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Bijoy",
+   "status": "210-2024",
+   "code": ""
+  },
+  {
+   "row": 115,
+   "client": "Vastrakala Exports Pvt. Ltd.,",
+   "year": "",
+   "job": "Factory Phase II at Gudapakkam.",
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Bijoy",
+   "status": "218-2024",
+   "code": ""
+  },
+  {
+   "row": 116,
+   "client": "Lagnapriya",
+   "year": "",
+   "job": "Hotel Sidesh @ Coimbatore",
+   "sheet": "HVAC & Others",
+   "lead": "Tamilselvan",
+   "status": "",
+   "code": ""
+  },
+  {
+   "row": 117,
+   "client": "Suswani Foundations (P) Ltd",
+   "year": "2025-2026",
+   "job": "Surana @ Perungudi",
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Bijoy",
+   "status": "270-2025",
+   "code": ""
+  },
+  {
+   "row": 118,
+   "client": "UA Design Studio (P) Ltd",
+   "year": "2025-2026",
+   "job": "Dorado Energy @ Velachery",
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Bijoy",
+   "status": "276-2025",
+   "code": ""
+  },
+  {
+   "row": 119,
+   "client": "G.R Thanga Maligai",
+   "year": "2025-2026",
+   "job": "Tanjore Resort Expansion",
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Richard",
+   "status": "271-2025",
+   "code": ""
+  },
+  {
+   "row": 121,
+   "client": "Skylark Ropelines & Amusement Pvt Ltd",
+   "year": "2025-2026",
+   "job": "Himya Awas",
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Karthick Pandian",
+   "status": "273-2025",
+   "code": ""
+  },
+  {
+   "row": 122,
+   "client": "Sunhera Realty Private Limited",
+   "year": "2025-2026",
+   "job": "Amara Alaaya",
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Tamilselvan",
+   "status": "259-225",
+   "code": ""
+  },
+  {
+   "row": 123,
+   "client": "Auroma Soft Resorts & Hotels Pvt Ltd",
+   "year": "2025-2026",
+   "job": "Viventa @ Pondy",
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Richard",
+   "status": "269-2025",
+   "code": ""
+  },
+  {
+   "row": 124,
+   "client": "Crown Worldwide Group",
+   "year": "2025-2026",
+   "job": "Redhills",
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Nallasivaraman",
+   "status": "058-2022",
+   "code": ""
+  },
+  {
+   "row": 125,
+   "client": "UA Design Studio (P) Ltd",
+   "year": "2025-2026",
+   "job": "Innovacx Tech Labs Pvt Ltd",
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Bijoy",
+   "status": "268-2025",
+   "code": ""
+  },
+  {
+   "row": 126,
+   "client": "Trilogue Studio LLP",
+   "year": "2025-2026",
+   "job": "Apartment at Mylapore",
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Prabakaran",
+   "status": "279-2025",
+   "code": ""
+  },
+  {
+   "row": 127,
+   "client": "Trilogue Studio LLP",
+   "year": "",
+   "job": "Apartment at Besant Nagar",
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Prabakaran",
+   "status": "295-2025",
+   "code": ""
+  },
+  {
+   "row": 128,
+   "client": "Nataraj & Venkat Architects",
+   "year": "2025-2026",
+   "job": "Radio Room @ ECR",
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Bijoy",
+   "status": "281-2025",
+   "code": ""
+  },
+  {
+   "row": 129,
+   "client": "A.V.THOMAS & CO. LTD",
+   "year": "2025-2026",
+   "job": "Ben’s Garden – Boatclub",
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Bijoy",
+   "status": "280-2025",
+   "code": ""
+  },
+  {
+   "row": 130,
+   "client": "Polimer Media Publication",
+   "year": "",
+   "job": "Polimer @ Guindy",
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Bijoy",
+   "status": "287-2025",
+   "code": ""
+  },
+  {
+   "row": 131,
+   "client": "DEVI NARAYANAN HOUSING AND PROPERTY DEVELOPMENTS PRIVATE LIMITED",
+   "year": "",
+   "job": "HVAC System @ Kanathur",
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Prabakaran",
+   "status": "leave it",
+   "code": ""
+  },
+  {
+   "row": 132,
+   "client": "CareerNet Technologies Pvt. Ltd.",
+   "year": "2025-2026",
+   "job": "Indiqube IT park @ Guindy",
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Bijoy",
+   "status": "291-2025",
+   "code": ""
+  },
+  {
+   "row": 133,
+   "client": "IBS Software Private Limited",
+   "year": "",
+   "job": "Chiller Plant Upgrade",
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Karthick Pandian",
+   "status": "320-2026",
+   "code": ""
+  },
+  {
+   "row": 134,
+   "client": "ECO PROTECTION ENGINEERS PRIVATE LIMITED",
+   "year": "2026-2027",
+   "job": "Corporate Office @ Ambattur",
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Moganavel",
+   "status": "316-2026",
+   "code": "check it"
+  },
+  {
+   "row": 135,
+   "client": "Suroj Buildcon Private Limited",
+   "year": "2026-2027",
+   "job": "GBRC BSL - 4",
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Nallasivaraman",
+   "status": "318-2026",
+   "code": ""
+  },
+  {
+   "row": 136,
+   "client": "Artid Architects",
+   "year": "2026-2027",
+   "job": "Chargebee Technologies Pvt Ltd",
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Karthick Pandian",
+   "status": "311-2026",
+   "code": ""
+  },
+  {
+   "row": 137,
+   "client": "Natraj and Venkat Architects",
+   "year": "2026-2027",
+   "job": "Office Building in Kotturpuram for Indus Life Sciences",
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Moganavel",
+   "status": "313-2026",
+   "code": ""
+  },
+  {
+   "row": 138,
+   "client": "Eshwari & Co",
+   "year": "2026-2027",
+   "job": "Skipper @ Kolkatta",
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Karthick Pandian",
+   "status": "",
+   "code": ""
+  },
+  {
+   "row": 139,
+   "client": "Intellect Design arena Limited",
+   "year": "2026-2027",
+   "job": "Polaris",
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Karthick Pandian",
+   "status": "347-2026",
+   "code": ""
+  },
+  {
+   "row": 140,
+   "client": "Encoverplus Packaging Limited",
+   "year": "2026-2027",
+   "job": "Malayala Manhorama",
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Nallasivaraman",
+   "status": "348-2026",
+   "code": ""
+  },
+  {
+   "row": 141,
+   "client": "Space Matrix Design Consultants Private Limited",
+   "year": "2026-2027",
+   "job": "EPAM _Phase 2_D&B",
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Karthick Pandian",
+   "status": "300-2026",
+   "code": ""
+  },
+  {
+   "row": 142,
+   "client": "Sabari Realtors Private Limited - UA Architect Thalambur",
+   "year": "2026-2027",
+   "job": "Sabari Serenity",
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Bijoy",
+   "status": "369-2026",
+   "code": ""
+  },
+  {
+   "row": 143,
+   "client": "SAN ACADEMY",
+   "year": "2026-2027",
+   "job": "Institutional Building",
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Moganavel",
+   "status": "368-2026",
+   "code": ""
+  },
+  {
+   "row": 144,
+   "client": "RARE SS PROPERTIES INDIA PRIVATE LIMITED",
+   "year": "2026-2027",
+   "job": "PROPOSED HOTEL AND ROOM PROJECT AT PORUR",
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Moganavel",
+   "status": "",
+   "code": ""
+  },
+  {
+   "row": 145,
+   "client": "Amogha Office Infra Solution Private Limited",
+   "year": "2026-2027",
+   "job": "MEP consultancy services for HVAC",
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Karthick Pandian",
+   "status": "352-2026",
+   "code": ""
+  },
+  {
+   "row": 146,
+   "client": "WOW FACTORY",
+   "year": "2026-2027",
+   "job": "MEPF",
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Karthick Pandian",
+   "status": "",
+   "code": ""
+  },
+  {
+   "row": 147,
+   "client": "Rathinam Global Foundation",
+   "year": "2026-2027",
+   "job": "Chiller Plant with Hot Water Facility",
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Kalif",
+   "status": "",
+   "code": ""
+  },
+  {
+   "row": 148,
+   "client": "Indian Terrain Fashions Limited",
+   "year": "2026-2027",
+   "job": "ITFL New office",
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Karthick Pandian",
+   "status": "323-2026",
+   "code": ""
+  },
+  {
+   "row": 149,
+   "client": "BASF CATALYSTS INDIA PVT LTD",
+   "year": "2026-2027",
+   "job": "consultancy services for building ventilation",
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Nallasivaraman",
+   "status": "",
+   "code": ""
+  },
+  {
+   "row": 150,
+   "client": "MWP Energy Infra Private Limited",
+   "year": "2026-2027",
+   "job": "BESS projects TN CIVIL and EBoP",
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Moganavel",
+   "status": "",
+   "code": ""
+  },
+  {
+   "row": 151,
+   "client": "Cauvery Buildtech",
+   "year": "2026-2027",
+   "job": "MEP design Consultancy Serivices as per",
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Kalif",
+   "status": "390-2026",
+   "code": ""
+  },
+  {
+   "row": 152,
+   "client": "Space Matrix Design Consultants Private Limited",
+   "year": "2026-2027",
+   "job": "Adani Group_DB_Chennai",
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Karthick Pandian",
+   "status": "296-2026",
+   "code": ""
+  },
+  {
+   "row": 153,
+   "client": "HIGHLAND VALLEY CORPORATION PRIVATE",
+   "year": "2026-2027",
+   "job": "Charges for MEP design - ZOHO",
+   "sheet": "Active Job Sheet",
+   "lead": "hold",
+   "status": "",
+   "code": ""
+  },
+  {
+   "row": 154,
+   "client": "CBRE South Asia Pvt. Ltd",
+   "year": "2026-2027",
+   "job": "MEP Consultancy for CMA CGM,",
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Karthick Pandian",
+   "status": "301-2026",
+   "code": ""
+  },
+  {
+   "row": 155,
+   "client": "FLEXTRONICS TECH (I) Pvt Ltd.",
+   "year": "2026-2027",
+   "job": "Design & Consultancy for the existing Bu",
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Bijoy",
+   "status": "254-2025",
+   "code": ""
+  },
+  {
+   "row": 156,
+   "client": "Span Ventures Pvt Ltd",
+   "year": "2026-2027",
+   "job": "IT Park Projects",
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Karthick Pandian",
+   "status": "",
+   "code": ""
+  },
+  {
+   "row": 157,
+   "client": "Span Ventures Pvt Ltd",
+   "year": "2026-2027",
+   "job": "IT Park Projects",
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Karthick Pandian",
+   "status": "",
+   "code": ""
+  },
+  {
+   "row": 158,
+   "client": "Span Ventures Pvt Ltd",
+   "year": "2026-2027",
+   "job": "RATHINAM- VWR SEZ IT PARK-OPTION -01",
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Karthick Pandian",
+   "status": "",
+   "code": ""
+  },
+  {
+   "row": 159,
+   "client": "Span Ventures Pvt Ltd",
+   "year": "2026-2027",
+   "job": "RATHINAM VWR SEZ IT PARK OPTION -2",
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Karthick Pandian",
+   "status": "",
+   "code": ""
+  },
+  {
+   "row": 160,
+   "client": "GENOME VALLEY PHARMA PARKS AND INCUBATORS",
+   "year": "2026-2027",
+   "job": "NMRD Project",
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Manoj",
+   "status": "",
+   "code": ""
+  },
+  {
+   "row": 161,
+   "client": "Syngenta Bioscineces Pvt Ltd",
+   "year": "2026-2027",
+   "job": "Consulting services for CPM",
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Nallasivaraman",
+   "status": "",
+   "code": ""
+  },
+  {
+   "row": 169,
+   "client": "Total Projects",
+   "year": "",
+   "job": "=A161",
+   "sheet": "",
+   "lead": "",
+   "status": "",
+   "code": ""
+  },
+  {
+   "row": 170,
+   "client": "Active Projects",
+   "year": "",
+   "job": "='Active Jobs '!A137",
+   "sheet": "",
+   "lead": "",
+   "status": "",
+   "code": ""
+  },
+  {
+   "row": 171,
+   "client": "Non-Active Projects",
+   "year": "",
+   "job": "='Non-Active Job '!A23",
+   "sheet": "",
+   "lead": "",
+   "status": "",
+   "code": ""
+  },
+  {
+   "row": 172,
+   "client": "",
+   "year": "",
+   "job": "=SUM(D170:D171)",
+   "sheet": "",
+   "lead": "",
+   "status": "",
+   "code": ""
+  }
+ ],
+ "active": [
+  {
+   "row": 4,
+   "sno": "1.0",
+   "client": "Alwarpet Properties",
+   "job": "Olympia - VBJ IT Park",
+   "status_billed": 0.8,
+   "sheet": "Electrical",
+   "lead": "Mr. Bijoy",
+   "order_date": "02.03.2023",
+   "last_bill": "2026-05-05 00:00:00",
+   "total_pct": 100.0,
+   "billed_pct": 80.0,
+   "to_bill_pct": 20.0,
+   "milestones": [
+    {
+     "pct": 10.0,
+     "desc": "Advance along with work order",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 15.0,
+     "desc": "On submission of Scheme & DBR finalisation",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 20.0,
+     "desc": "on BOQ & onsultant estimate",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 15.0,
+     "desc": "Of Vendor working drawings",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 10.0,
+     "desc": "against completion of 25% of works execution by contractors",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 10.0,
+     "desc": "against completion of 50% of works execution by contractors",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 10.0,
+     "desc": "against completion of 75% of works execution by contractors",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "on system & Documentation, Handing over by contractors",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 5,
+   "sno": "=A4+1",
+   "client": "Olympia Tech Park (Chennai) Pvt Ltd",
+   "job": "Basement Renovation Works",
+   "status_billed": 0.95,
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Bijoy",
+   "order_date": "24.04.2024",
+   "last_bill": "2026-06-03 00:00:00",
+   "total_pct": 100.0,
+   "billed_pct": 95.0,
+   "to_bill_pct": 5.0,
+   "milestones": [
+    {
+     "pct": 30.0,
+     "desc": "Advance along with PO",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 20.0,
+     "desc": "On Submission of Design Basis Report",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 20.0,
+     "desc": "On Submission of Schematic Drawings",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 25.0,
+     "desc": "On Submission of Final drawings and BOQ",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 5.0,
+     "desc": "On Completion",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 6,
+   "sno": "=A5+1",
+   "client": "Alwarpet Properties",
+   "job": "Olympia - Elite - Perungudi",
+   "status_billed": 0.6,
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Bijoy",
+   "order_date": "27.05.2024",
+   "last_bill": "19.02.2026",
+   "total_pct": 100.0,
+   "billed_pct": 60.0,
+   "to_bill_pct": 40.0,
+   "milestones": [
+    {
+     "pct": 10.0,
+     "desc": "Advance along with work order",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 15.0,
+     "desc": "On submission of Scheme & DBR finalisation",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 20.0,
+     "desc": "on BOQ & Consultant estimate",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 15.0,
+     "desc": "Of Vendor working drawings",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 10.0,
+     "desc": "against completion of 25% of works execution by contractors",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "against completion of 50% of works execution by contractors",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "against completion of 75% of works execution by contractors",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "on system & Documentation, Handing over by contractors",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 7,
+   "sno": "=A6+1",
+   "client": "Alwarpet Properties Pvt Ltd",
+   "job": "W.S Industries - Porur",
+   "status_billed": 0.1,
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Bijoy",
+   "order_date": "09.04.2025",
+   "last_bill": "18.04.2025",
+   "total_pct": 100.0,
+   "billed_pct": 10.0,
+   "to_bill_pct": 90.0,
+   "milestones": [
+    {
+     "pct": 10.0,
+     "desc": "Advance along with work order",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 15.0,
+     "desc": "On submission of Scheme & DBR finalisation",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 20.0,
+     "desc": "on BOQ & Consultant estimate",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 15.0,
+     "desc": "Of Vendor working drawings",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "against completion of 25% of works execution by contractors",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "against completion of 50% of works execution by contractors",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "against completion of 75% of works execution by contractors",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "on system & Documentation, Handing over by contractors",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 8,
+   "sno": "=A7+1",
+   "client": "Alwarpet properties Pvt Ltd",
+   "job": "Olympia @ Guindy",
+   "status_billed": 0.1,
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Bijoy",
+   "order_date": "24.02.2026",
+   "last_bill": "_",
+   "total_pct": 100.0,
+   "billed_pct": 10.0,
+   "to_bill_pct": 90.0,
+   "milestones": [
+    {
+     "pct": 10.0,
+     "desc": "Upon Advance along with work order",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 15.0,
+     "desc": "Upon On submission of scheme & DBR finalization",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 20.0,
+     "desc": "Upon On BOQ & Consultants estimate",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 15.0,
+     "desc": "Upon on vendor working drawings",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "Upon against completion of 25% of work executive by the vendor",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "Upon against completion of 50% of work executive by the vendor",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "Upon against completion of 75% of work executive by the vendor",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "upon on system documentation & handling over by vendor",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 9,
+   "sno": "=A8+1",
+   "client": "Khivraj Vahan Private Limited",
+   "job": "Honda Showroom building @ Ambattur",
+   "status_billed": 0.1,
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Bijoy",
+   "order_date": "2026-08-24 00:00:00",
+   "last_bill": "2026-08-25 00:00:00",
+   "total_pct": 100.0,
+   "billed_pct": 10.0,
+   "to_bill_pct": 90.0,
+   "milestones": [
+    {
+     "pct": 10.0,
+     "desc": "Upon Advance along with work order",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 15.0,
+     "desc": "Upon On submission of scheme & DBR finalization",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 20.0,
+     "desc": "Upon On BOQ & Consultants estimate",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 15.0,
+     "desc": "Upon on vendor working drawings",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "Upon against completion of 25% of work executive by the contractor",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "Upon against completion of 50% of work executive by the contractor",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "Upon against completion of 75% of work executive by the contractor",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "upon on system documentation & handling over by contractor",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 10,
+   "sno": "=A9+1",
+   "client": "ALWARPET PROPERTIES PVT LTD",
+   "job": "Khivraj Mansion",
+   "status_billed": 0.1,
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Bijoy",
+   "order_date": "2026-08-24 00:00:00",
+   "last_bill": "2026-08-28 00:00:00",
+   "total_pct": 100.0,
+   "billed_pct": 10.0,
+   "to_bill_pct": 90.0,
+   "milestones": [
+    {
+     "pct": 10.0,
+     "desc": "Upon Advance along with work order",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 15.0,
+     "desc": "Upon On submission of scheme & DBR finalization",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 20.0,
+     "desc": "Upon On BOQ & Consultants estimate",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 15.0,
+     "desc": "Upon on vendor working drawings",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "Upon against completion of 25% of work executive by the contractor",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "Upon against completion of 50% of work executive by the contractor",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "Upon against completion of 75% of work executive by the contractor",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "upon on system documentation & handling over by contractor",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 11,
+   "sno": "=A10+1",
+   "client": "OLYMPIA TECH PARK ( CHENNAI) PRIVATE LIMITED",
+   "job": "OLYMPIA OFFICE 7TH FLOOR",
+   "status_billed": 0.7,
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Bijoy",
+   "order_date": "2026-08-24 00:00:00",
+   "last_bill": "2026-08-28 00:00:00",
+   "total_pct": 100.0,
+   "billed_pct": 70.0,
+   "to_bill_pct": 30.0,
+   "milestones": [
+    {
+     "pct": 10.0,
+     "desc": "Upon Advance along with work order",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 15.0,
+     "desc": "Upon On submission of scheme & DBR finalization",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 20.0,
+     "desc": "Upon On BOQ & Consultants estimate",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 15.0,
+     "desc": "Upon on vendor working drawings",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 10.0,
+     "desc": "Upon against completion of 25% of work executive by the contractor",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 10.0,
+     "desc": "Upon against completion of 50% of work executive by the contractor",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "Upon against completion of 75% of work executive by the contractor",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "upon on system documentation & handling over by contractor",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 14,
+   "sno": "=A11+1",
+   "client": "Prestige OMR Ventures LLP",
+   "job": "Forum One Mall",
+   "status_billed": 1.0,
+   "sheet": "Electrical",
+   "lead": "Mr. Moganavel",
+   "order_date": "30.12.2021",
+   "last_bill": "01.02.2022",
+   "total_pct": 100.0,
+   "billed_pct": 100.0,
+   "to_bill_pct": 0.0,
+   "milestones": [
+    {
+     "pct": 5.0,
+     "desc": "Advance along with work order",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 5.0,
+     "desc": "concept approval",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 10.0,
+     "desc": "Schematic stage closure and preparation and submission of sanction / NOC drawings",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "on submission and approvals of priced BOQ's tender documents",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "on receipt of approvals",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 5.0,
+     "desc": "on appointment of main contractor of respective areas blocks",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 5.0,
+     "desc": "on submission of first set of GFC drawings and approval of Shop drawings comprising of all layouts",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 40.0,
+     "desc": "construction period which shall be 30 months from the date of start of main activity of respective areas / blocks",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 5.0,
+     "desc": "On receipt of occupation certificate",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 5.0,
+     "desc": "on issue of As-Built drawings",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 15,
+   "sno": "9A",
+   "client": "Prestige OMR Ventures LLP",
+   "job": "Forum One Mall",
+   "status_billed": 0.3,
+   "sheet": "Electrical",
+   "lead": "Mr. Moganavel",
+   "order_date": "30.12.2021",
+   "last_bill": "10.02.2026",
+   "total_pct": 100.0,
+   "billed_pct": 30.0,
+   "to_bill_pct": 70.0,
+   "milestones": [
+    {
+     "pct": 5.0,
+     "desc": "Advance along with work order",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 5.0,
+     "desc": "concept approval",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 10.0,
+     "desc": "Schematic stage closure and preparation and submission of sanction / NOC drawings",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 10.0,
+     "desc": "on submission and approvals of priced BOQ's tender documents",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 10.0,
+     "desc": "on receipt of approvals",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 5.0,
+     "desc": "on appointment of main contractor of respective areas blocks",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 5.0,
+     "desc": "on submission of first set of GFC drawings and approval of Shop drawings comprising of all layouts",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 40.0,
+     "desc": "construction period which shall be 30 months from the date of start of main activity of respective areas / blocks",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 5.0,
+     "desc": "On receipt of occupation certificate",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 5.0,
+     "desc": "on issue of As-Built drawings",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 16,
+   "sno": "9B",
+   "client": "Prestige OMR Venture LLP",
+   "job": "BIM Modeling Work at Forum One Mall",
+   "status_billed": 0.0,
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Moganavel",
+   "order_date": "_",
+   "last_bill": "_",
+   "total_pct": 100.0,
+   "billed_pct": 0.0,
+   "to_bill_pct": 100.0,
+   "milestones": [
+    {
+     "pct": 5.0,
+     "desc": "Submission and approval of BIM Execution plan & site model",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 5.0,
+     "desc": "CDE, establish communication & collabaration protocol and project setup",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "Audit(clash & hygiene) report closure at SD stage and cut-fill analysis",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "Audit (Clash & hygiene) report closure at 50% DD stage",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "Audit (Clash & hygiene) report closure at 100% DD stage",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 5.0,
+     "desc": "Closure of clash free coordinated final GFC models",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "Approval and completion of GFC drawings and BOQ",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 5.0,
+     "desc": "Handing over BIM booklet for construction(soft copy)",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 15.0,
+     "desc": "Approval and completion of 50% construction stage",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 15.0,
+     "desc": "Approval and completion of 100% construction stage",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "Verification of as-built models & as-built drawings",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 17,
+   "sno": "=A14+1",
+   "client": "Prestige Garden Resorts Pvt Ltd",
+   "job": "W Hotel / 13 Degree North Mall",
+   "status_billed": 0.55,
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Richard",
+   "order_date": "20.10.2023",
+   "last_bill": "2026-06-05 00:00:00",
+   "total_pct": 100.0,
+   "billed_pct": 55.0,
+   "to_bill_pct": 45.0,
+   "milestones": [
+    {
+     "pct": 10.0,
+     "desc": "Advance along with work order",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 10.0,
+     "desc": "on apporval of DBR & equipment locations",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 10.0,
+     "desc": "on approval of sizing of equipment and drawings",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 10.0,
+     "desc": "on approval of Drawings and Tender",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 60.0,
+     "desc": "Balance 60% monthly basis payment for 2 years",
+     "status": "pending",
+     "colour": "FFFF00"
+    }
+   ]
+  },
+  {
+   "row": 18,
+   "sno": "",
+   "client": "Prestige Hospitality Ventures Limited",
+   "job": "W Hotel Bengaluru",
+   "status_billed": 0.68,
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Richard",
+   "order_date": "13.03.2025",
+   "last_bill": "2026-06-05 00:00:00",
+   "total_pct": 100.0,
+   "billed_pct": 68.0,
+   "to_bill_pct": 32.0,
+   "milestones": [
+    {
+     "pct": 10.0,
+     "desc": "Advance along with work order",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 10.0,
+     "desc": "on apporval of DBR & equipment locations",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 10.0,
+     "desc": "on approval of sizing of equipment and drawings",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 10.0,
+     "desc": "on approval of Drawings and Tender",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 60.0,
+     "desc": "Balance 60% monthly basis payment for 2 years",
+     "status": "pending",
+     "colour": "FFFF00"
+    }
+   ]
+  },
+  {
+   "row": 19,
+   "sno": "=A17+1",
+   "client": "Prestige MRG Eco Ventures - Villa",
+   "job": "JW Marriott Estate Residences",
+   "status_billed": 0.43,
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Richard",
+   "order_date": "19.01.2026",
+   "last_bill": "28.02.2026",
+   "total_pct": 100.0,
+   "billed_pct": 27.75,
+   "to_bill_pct": 72.25,
+   "milestones": [
+    {
+     "pct": 10.0,
+     "desc": "Mobilization",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 10.0,
+     "desc": "Concept Stage ( 2 Stage upon 50%-5% & upon 100%-5%)",
+     "status": "pending",
+     "colour": "FFFF00"
+    },
+    {
+     "pct": 5.0,
+     "desc": "Authority Submission",
+     "status": "pending",
+     "colour": "FFFF00"
+    },
+    {
+     "pct": 10.0,
+     "desc": "Schematic Design Stage (2 Stage 50%-5% & 100%-5%)",
+     "status": "pending",
+     "colour": "FFFF00"
+    },
+    {
+     "pct": 5.0,
+     "desc": "Submission of Tender drawings and BOQ's",
+     "status": "pending",
+     "colour": "FFFF00"
+    },
+    {
+     "pct": 20.0,
+     "desc": "Detailed MEP Design (4 Stages - 40% -5%, 60% - 5%, 80% - 5%, 100% -5%)",
+     "status": "pending",
+     "colour": "FFFF00"
+    },
+    {
+     "pct": 25.0,
+     "desc": "GFC construction drawing - GFC drawings issued based on progress of construction over a period of 24 months or as mutually agreed by Employer Rep and Consultant Rep",
+     "status": "pending",
+     "colour": "FFFF00"
+    },
+    {
+     "pct": 5.0,
+     "desc": "Approved of shop drawings",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 5.0,
+     "desc": "Upon Completion & As built Drawing",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 5.0,
+     "desc": "Testing and Commissioning of MEP Systems on or Before 6 months from Start of Possession",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 20,
+   "sno": "=A19+1",
+   "client": "Prestige MRG Eco Ventures - Hotel",
+   "job": "JW Marriott Plantation Estate",
+   "status_billed": 0.2,
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Richard",
+   "order_date": "19.01.2026",
+   "last_bill": "2026-06-12 00:00:00",
+   "total_pct": 100.0,
+   "billed_pct": 20.0,
+   "to_bill_pct": 80.0,
+   "milestones": [
+    {
+     "pct": 10.0,
+     "desc": "Mobilization",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 10.0,
+     "desc": "Concept Stage ( 2 Stage upon 50%-5% & upon 100%-5%)",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 5.0,
+     "desc": "Authority Submission",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 10.0,
+     "desc": "Schematic Design Stage (2 Stage 50%-5% & 100%-5%)",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 5.0,
+     "desc": "Submission of Tender drawings and BOQ's",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 20.0,
+     "desc": "Detailed MEP Design (4 Stages - 40% -5%, 60% - 5%, 80% - 5%, 100% -5%)",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 25.0,
+     "desc": "GFC construction drawing - GFC drawings issued based on progress of construction over a period of 24 months or as mutually agreed by Employer Rep and Consultant Rep",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 5.0,
+     "desc": "Approved of shop drawings",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 5.0,
+     "desc": "Upon Completion & As built Drawing",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 5.0,
+     "desc": "Testing and Commissioning of MEP Systems on or Before 6 months from Start of Possession",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 23,
+   "sno": "=A20+1",
+   "client": "Casa Grand",
+   "job": "Casa Grand - Pammal",
+   "status_billed": 0.45,
+   "sheet": "Electrical",
+   "lead": "Mr. Prabakaran",
+   "order_date": "11.07.2023",
+   "last_bill": "2026-06-12 00:00:00",
+   "total_pct": 100.0,
+   "billed_pct": 45.0,
+   "to_bill_pct": 55.0,
+   "milestones": [
+    {
+     "pct": 5.0,
+     "desc": "On Preparation & Submission of all approval drawings required for statutory compliance",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 5.0,
+     "desc": "On receipt of authority approval & EIA Compliance",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 25.0,
+     "desc": "On Scheme finalization and submission of MEP Tender Set (Tender drawings , SLD,BOQ, specification,list of approved makes/brand & OTY take off sheet on pro rata basis )- Ref WO",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 30.0,
+     "desc": "On sumbission of GFC drawings , Payable on pro rata basis",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "On Completion of 50% works",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "On Completion of 75% works",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "On Completion of 100% of work execution",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 5.0,
+     "desc": "Completion of MEP works",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 24,
+   "sno": "=A23+1",
+   "client": "Casa Grand",
+   "job": "Casa Grand - Kundrathur",
+   "status_billed": 0.68,
+   "sheet": "Electrical",
+   "lead": "Mr. Prabakaran",
+   "order_date": "31.07.2023",
+   "last_bill": "2026-06-17 00:00:00",
+   "total_pct": 100.0,
+   "billed_pct": 68.0,
+   "to_bill_pct": 32.0,
+   "milestones": [
+    {
+     "pct": 5.0,
+     "desc": "On Advance along with work order",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 10.0,
+     "desc": "On approval of statutory drawings",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 15.0,
+     "desc": "On Submission of finalization of all schematic designs",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 15.0,
+     "desc": "On submission of detailed designs + Finalized Cost estimates",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 15.0,
+     "desc": "on Completion of GFC",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 30.0,
+     "desc": "Construction period - In equal installments as per construction basis of work",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "On submission of built drawings / Final Completion Certificate",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 25,
+   "sno": "=A24+1",
+   "client": "casa Grand",
+   "job": "Sholinganallur",
+   "status_billed": 0.64,
+   "sheet": "Electrical",
+   "lead": "Mr. Prabakaran",
+   "order_date": "31.01.2024",
+   "last_bill": "2026-07-17 00:00:00",
+   "total_pct": 100.0,
+   "billed_pct": 64.0,
+   "to_bill_pct": 36.0,
+   "milestones": [
+    {
+     "pct": 5.0,
+     "desc": "On Advance along with work order",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 10.0,
+     "desc": "On approval of statutory drawings",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 15.0,
+     "desc": "On Submission of finalization of all schematic designs",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 15.0,
+     "desc": "On submission of detailed designs + Finalized Cost estimates",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 15.0,
+     "desc": "on Completion of GFC",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 30.0,
+     "desc": "Construction period - In equal installments as per construction basis of work",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "On submission of built drawings / Final Completion Certificate",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 26,
+   "sno": "=A25+1",
+   "client": "casa Grand",
+   "job": "CG-Suncity",
+   "status_billed": 0.65,
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Prabakaran",
+   "order_date": "04.04.2024",
+   "last_bill": "2026-05-20 00:00:00",
+   "total_pct": 100.0,
+   "billed_pct": 65.0,
+   "to_bill_pct": 35.0,
+   "milestones": [
+    {
+     "pct": 5.0,
+     "desc": "On appointment",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 10.0,
+     "desc": "Against getting approval",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 15.0,
+     "desc": "On Completion of concept plan",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 15.0,
+     "desc": "Upon appl-designs+finalised cost est",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 15.0,
+     "desc": "Against completion release of GFC drawing",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 30.0,
+     "desc": "Upon exe. Stage ( on prorata basis )",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "Upon completion of construction drawings",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 27,
+   "sno": "=A26+1",
+   "client": "Casagrand Primier Builder Limited",
+   "job": "CG- Pudur",
+   "status_billed": 0.05,
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Prabakaran",
+   "order_date": "2026-07-15 00:00:00",
+   "last_bill": "2026-08-26 00:00:00",
+   "total_pct": 100.0,
+   "billed_pct": 5.0,
+   "to_bill_pct": 95.0,
+   "milestones": [
+    {
+     "pct": 5.0,
+     "desc": "CV shall be paid along with work order (Retainer Fee)",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 10.0,
+     "desc": "CV shall be paid against preparation, co ordination & submission of concept closure final drawings and all relevant documents for approval submission",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 5.0,
+     "desc": "CV shall be paid against receiving the approval of statutory drawings from authorities",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "CV shall be paid against submission of finalization of all schematic and detailed designs.",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 15.0,
+     "desc": "CV shall be paid against submission of Finalized cost estimates which includes tender set drawings, BOQ, rate analysis summary, quantity take off sheet in editable format & List of approved makes.",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 30.0,
+     "desc": "CV shall be paid against completion of construction drawings (GFC +Specification details etc.,).",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 20.0,
+     "desc": "CV shall be paid during construction period in equal quarterly instalments as per construction on the basis of work progress.",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 5.0,
+     "desc": "CV shall be paid against closure of as built drawings submitted by project team/Final completion certificates. (Post construction stage)",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 28,
+   "sno": "=A27+1",
+   "client": "CASAGRAND COVAAN PRIVATE LIMITED",
+   "job": "CG - SULUR VILLAS",
+   "status_billed": 0.0,
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Prabakaran",
+   "order_date": "02.09.2026",
+   "last_bill": "",
+   "total_pct": 100.0,
+   "billed_pct": 0.0,
+   "to_bill_pct": 100.0,
+   "milestones": [
+    {
+     "pct": 5.0,
+     "desc": "CV shall be paid along with work order",
+     "status": "pending",
+     "colour": "FFFF00"
+    },
+    {
+     "pct": 10.0,
+     "desc": "CV shall be paid against receiving the approval of statutory drawings",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 15.0,
+     "desc": "CV shall be paid against submission of finalization of all schematic designs.",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 15.0,
+     "desc": "CV shall be paid against submission of detail design +Finalized cost estimates",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 15.0,
+     "desc": "CV shall be paid against completion of construction drawings (GFC +Specification details etc.,).",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 30.0,
+     "desc": "CV shall be paid during construction period in equal quarterly installments as per construction on the basis of work progress.",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "CV shall be paid against closure of as built drawings submitted by project team/Final completion certificates (Post construction stage)",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 31,
+   "sno": "=A28+1",
+   "client": "Shilpa Architects",
+   "job": "TNPCB",
+   "status_billed": 0.5,
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Bijoy",
+   "order_date": "08.11.2024",
+   "last_bill": "28.11.2025",
+   "total_pct": 100.0,
+   "billed_pct": 50.0,
+   "to_bill_pct": 50.0,
+   "milestones": [
+    {
+     "pct": 10.0,
+     "desc": "Conceptual design",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 20.0,
+     "desc": "Submission of draft technical drawings in coordination with the stakeholders",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 20.0,
+     "desc": "Submission of Tender, material specifications, BOQ and GFC MEP, Fire and life safety, vertical transprtation, Graphic design and signages.DGS, HVAC, CCTV, Cabling work ( Telephone & Data ), street lightning STP/ETP & other related works",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 25.0,
+     "desc": "Design supervision during the construction period and till the completion of the project",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 20.0,
+     "desc": "Interior design stage",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 5.0,
+     "desc": "Completion and verification of as built drawings",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 32,
+   "sno": "=A31+1",
+   "client": "Shilpa Architects",
+   "job": "RK Salai",
+   "status_billed": 0.2,
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Bijoy",
+   "order_date": "21.02.2025",
+   "last_bill": "01.08.2025",
+   "total_pct": 100.0,
+   "billed_pct": 20.0,
+   "to_bill_pct": 80.0,
+   "milestones": [
+    {
+     "pct": 10.0,
+     "desc": "MEP Conceptual design - Advance",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 10.0,
+     "desc": "Concept",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 10.0,
+     "desc": "Schematic / Statutory stage",
+     "status": "pending",
+     "colour": "FFFF00"
+    },
+    {
+     "pct": 25.0,
+     "desc": "Tender stage",
+     "status": "pending",
+     "colour": "FFFF00"
+    },
+    {
+     "pct": 40.0,
+     "desc": "Construction documentation stage",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 5.0,
+     "desc": "Post Construction stage",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 33,
+   "sno": "=A32+1",
+   "client": "Shilpa Architects",
+   "job": "VGN",
+   "status_billed": 0.55,
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Bijoy",
+   "order_date": "21.02.2025",
+   "last_bill": "28.11.2025",
+   "total_pct": 100.0,
+   "billed_pct": 55.0,
+   "to_bill_pct": 45.0,
+   "milestones": [
+    {
+     "pct": 10.0,
+     "desc": "MEP Conceptual design - Advance",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 10.0,
+     "desc": "Concept",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 10.0,
+     "desc": "Schematic / Statutory stage",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 25.0,
+     "desc": "Tender stage",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 40.0,
+     "desc": "Construction documentation stage",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 5.0,
+     "desc": "Post Construction stage",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 34,
+   "sno": "=A33+1",
+   "client": "Shilpa Architects",
+   "job": "GN Shetty Road @ T Nagar",
+   "status_billed": 0.0,
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Bijoy",
+   "order_date": "04.06.2026",
+   "last_bill": "_",
+   "total_pct": 100.0,
+   "billed_pct": 0.0,
+   "to_bill_pct": 100.0,
+   "milestones": [
+    {
+     "pct": 10.0,
+     "desc": "Advance",
+     "status": "pending",
+     "colour": "FFFF00"
+    },
+    {
+     "pct": 10.0,
+     "desc": "On concept sage",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "On schematic / statory stage",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 25.0,
+     "desc": "On Tendor stage",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 40.0,
+     "desc": "On construction documentation stage",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 5.0,
+     "desc": "Post Construction stage",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 39,
+   "sno": "=A36+1",
+   "client": "Baashyam Developers",
+   "job": "Baashyam - Adyar Gate Villa",
+   "status_billed": 0.4,
+   "sheet": "Electrical/HVAC & Others",
+   "lead": "Mr. Richard",
+   "order_date": "10.08.2023",
+   "last_bill": "04.09.2023",
+   "total_pct": 100.0,
+   "billed_pct": 40.0,
+   "to_bill_pct": 60.0,
+   "milestones": [
+    {
+     "pct": 40.0,
+     "desc": "Advance along with Work Order",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 40.0,
+     "desc": "On Submission of Design Basis Report, Schematic Drawings & Final drawings and BOQ",
+     "status": "pending",
+     "colour": "FFFF00"
+    },
+    {
+     "pct": 20.0,
+     "desc": "On Completion of the project",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 40,
+   "sno": "=A39+1",
+   "client": "Baashyam Construction P Ltd",
+   "job": "Baashyam - Poes Gardern - Royal Damera",
+   "status_billed": 0.9,
+   "sheet": "Electrical/HVAC & Others",
+   "lead": "Mr. Tamilselvan",
+   "order_date": "19.09.2022",
+   "last_bill": "03.10.2024",
+   "total_pct": 100.0,
+   "billed_pct": 90.0,
+   "to_bill_pct": 10.0,
+   "milestones": [
+    {
+     "pct": 25.0,
+     "desc": "Advance along with Work Order",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 25.0,
+     "desc": "On Submission of Design Basis Report",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 25.0,
+     "desc": "On Submission of Schematic Drawings",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 15.0,
+     "desc": "On Submission of Final drawings and BOQ",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 10.0,
+     "desc": "On Completion of the project",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 41,
+   "sno": "=A40+1",
+   "client": "Baashyam Construction P Ltd",
+   "job": "Baashyam - Koyembedu - Crown Residence",
+   "status_billed": 0.75,
+   "sheet": "Electrical/HVAC & Others",
+   "lead": "Mr. Tamilselvan",
+   "order_date": "26.02.2020",
+   "last_bill": "03.02.2023",
+   "total_pct": 100.0,
+   "billed_pct": 75.0,
+   "to_bill_pct": 25.0,
+   "milestones": [
+    {
+     "pct": 15.0,
+     "desc": "Along with Work Order",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 10.0,
+     "desc": "On Submission of Design Basis Report",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 15.0,
+     "desc": "On Submission of Schematic Drawings",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 15.0,
+     "desc": "On Submission of tender stage document & BOQ with cost estimate",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 20.0,
+     "desc": "On Submission of Final drawings and BOQ",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 20.0,
+     "desc": "During erection shall be paid on equated monthly installment with the tenure of the project fixed",
+     "status": "pending",
+     "colour": "FFFF00"
+    },
+    {
+     "pct": 5.0,
+     "desc": "On Completion of the project",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 42,
+   "sno": "=A41+1",
+   "client": "Baashyam Construction P Ltd",
+   "job": "Baashyam - Srinivasa Theater",
+   "status_billed": 0.65,
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Tamilselvan",
+   "order_date": "30.11.2023",
+   "last_bill": "18.08.2025",
+   "total_pct": 100.0,
+   "billed_pct": 65.0,
+   "to_bill_pct": 35.0,
+   "milestones": [
+    {
+     "pct": 10.0,
+     "desc": "Along with Work Order",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 10.0,
+     "desc": "On Submission of Design Basis Report",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 20.0,
+     "desc": "On Submission of Schematic Drawings",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 25.0,
+     "desc": "On Submission of Co ordinated with GFC drawings",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 30.0,
+     "desc": "On sumission of site visit report during work progress",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 5.0,
+     "desc": "On Completion of defect liablity period of the project",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 43,
+   "sno": "=A42+1",
+   "client": "Baashyam Construction P Ltd",
+   "job": "Baashyam - Boat club",
+   "status_billed": 0.75,
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Tamilselvan",
+   "order_date": "09.12.2023",
+   "last_bill": "2026-06-20 00:00:00",
+   "total_pct": 100.0,
+   "billed_pct": 75.0,
+   "to_bill_pct": 25.0,
+   "milestones": [
+    {
+     "pct": 25.0,
+     "desc": "Along with Work Order",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 25.0,
+     "desc": "On Submission of Design Basis Report",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 25.0,
+     "desc": "On Submission of Schematic Drawings",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 15.0,
+     "desc": "On Submission final drawings & BOQ",
+     "status": "pending",
+     "colour": "FFFF00"
+    },
+    {
+     "pct": 10.0,
+     "desc": "On Completionof the Project",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 44,
+   "sno": "=A43+1",
+   "client": "Adyar Gate Hotels Ltd.,",
+   "job": "Intercontinental Chennai Mahabalipuram Resort",
+   "status_billed": 1.0,
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Richard",
+   "order_date": "15.12.2024",
+   "last_bill": "26.04.2025",
+   "total_pct": 100.0,
+   "billed_pct": 100.0,
+   "to_bill_pct": 0.0,
+   "milestones": [
+    {
+     "pct": 30.0,
+     "desc": "Advance along with work order",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 40.0,
+     "desc": "On Submission of HVAC Inspection report",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 20.0,
+     "desc": "On submission of drawings",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 10.0,
+     "desc": "On Completion",
+     "status": "billed",
+     "colour": "92D050"
+    }
+   ]
+  },
+  {
+   "row": 45,
+   "sno": "31.0",
+   "client": "Baashyam Construction P Ltd",
+   "job": "Tower 14 & 15 CROWN RESIDENCES",
+   "status_billed": 0.0,
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Prabakaran",
+   "order_date": "2026-09-16 00:00:00",
+   "last_bill": "",
+   "total_pct": 100.0,
+   "billed_pct": null,
+   "to_bill_pct": null,
+   "milestones": [
+    {
+     "pct": 15.0,
+     "desc": "Advance Along with work order",
+     "status": "pending",
+     "colour": "FFFF00"
+    },
+    {
+     "pct": 10.0,
+     "desc": "On submission of design basic report",
+     "status": "pending",
+     "colour": "FFFF00"
+    },
+    {
+     "pct": 15.0,
+     "desc": "On Submission of Schematic Drawings",
+     "status": "pending",
+     "colour": "FFFF00"
+    },
+    {
+     "pct": 15.0,
+     "desc": "On Submission of tender stage document & BOQ with cost estimate",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 20.0,
+     "desc": "On Submission of Final drawings and BOQ",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 20.0,
+     "desc": "During erection shall be paid on equated monthly installment with the tenure of the project fixed",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 5.0,
+     "desc": "On Completion of defect liability period of the project",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 48,
+   "sno": "32.0",
+   "client": "TVS Motor company limited",
+   "job": "Lobby Renovation",
+   "status_billed": 0.95,
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Prabakaran",
+   "order_date": "11.07.2024",
+   "last_bill": "26.06.2025",
+   "total_pct": 100.0,
+   "billed_pct": 95.0,
+   "to_bill_pct": 5.0,
+   "milestones": [
+    {
+     "pct": 30.0,
+     "desc": "along with Work Order",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 25.0,
+     "desc": "on submission of DBR",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 40.0,
+     "desc": "against completion of Tender BOQ",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 5.0,
+     "desc": "on completion",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 49,
+   "sno": "=A48+1",
+   "client": "TVS Holdings Ltd",
+   "job": "Maharaja Nagar @ Tirunelveli",
+   "status_billed": 0.95,
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Prabakaran",
+   "order_date": "",
+   "last_bill": "14.10.2025",
+   "total_pct": 100.0,
+   "billed_pct": 95.0,
+   "to_bill_pct": 5.0,
+   "milestones": [
+    {
+     "pct": 30.0,
+     "desc": "along with Work Order",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 25.0,
+     "desc": "on submission of DBR",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 40.0,
+     "desc": "against completion of Tender BOQ",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 5.0,
+     "desc": "On completion.",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 50,
+   "sno": "=A49+1",
+   "client": "TVS Motor company limited",
+   "job": "Coimbatore House G+1",
+   "status_billed": 0.95,
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Prabakaran",
+   "order_date": "20.06.2025",
+   "last_bill": "17.10.2025",
+   "total_pct": 100.0,
+   "billed_pct": 95.0,
+   "to_bill_pct": 5.0,
+   "milestones": [
+    {
+     "pct": 30.0,
+     "desc": "along with Work Order",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 25.0,
+     "desc": "on submission of DBR",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 40.0,
+     "desc": "against completion of Tender BOQ",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 5.0,
+     "desc": "on completion",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 51,
+   "sno": "=A50+1",
+   "client": "TVS Motor company limited",
+   "job": "SV Residence @ Kotturpuram",
+   "status_billed": 0.9,
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Prabakaran",
+   "order_date": "",
+   "last_bill": "01.08.2025",
+   "total_pct": 100.0,
+   "billed_pct": 90.0,
+   "to_bill_pct": 10.0,
+   "milestones": [
+    {
+     "pct": 30.0,
+     "desc": "along with Work Order",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 25.0,
+     "desc": "on submission of Schematic design",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 40.0,
+     "desc": "on submission of TFA details",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 5.0,
+     "desc": "On Completion",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 52,
+   "sno": "=A51+1",
+   "client": "TVS Motor company limited",
+   "job": "10B Boat Club Residential Bungalow",
+   "status_billed": 0.6,
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Prabakaran",
+   "order_date": "2026-08-10 00:00:00",
+   "last_bill": "2026-08-24 00:00:00",
+   "total_pct": 100.0,
+   "billed_pct": 60.0,
+   "to_bill_pct": 40.0,
+   "milestones": [
+    {
+     "pct": 20.0,
+     "desc": "Advance at the beginning of the project",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 20.0,
+     "desc": "Against the submission of GFC",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 20.0,
+     "desc": "Against the submission of BOQ",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 20.0,
+     "desc": "Against the vendor finalization",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 20.0,
+     "desc": "The completion of the project",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 55,
+   "sno": "=A52+1",
+   "client": "DLF POWER & SERVICES LIMITED",
+   "job": "Peer review of Fitout MEPFF works chennai",
+   "status_billed": 0.58,
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Karthick Pandian",
+   "order_date": "2026-08-11 00:00:00",
+   "last_bill": "",
+   "total_pct": 100.0,
+   "billed_pct": 50.0,
+   "to_bill_pct": 50.0,
+   "milestones": []
+  },
+  {
+   "row": 56,
+   "sno": "=A55+1",
+   "client": "DLF CYBER CITY DEVELOPERS LTD",
+   "job": "IT Hyd Upgrad Work Hyderabad",
+   "status_billed": 0.3,
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Bijoy",
+   "order_date": "2025-11-05 00:00:00",
+   "last_bill": "",
+   "total_pct": 100.0,
+   "billed_pct": 30.0,
+   "to_bill_pct": 70.0,
+   "milestones": [
+    {
+     "pct": 30.0,
+     "desc": "Advance Along with Work Order",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 30.0,
+     "desc": "Against Review of Drawing",
+     "status": "pending",
+     "colour": "FFFF00"
+    },
+    {
+     "pct": 30.0,
+     "desc": "Against Review of BOQ and specification",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "On Completion",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 57,
+   "sno": "=A56+1",
+   "client": "DLF CYBER CITY DEVELOPERS LTD",
+   "job": "IT Hyd Upgrad Work Chennai",
+   "status_billed": 0.3,
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Bijoy",
+   "order_date": "2025-11-05 00:00:00",
+   "last_bill": "",
+   "total_pct": 100.0,
+   "billed_pct": 30.0,
+   "to_bill_pct": 70.0,
+   "milestones": [
+    {
+     "pct": 30.0,
+     "desc": "Advance Along with Work Order",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 30.0,
+     "desc": "Against Review of Drawing",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 30.0,
+     "desc": "Against Review of BOQ and specification",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "On Completion",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 60,
+   "sno": "=A57+1",
+   "client": "QUADRA ARCHITECTS P. LTD.",
+   "job": "Madras Special Economic Zone Authority",
+   "status_billed": 0.2,
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Karthick Pandian",
+   "order_date": "2026-07-20 00:00:00",
+   "last_bill": "",
+   "total_pct": 100.0,
+   "billed_pct": 20.0,
+   "to_bill_pct": 80.0,
+   "milestones": [
+    {
+     "pct": 20.0,
+     "desc": "Submission of final DPR and its approval from client",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 25.0,
+     "desc": "Approval of tender document & award",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 25.0,
+     "desc": "Supply of GFC drawings for construction works",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "Project execution - stage 1",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "Project execution - stage II",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "On submission of as-built drawings and completion report",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 61,
+   "sno": "=A60+1",
+   "client": "QUADRA ARCHITECTS P. LTD.",
+   "job": "M/s. IIT Madras Research Park",
+   "status_billed": 0.25,
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Karthick Pandian",
+   "order_date": "2026-07-20 00:00:00",
+   "last_bill": "",
+   "total_pct": 100.0,
+   "billed_pct": 25.0,
+   "to_bill_pct": 75.0,
+   "milestones": [
+    {
+     "pct": 10.0,
+     "desc": "On approval of schematic design & Layout drawings",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 25.0,
+     "desc": "On submission of complete Tender documents(GFC drawings, specs & BOQ)",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 25.0,
+     "desc": "On issue of fnal good - for - construction(GFC) drawings & Details",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "Project execution - stage 1",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "Project execution - stage II",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "Project Execution - Stage 1 II",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "On completion of the project",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 62,
+   "sno": "=A61+1",
+   "client": "QUADRA ARCHITECTS P. LTD.",
+   "job": "Plutus Wealth",
+   "status_billed": 0.6,
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Karthick Pandian",
+   "order_date": "2026-07-21 00:00:00",
+   "last_bill": "",
+   "total_pct": 100.0,
+   "billed_pct": 60.0,
+   "to_bill_pct": 40.0,
+   "milestones": [
+    {
+     "pct": 20.0,
+     "desc": "On sign- off lay out",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 20.0,
+     "desc": "On issue of tender documents",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 20.0,
+     "desc": "On completion of 50% works",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 20.0,
+     "desc": "On virtual completion",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 20.0,
+     "desc": "On completion and handover of project",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 63,
+   "sno": "=A62+1",
+   "client": "QUADRA ARCHITECTS P. LTD.",
+   "job": "HCL Tower 5 AI LAB",
+   "status_billed": 0.35,
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Karthick Pandian",
+   "order_date": "",
+   "last_bill": "",
+   "total_pct": 100.0,
+   "billed_pct": 35.0,
+   "to_bill_pct": 65.0,
+   "milestones": []
+  },
+  {
+   "row": 64,
+   "sno": "=A63+1",
+   "client": "QUADRA ARCHITECTS P. LTD.",
+   "job": "HCL Tower 7 - ODC2 Refurbishmet",
+   "status_billed": 0.35,
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Karthick Pandian",
+   "order_date": "",
+   "last_bill": "",
+   "total_pct": 100.0,
+   "billed_pct": 35.0,
+   "to_bill_pct": 65.0,
+   "milestones": []
+  },
+  {
+   "row": 65,
+   "sno": "=A64+1",
+   "client": "QUADRA ARCHITECTS P. LTD.",
+   "job": "I-Pro-734-Aham",
+   "status_billed": 1.0,
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Karthick Pandian",
+   "order_date": "",
+   "last_bill": "",
+   "total_pct": 100.0,
+   "billed_pct": 100.0,
+   "to_bill_pct": 0.0,
+   "milestones": []
+  },
+  {
+   "row": 66,
+   "sno": "=A65+1",
+   "client": "QUADRA ARCHITECTS P. LTD.",
+   "job": "Tablet india (Old caratlane office)",
+   "status_billed": 0.6,
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Karthick Pandian",
+   "order_date": "",
+   "last_bill": "",
+   "total_pct": 100.0,
+   "billed_pct": 60.0,
+   "to_bill_pct": 40.0,
+   "milestones": []
+  },
+  {
+   "row": 69,
+   "sno": "=A66+1",
+   "client": "The Nellaimpathy tea Products c. ltd",
+   "job": "The Nellaimpathy tea Products c. ltd -At house",
+   "status_billed": 0.95,
+   "sheet": "Electrical",
+   "lead": "Mr. Bijoy",
+   "order_date": "27.11.2023",
+   "last_bill": "31.07.2025",
+   "total_pct": 100.0,
+   "billed_pct": 95.0,
+   "to_bill_pct": 5.0,
+   "milestones": [
+    {
+     "pct": 30.0,
+     "desc": "Advance along with Wo",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 20.0,
+     "desc": "DBR",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 20.0,
+     "desc": "Scematic drawings",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 25.0,
+     "desc": "Final drawngs and BOQ",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 5.0,
+     "desc": "On completion",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 70,
+   "sno": "=A69+1",
+   "client": "Anil Jain",
+   "job": "Pycroft road",
+   "status_billed": 0.95,
+   "sheet": "Electrical/HVAC & Others",
+   "lead": "Mr. Karthick Pandian",
+   "order_date": "31.01.2024",
+   "last_bill": "04.03.2026",
+   "total_pct": 100.0,
+   "billed_pct": 95.0,
+   "to_bill_pct": 5.0,
+   "milestones": [
+    {
+     "pct": 30.0,
+     "desc": "Advance along with Wo",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 20.0,
+     "desc": "DBR",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 20.0,
+     "desc": "Scematic drawings",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 25.0,
+     "desc": "Final drawngs and BOQ",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 5.0,
+     "desc": "On completion",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 71,
+   "sno": "=A70+1",
+   "client": "Mr.Patel",
+   "job": "Patel Residence- Bangalore",
+   "status_billed": 0.7,
+   "sheet": "Electrical/HVAC & Others",
+   "lead": "Mr. Kalif",
+   "order_date": "24.01.2023",
+   "last_bill": "30.09.2025",
+   "total_pct": 100.0,
+   "billed_pct": 70.0,
+   "to_bill_pct": 30.0,
+   "milestones": [
+    {
+     "pct": 30.0,
+     "desc": "On submission of schematic & DBR",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 40.0,
+     "desc": "On submission of GFC",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 10.0,
+     "desc": "On approval of shop Drawings by the Finalized Contractor",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "During the construction Phase",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "After Completio of the Project",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 72,
+   "sno": "=A71+1",
+   "client": "Chennai Super Kings",
+   "job": "CSK high performance center (stadium)- Kelambakkam",
+   "status_billed": 0.8,
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Nallasivaraman",
+   "order_date": "27.06.2023",
+   "last_bill": "2026-06-12 00:00:00",
+   "total_pct": 100.0,
+   "billed_pct": 80.0,
+   "to_bill_pct": 20.0,
+   "milestones": [
+    {
+     "pct": 20.0,
+     "desc": "Advance along with order",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 20.0,
+     "desc": "Balance amount will be relesed every 4 months",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 20.0,
+     "desc": "Balance amount will be relesed every 4 months",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 20.0,
+     "desc": "Balance amount will be relesed every 4 months",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 20.0,
+     "desc": "Balance amount will be relesed every 4 months",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 73,
+   "sno": "=A72+1",
+   "client": "Ambuja Neotia Hotel Ventures Ltd",
+   "job": "ANHVL - DIGHA - Sagar Kutir",
+   "status_billed": 0.35,
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Karthick Pandian",
+   "order_date": "04.03.2024",
+   "last_bill": "04.08.2025",
+   "total_pct": 100.0,
+   "billed_pct": 35.0,
+   "to_bill_pct": 65.0,
+   "milestones": [
+    {
+     "pct": 10.0,
+     "desc": "On appointment",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 10.0,
+     "desc": "On Submission of Prelim Report",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 15.0,
+     "desc": "Onn Submission of prelim drawings",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 15.0,
+     "desc": "Finalization of Systems Sub of TENDER Doc",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "On relese of Tender DOCs",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "Finalization of contractors & Rel of wo",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 25.0,
+     "desc": "5 Equal installments on progress of work",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 5.0,
+     "desc": "=K73=N144",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 74,
+   "sno": "=A73+1",
+   "client": "Urshita Realty Pvt Ltd",
+   "job": "URPL- SUNDARABAN",
+   "status_billed": 0.25,
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Karthick Pandian",
+   "order_date": "05.03.2024",
+   "last_bill": "04.08.2025",
+   "total_pct": 100.0,
+   "billed_pct": 25.0,
+   "to_bill_pct": 75.0,
+   "milestones": [
+    {
+     "pct": 10.0,
+     "desc": "On appointment",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 10.0,
+     "desc": "On Submission of Prelim report",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 15.0,
+     "desc": "Onn Submission of prelim drawings",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 15.0,
+     "desc": "Finalization of Systems Sub of TNDR Doc",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "On relese of Tender DOCs",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "Finalization of contractors & Rel of wo",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 25.0,
+     "desc": "5 Equal installments on progress of work",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 5.0,
+     "desc": "On Completion of works",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 75,
+   "sno": "=A74+1",
+   "client": "Skylark Ropelines & Amusement Pvt Ltd",
+   "job": "SRAPL - HIMAL KUTIR",
+   "status_billed": 0.35,
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Karthick Pandian",
+   "order_date": "05.03.2024",
+   "last_bill": "04.08.2025",
+   "total_pct": 100.0,
+   "billed_pct": 35.0,
+   "to_bill_pct": 65.0,
+   "milestones": [
+    {
+     "pct": 10.0,
+     "desc": "On appointment",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 10.0,
+     "desc": "On Submission of Prelim Report",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 15.0,
+     "desc": "Onn Submission of prelim drawings",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 15.0,
+     "desc": "Finalization of Systems Sub of TENDER Doc",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "On relese of Tender DOCs",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "Finalization of contractors & Rel of wo",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 25.0,
+     "desc": "5 Equal installments on progress of work",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 5.0,
+     "desc": "On Completion of works",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 76,
+   "sno": "=A75+1",
+   "client": "SRI BALAJI VIDYAPEETH",
+   "job": "Palms Residence",
+   "status_billed": 0.9,
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Prabakaran",
+   "order_date": "04.05.2024",
+   "last_bill": "09.01.2026",
+   "total_pct": 100.0,
+   "billed_pct": 90.0,
+   "to_bill_pct": 10.0,
+   "milestones": [
+    {
+     "pct": 10.0,
+     "desc": "Advance along with the work order",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 20.0,
+     "desc": "On Submission of design brief report, space planning etc.,",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 20.0,
+     "desc": "OnSubmission of design drawings, BOQ, Tender and specification on pro-rata basis",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 10.0,
+     "desc": "On Finalization of vendor for the said works, payable on pro-rata basis",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 10.0,
+     "desc": "Against completion of (25% of works execution )",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 10.0,
+     "desc": "Against completion of (50% of works execution )",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 10.0,
+     "desc": "Against completion of (75% of works execution )",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 10.0,
+     "desc": "Against completion of (100% of works execution )",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 77,
+   "sno": "",
+   "client": "SRI BALAJI VIDYAPEETH",
+   "job": "Palms Residence",
+   "status_billed": 0.5,
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Prabakaran",
+   "order_date": "04.05.2024",
+   "last_bill": "26.02.2026",
+   "total_pct": 100.0,
+   "billed_pct": 50.0,
+   "to_bill_pct": 50.0,
+   "milestones": [
+    {
+     "pct": 10.0,
+     "desc": "Advance along with the work order",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 20.0,
+     "desc": "On Submission of design brief report, space planning etc.,",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 20.0,
+     "desc": "OnSubmission of design drawings, BOQ, Tender and specification on pro-rata basis",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 10.0,
+     "desc": "On Finalization of vendor for the said works, payable on pro-rata basis",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "Against completion of (25% of works execution )",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "Against completion of (50% of works execution )",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "Against completion of (75% of works execution )",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "Against completion of (100% of works execution )",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 78,
+   "sno": "=A76+1",
+   "client": "Mr. Ashok Krishnaswamy ( Uimake Architects )",
+   "job": "SA Kaizen Voiz @Semmanchery",
+   "status_billed": 0.3,
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Bijoy",
+   "order_date": "",
+   "last_bill": "11.06.2024",
+   "total_pct": 100.0,
+   "billed_pct": 30.0,
+   "to_bill_pct": 70.0,
+   "milestones": [
+    {
+     "pct": 30.0,
+     "desc": "Advance along with PO",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 20.0,
+     "desc": "On Submission of Design Basis Report",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 20.0,
+     "desc": "On Submission of Schematic drawings",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 25.0,
+     "desc": "On submission of final drawings and BOQ",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 5.0,
+     "desc": "On completion.",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 79,
+   "sno": "=A78+1",
+   "client": "IYRA Developers Pvt Ltd",
+   "job": "1 OMR Project",
+   "status_billed": 0.95,
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Kalif",
+   "order_date": "03.07.2024",
+   "last_bill": "24.01.2026",
+   "total_pct": 100.0,
+   "billed_pct": 95.0,
+   "to_bill_pct": 5.0,
+   "milestones": [
+    {
+     "pct": 40.0,
+     "desc": "Advance upon appointment",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 20.0,
+     "desc": "On Submission of Design Basis Report",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 20.0,
+     "desc": "On Submission of Schematic Drawings",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 15.0,
+     "desc": "On Submission of Final Drawings and BOQ",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 5.0,
+     "desc": "On Completion",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 81,
+   "sno": "=A80+1",
+   "client": "Dugar Housing Limited,",
+   "job": "Five Dugar @Nungambakkam",
+   "status_billed": 0.5,
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Prabakaran",
+   "order_date": "03.09.2024",
+   "last_bill": "17.09.2024",
+   "total_pct": 100.0,
+   "billed_pct": 50.0,
+   "to_bill_pct": 50.0,
+   "milestones": [
+    {
+     "pct": 50.0,
+     "desc": "Advance along with PO",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 10.0,
+     "desc": "against each floor completion ( Total 5 floors ) - 1st Floor",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "against each floor completion ( Total 5 floors ) - 2nd Floor",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "against each floor completion ( Total 5 floors ) - 3rd Floor",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "against each floor completion ( Total 5 floors ) - 4th Floor",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "against each floor completion ( Total 5 floors ) - 5th Floor",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 82,
+   "sno": "=A81+1",
+   "client": "Mico World Foods LLP",
+   "job": "Mushroom factory in pune",
+   "status_billed": 0.6,
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Kalif",
+   "order_date": "27.11.2024",
+   "last_bill": "31.12.2025",
+   "total_pct": 100.0,
+   "billed_pct": 60.0,
+   "to_bill_pct": 40.0,
+   "milestones": [
+    {
+     "pct": 25.0,
+     "desc": "Advance against confirmation",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 20.0,
+     "desc": "Against submission of schematic design",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 30.0,
+     "desc": "against submission of GFC drawings, specification, detailed BOQ & tender documents",
+     "status": "pending",
+     "colour": "FFFF00"
+    },
+    {
+     "pct": 25.0,
+     "desc": "During execution stages / stage 2 ( 08 monthly basis investment )",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 83,
+   "sno": "=A82+1",
+   "client": "Amalgam Design Lab Pvt Ltd",
+   "job": "RR15 Acre development",
+   "status_billed": 0.7,
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Moganavel",
+   "order_date": "28.05.2025",
+   "last_bill": "31.01.2026",
+   "total_pct": 100.0,
+   "billed_pct": 70.0,
+   "to_bill_pct": 30.0,
+   "milestones": [
+    {
+     "pct": 30.0,
+     "desc": "along with Work Order",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 20.0,
+     "desc": "on submission of Design basis report",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 20.0,
+     "desc": "on submission of schematic drawings",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 25.0,
+     "desc": "on submission of final drawings and BOQ",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 5.0,
+     "desc": "On completion.",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 84,
+   "sno": "=A83+1",
+   "client": "Premier Energies Photovoltaic P Ltd",
+   "job": "500MW Cell Line",
+   "status_billed": 0.8,
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Nallasivaraman",
+   "order_date": "08.05.2025",
+   "last_bill": "02.02.2026",
+   "total_pct": 100.0,
+   "billed_pct": 80.0,
+   "to_bill_pct": 20.0,
+   "milestones": [
+    {
+     "pct": 20.0,
+     "desc": "Basic along with SO with submission of ABG/PDC",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 10.0,
+     "desc": "Every consecutive month for 6 months against work progress",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 10.0,
+     "desc": "Every consecutive month for 6 months against work progress",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 10.0,
+     "desc": "Every consecutive month for 6 months against work progress",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 10.0,
+     "desc": "Every consecutive month for 6 months against work progress",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 10.0,
+     "desc": "Every consecutive month for 6 months against work progress",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 10.0,
+     "desc": "Every consecutive month for 6 months against work progress",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 20.0,
+     "desc": "Against trial commissioing of all systems SAT to be signoff",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 85,
+   "sno": "=A84+1",
+   "client": "Premier Energies Global Environment Private Limited",
+   "job": "4GW Cell Line",
+   "status_billed": 0.8,
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Nallasivaraman",
+   "order_date": "07.05.2025",
+   "last_bill": "02.02.2026",
+   "total_pct": 100.0,
+   "billed_pct": 80.0,
+   "to_bill_pct": 20.0,
+   "milestones": [
+    {
+     "pct": 20.0,
+     "desc": "Basic along with SO",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 10.0,
+     "desc": "Every consecutive month for 6 months against work progress",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 10.0,
+     "desc": "Every consecutive month for 6 months against work progress",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 10.0,
+     "desc": "Every consecutive month for 6 months against work progress",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 10.0,
+     "desc": "Every consecutive month for 6 months against work progress",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 10.0,
+     "desc": "Every consecutive month for 6 months against work progress",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 10.0,
+     "desc": "Every consecutive month for 6 months against work progress",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 20.0,
+     "desc": "Against trial commissioing of all systems SAT to be signoff",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 86,
+   "sno": "=A85+1",
+   "client": "Premier Energies Global Environment Private Limited",
+   "job": "4GW Module Line",
+   "status_billed": 0.8,
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Nallasivaraman",
+   "order_date": "08.05.2025",
+   "last_bill": "02.02.2026",
+   "total_pct": 100.0,
+   "billed_pct": 80.0,
+   "to_bill_pct": 20.0,
+   "milestones": [
+    {
+     "pct": 20.0,
+     "desc": "Basic along with SO",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 10.0,
+     "desc": "Every consecutive month for 6 months against work progress",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 10.0,
+     "desc": "Every consecutive month for 6 months against work progress",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 10.0,
+     "desc": "Every consecutive month for 6 months against work progress",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 10.0,
+     "desc": "Every consecutive month for 6 months against work progress",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 10.0,
+     "desc": "Every consecutive month for 6 months against work progress",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 10.0,
+     "desc": "Every consecutive month for 6 months against work progress",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 20.0,
+     "desc": "Against trial commissioing of all systems SAT to be signoff",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 87,
+   "sno": "=A86+1",
+   "client": "Tractors and Farm Equipment Ltd",
+   "job": "Laboratory @ Perambur",
+   "status_billed": 0.5,
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Nallasivaraman",
+   "order_date": "28.03.2025",
+   "last_bill": "10.04.2025",
+   "total_pct": 100.0,
+   "billed_pct": 50.0,
+   "to_bill_pct": 50.0,
+   "milestones": [
+    {
+     "pct": 25.0,
+     "desc": "upon submission of preliminary design drawing and calculation",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 30.0,
+     "desc": "upon submission of tender drawings, BOQ, Specification and issuance of GFC drawings.",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 30.0,
+     "desc": "upon vendor recommendation and completion of vendor document / drawing review.",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 15.0,
+     "desc": "upon completion of the project",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 88,
+   "sno": "=A87+1",
+   "client": "Coromadel International Limited",
+   "job": "CIL Corporate Office - Base Building",
+   "status_billed": 0.71,
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Bijoy",
+   "order_date": "25.09.2024",
+   "last_bill": "2026-05-19 00:00:00",
+   "total_pct": 100.0,
+   "billed_pct": 71.0,
+   "to_bill_pct": 29.0,
+   "milestones": [
+    {
+     "pct": 15.0,
+     "desc": "release Upon signing of the Agreement",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 25.0,
+     "desc": "release Upon presentation of design basis report and concept design",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 20.0,
+     "desc": "release Upon submission of schematic drawings and readiness of drawings for Statutory Authorities submission",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 15.0,
+     "desc": "payment release Upon preparation and submission of tender drawings, bill of quantities and specifications",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 20.0,
+     "desc": "payment release Construction Stage : From the start of construction works to completion of the building structure # 4equatedinstalments of 5% each upon completion of every two-floor roof slab",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 5.0,
+     "desc": "payment release Upon completion and handing over of the building / clearance of as-built drawings and other related documentation.",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 89,
+   "sno": "",
+   "client": "Coromadel International Limited",
+   "job": "CIL Corporate Office - Interior Fit out works",
+   "status_billed": 0.15,
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Bijoy",
+   "order_date": "25.09.2024",
+   "last_bill": "03.10.2024",
+   "total_pct": 100.0,
+   "billed_pct": 15.0,
+   "to_bill_pct": 85.0,
+   "milestones": [
+    {
+     "pct": 15.0,
+     "desc": "release Upon signing of the Agreement",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 25.0,
+     "desc": "release Upon presentation of design basis report and concept design",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 20.0,
+     "desc": "release Upon submission of schematic drawings",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 15.0,
+     "desc": "release Upon preparation and submission of tender drawings, bill of quantities and specifications",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 20.0,
+     "desc": "payment release during Construction Stage: From the start of construction works to completion of the building structure # 4 equated instalments",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 5.0,
+     "desc": "payment releaseUpon completion and handing over of the building / clearance of as-built drawings and other related documentation",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 90,
+   "sno": "=A88+1",
+   "client": "Vastrakala Exports Pvt. Ltd.,",
+   "job": "Factory Phase II at Gudapakkam.",
+   "status_billed": 0.95,
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Bijoy",
+   "order_date": "21.05.2024",
+   "last_bill": "17.10.2025",
+   "total_pct": 100.0,
+   "billed_pct": 95.0,
+   "to_bill_pct": 5.0,
+   "milestones": [
+    {
+     "pct": 30.0,
+     "desc": "along with Work Order",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 20.0,
+     "desc": "on submission of Design basis report",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 20.0,
+     "desc": "on submission of schematic drawings",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 25.0,
+     "desc": "on submission of final drawings and BOQ",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 5.0,
+     "desc": "on completion",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 91,
+   "sno": "=A90+1",
+   "client": "Lagnapriya",
+   "job": "Hotel Sidesh @ Coimbatore",
+   "status_billed": 0.7,
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Tamilselvan",
+   "order_date": "21.03.2023",
+   "last_bill": "17.03.2025",
+   "total_pct": 100.0,
+   "billed_pct": 70.0,
+   "to_bill_pct": 30.0,
+   "milestones": [
+    {
+     "pct": 30.0,
+     "desc": "along with Work Order",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 20.0,
+     "desc": "on submission of DBR",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 20.0,
+     "desc": "on submission of schematic drawings",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 25.0,
+     "desc": "on submission of final drawings and BOQ",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 5.0,
+     "desc": "on completion",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 92,
+   "sno": "=A91+1",
+   "client": "Suswani Foundations (P) Ltd",
+   "job": "Surana @ Perungudi",
+   "status_billed": 0.1,
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Bijoy",
+   "order_date": "08.07.2025",
+   "last_bill": "31.07.2025",
+   "total_pct": 100.0,
+   "billed_pct": 10.0,
+   "to_bill_pct": 90.0,
+   "milestones": [
+    {
+     "pct": 10.0,
+     "desc": "Advance along with PO",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 15.0,
+     "desc": "On Submission of Scheme & Design Basis Report Finalisation",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 20.0,
+     "desc": "On BOQ and Consultant's estimate",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 15.0,
+     "desc": "On Vendor working drawing",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "Against Completion of 25% of work execution by vendors",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "Against Completion of 50% of work execution by vendors",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "Against Completion of 75% of work execution by vendors",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "On System, documentation and handing over by vendor",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 93,
+   "sno": "=A92+1",
+   "client": "UA Design Studio (P) Ltd",
+   "job": "Dorado Energy @ Velachery",
+   "status_billed": 0.28,
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Bijoy",
+   "order_date": "16.07.2025",
+   "last_bill": "25.07.2025",
+   "total_pct": 100.0,
+   "billed_pct": 28.0,
+   "to_bill_pct": 72.0,
+   "milestones": [
+    {
+     "pct": 10.0,
+     "desc": "Advance along with PO",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 20.0,
+     "desc": "Submission of Design Basis Report",
+     "status": "pending",
+     "colour": "FFFF00"
+    },
+    {
+     "pct": 20.0,
+     "desc": "On Submission of Schematic drawing",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "On Submission of BOQ",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 25.0,
+     "desc": "On Submission of Final Drawing",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "On execution at site",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 5.0,
+     "desc": "On Completion",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 94,
+   "sno": "=A93+1",
+   "client": "G.R Thanga Maligai",
+   "job": "Tanjore Resort Expansion",
+   "status_billed": 0.7,
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Richard",
+   "order_date": "16.07.2025",
+   "last_bill": "25.03.2026",
+   "total_pct": 100.0,
+   "billed_pct": 70.0,
+   "to_bill_pct": 30.0,
+   "milestones": [
+    {
+     "pct": 10.0,
+     "desc": "Advance",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 20.0,
+     "desc": "on submission of concept planning report",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 15.0,
+     "desc": "on submission of schematic design",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 15.0,
+     "desc": "on submission detailed design",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 10.0,
+     "desc": "on submission of tender",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 10.0,
+     "desc": "on submission of GFC",
+     "status": "pending",
+     "colour": "FFFF00"
+    },
+    {
+     "pct": 15.0,
+     "desc": "on contruction administration on prorata basis of submission of GFC from the date of start of construction at site",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 5.0,
+     "desc": "after successful checking testing and commissioing entire work handing over of all services to the client",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 96,
+   "sno": "=A94+1",
+   "client": "Skylark Ropelines & Amusement Pvt Ltd",
+   "job": "Himya Awas",
+   "status_billed": 0.5,
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Karthick Pandian",
+   "order_date": "22.07.2025",
+   "last_bill": "19.11.2025",
+   "total_pct": 100.0,
+   "billed_pct": 50.0,
+   "to_bill_pct": 50.0,
+   "milestones": [
+    {
+     "pct": 30.0,
+     "desc": "On appointment",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 20.0,
+     "desc": "On Submission of DBR",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 20.0,
+     "desc": "On Submission of schematic drawing",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 25.0,
+     "desc": "On submission of final drawing & BOQ",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 5.0,
+     "desc": "On Completion of works",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 97,
+   "sno": "=A96+1",
+   "client": "Sunhera Realty Private Limited",
+   "job": "Amara Alaaya",
+   "status_billed": 0.7,
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Tamilselvan",
+   "order_date": "21.07.2025",
+   "last_bill": "21.03.2026",
+   "total_pct": 100.0,
+   "billed_pct": 70.0,
+   "to_bill_pct": 30.0,
+   "milestones": [
+    {
+     "pct": 30.0,
+     "desc": "Along with the work order",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 20.0,
+     "desc": "On Submission of DBR",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 20.0,
+     "desc": "On Submission of schematic drawing",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 25.0,
+     "desc": "On submission of final drawing & BOQ",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 5.0,
+     "desc": "On Completion of works",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 98,
+   "sno": "=A97+1",
+   "client": "Auroma Soft Resorts & Hotels Pvt Ltd",
+   "job": "Viventa @ Pondy",
+   "status_billed": 0.48,
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Richard",
+   "order_date": "01.07.2025",
+   "last_bill": "2026-05-09 00:00:00",
+   "total_pct": 100.0,
+   "billed_pct": 47.5,
+   "to_bill_pct": 52.5,
+   "milestones": [
+    {
+     "pct": 12.5,
+     "desc": "Upon signing of contract",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 12.5,
+     "desc": "Upon review of the concept MEP design drawings and submission of updated DBR",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 10.0,
+     "desc": "UponSubmission and approval of 100% schematic design",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 12.5,
+     "desc": "Upon submission and approval of 50% design development",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 12.5,
+     "desc": "Upon submission and approval of 100% design development",
+     "status": "pending",
+     "colour": "FFFF00"
+    },
+    {
+     "pct": 12.5,
+     "desc": "Upon submission of construction documentation",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 12.5,
+     "desc": "Upon sign-off on construction documentation",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 15.0,
+     "desc": "During construction adminstration phase in three equated instalments spread over period of 12 months",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 99,
+   "sno": "=A98+1",
+   "client": "Crown Worldwide Group",
+   "job": "Redhills",
+   "status_billed": 0.9,
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Nallasivaraman",
+   "order_date": "04.08.2025",
+   "last_bill": "2025-12-23 00:00:00",
+   "total_pct": 100.0,
+   "billed_pct": 90.0,
+   "to_bill_pct": 10.0,
+   "milestones": [
+    {
+     "pct": 30.0,
+     "desc": "Advance along with PO",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 30.0,
+     "desc": "Submission of Schematic drawings",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 30.0,
+     "desc": "Submission of BOQ & Tender Specification",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 10.0,
+     "desc": "After full completion",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 100,
+   "sno": "=A99+1",
+   "client": "UA Design Studio (P) Ltd",
+   "job": "Innovacx Tech Labs Pvt Ltd",
+   "status_billed": 1.0,
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Bijoy",
+   "order_date": "14.08.2025",
+   "last_bill": "2026-06-12 00:00:00",
+   "total_pct": 100.0,
+   "billed_pct": 100.0,
+   "to_bill_pct": 0.0,
+   "milestones": [
+    {
+     "pct": 10.0,
+     "desc": "Advance along with PO",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 30.0,
+     "desc": "On Completion of Schematic drawing",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 40.0,
+     "desc": "Submission of final drawing & BOQ",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 20.0,
+     "desc": "During execution at site",
+     "status": "billed",
+     "colour": "92D050"
+    }
+   ]
+  },
+  {
+   "row": 101,
+   "sno": "=A100+1",
+   "client": "Trilogue Studio LLP",
+   "job": "Apartment at Mylapore",
+   "status_billed": 0.77,
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Prabakaran",
+   "order_date": "05.09.2025",
+   "last_bill": "18.09.2025",
+   "total_pct": 100.0,
+   "billed_pct": 77.0,
+   "to_bill_pct": 23.0,
+   "milestones": [
+    {
+     "pct": 10.0,
+     "desc": "Advance along with PO",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 15.0,
+     "desc": "On Completion of preliminary designs",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 25.0,
+     "desc": "On preparation of detailed working drawing, bill of quantities and final estimate",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 15.0,
+     "desc": "On completion of tender formalities",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 10.0,
+     "desc": "Foundation Completion",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 10.0,
+     "desc": "Structure work completion",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "Finishing works completed",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 5.0,
+     "desc": "Project closure and handing over as built drawing",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 102,
+   "sno": "=A101+1",
+   "client": "Trilogue Studio LLP",
+   "job": "Apartment at Besant Nagar",
+   "status_billed": 0.35,
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Prabakaran",
+   "order_date": "05.03.2026",
+   "last_bill": "24.03.2026",
+   "total_pct": 100.0,
+   "billed_pct": 35.0,
+   "to_bill_pct": 65.0,
+   "milestones": [
+    {
+     "pct": 10.0,
+     "desc": "Advance along with PO",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 15.0,
+     "desc": "On Completion of preliminary designs",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 25.0,
+     "desc": "On preparation of detailed working drawing, bill of quantities and final estimate",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 15.0,
+     "desc": "On completion of tender formalities",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "Foundation Completion",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "Structure work completion",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "Finishing works completed",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 5.0,
+     "desc": "Project closure and handing over as built drawing",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 103,
+   "sno": "=A102+1",
+   "client": "Nataraj & Venkat Architects",
+   "job": "Radio Room @ ECR",
+   "status_billed": 0.1101,
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Bijoy",
+   "order_date": "10.09.2025",
+   "last_bill": "12.09.2025",
+   "total_pct": 99.99,
+   "billed_pct": 11.01,
+   "to_bill_pct": 88.98,
+   "milestones": [
+    {
+     "pct": 11.01,
+     "desc": "Advance",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 11.01,
+     "desc": "On Submission Schematic drawing",
+     "status": "pending",
+     "colour": "FFFF00"
+    },
+    {
+     "pct": 25.11,
+     "desc": "On Submission pf detailed working drawings & tender document",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 44.05,
+     "desc": "During Construction period ( Equal Installment )",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 8.81,
+     "desc": "After issuing as building drawings",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 104,
+   "sno": "=A103+1",
+   "client": "A.V.THOMAS & CO. LTD",
+   "job": "Ben’s Garden – Boatclub",
+   "status_billed": 0.7,
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Bijoy",
+   "order_date": "",
+   "last_bill": "2026-05-30 00:00:00",
+   "total_pct": 100.0,
+   "billed_pct": 70.0,
+   "to_bill_pct": 30.0,
+   "milestones": [
+    {
+     "pct": 30.0,
+     "desc": "along with Work Order",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 20.0,
+     "desc": "on submission of Design basis report",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 20.0,
+     "desc": "on submission of schematic drawings",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 25.0,
+     "desc": "on submission of final drawings and BOQ",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 5.0,
+     "desc": "on completion of the project.",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 105,
+   "sno": "=A104+1",
+   "client": "Polimer Media Publication",
+   "job": "Polimer @ Guindy",
+   "status_billed": 0.5,
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Bijoy",
+   "order_date": "",
+   "last_bill": "16.04.2026",
+   "total_pct": 100.0,
+   "billed_pct": 50.0,
+   "to_bill_pct": 50.0,
+   "milestones": [
+    {
+     "pct": 30.0,
+     "desc": "along with Work Order",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 20.0,
+     "desc": "on submission of Design basis report",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 20.0,
+     "desc": "on submission of schematic drawings",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 25.0,
+     "desc": "on submission of final drawings and BOQ",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 5.0,
+     "desc": "on completion of the project.",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 106,
+   "sno": "=A105+1",
+   "client": "DEVI NARAYANAN HOUSING AND PROPERTY DEVELOPMENTS PRIVATE LIMITED",
+   "job": "HVAC System @ Kanathur",
+   "status_billed": 0.67,
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Prabakaran",
+   "order_date": "",
+   "last_bill": "04.03.2026",
+   "total_pct": 100.01,
+   "billed_pct": 66.67,
+   "to_bill_pct": 33.34,
+   "milestones": [
+    {
+     "pct": 33.33,
+     "desc": "Design and detailing",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 16.67,
+     "desc": "Low side work",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 16.67,
+     "desc": "High side works",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 16.67,
+     "desc": "Testing",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 16.67,
+     "desc": "Commissioning",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 107,
+   "sno": "=A106+1",
+   "client": "Siom reality",
+   "job": "Shopping mall @ 40mg Road kolkata",
+   "status_billed": 0.52,
+   "sheet": "Electrical/HVAC & Others",
+   "lead": "Mr. Kalif",
+   "order_date": "25.08.2025",
+   "last_bill": "2024-05-16 00:00:00",
+   "total_pct": 100.0,
+   "billed_pct": 52.0,
+   "to_bill_pct": 48.0,
+   "milestones": [
+    {
+     "pct": 10.0,
+     "desc": "Advance along with work order",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 10.0,
+     "desc": "On Conceptual Design ,Scheme,load Calculation & Development stage (i.e., on approval of conceptual design, drawings and preliminary budgets & approval from client and Architect)(Pro -rata basis)",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 10.0,
+     "desc": "On Tendering Stage (i.e., after completion of BOQ, estimates, tender documants with specification, evaluation of bidders & award of conttract)(Pro-rata basis)",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 25.0,
+     "desc": "During Drawing Issue stage in following phase",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 25.0,
+     "desc": "During execution stage in following phase",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "On assist for Preparation & approval of as Built Drawing",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "On Commissioning & Completion & Approval of all systems",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 108,
+   "sno": "=A107+1",
+   "client": "CareerNet Technologies Pvt. Ltd.",
+   "job": "Indiquee IT park @ Guindy",
+   "status_billed": 0.7,
+   "sheet": "HVAC & Others",
+   "lead": "Mr. Bijoy",
+   "order_date": "04.12.2025",
+   "last_bill": "21.04.2026",
+   "total_pct": 100.0,
+   "billed_pct": 70.0,
+   "to_bill_pct": 30.0,
+   "milestones": [
+    {
+     "pct": 15.0,
+     "desc": "Along with this Service Order",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 30.0,
+     "desc": "On submission of Design Basis Report",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 25.0,
+     "desc": "On submission of Schematic Drawings",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 25.0,
+     "desc": "On submission of Final Drawings and BOQ.s",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 5.0,
+     "desc": "On completion",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 109,
+   "sno": "=A108+1",
+   "client": "IBS Software Private Limited",
+   "job": "Chiller Plant Upgrade",
+   "status_billed": 0.25,
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Karthick Pandian",
+   "order_date": "2026-04-10 00:00:00",
+   "last_bill": "2026-05-04 00:00:00",
+   "total_pct": 100.0,
+   "billed_pct": 25.0,
+   "to_bill_pct": 75.0,
+   "milestones": [
+    {
+     "pct": 25.0,
+     "desc": "an advance upon issuance of the Purchase Order",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 25.0,
+     "desc": "Approved tender / RFP deliverables and completion of vendor onboarding (post-RFP)",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 25.0,
+     "desc": "Commencement of execution, including mobilization and commissioning readiness",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 15.0,
+     "desc": "Testing and commissioning",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "Post-commissioning performance validation",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 110,
+   "sno": "=A109+1",
+   "client": "ECO PROTECTION ENGINEERS PRIVATE LIMITED",
+   "job": "Corporate Office @ Ambattur",
+   "status_billed": 0.75,
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Moganavel",
+   "order_date": "30.04.2026",
+   "last_bill": "09.05.2026",
+   "total_pct": 100.0,
+   "billed_pct": 75.0,
+   "to_bill_pct": 25.0,
+   "milestones": [
+    {
+     "pct": 30.0,
+     "desc": "Along with Work Order",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 25.0,
+     "desc": "on submission of Design basis report",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 20.0,
+     "desc": "On submission of schematic drawings",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 25.0,
+     "desc": "On submission of final drawings and BOQ",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 111,
+   "sno": "=A110+1",
+   "client": "Suroj Buildcon Private Limited",
+   "job": "GBRC BSL - 4",
+   "status_billed": 0.4,
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Nallasivaraman",
+   "order_date": "09.05.2026",
+   "last_bill": "30.05.2026",
+   "total_pct": 100.0,
+   "billed_pct": 40.0,
+   "to_bill_pct": 60.0,
+   "milestones": [
+    {
+     "pct": 15.0,
+     "desc": "Advance along with release work order and PI",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 75.0,
+     "desc": "Payment in equal monthly installments over 12 months",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "Payment after completion of work",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 112,
+   "sno": "=A111+1",
+   "client": "Artid Architects",
+   "job": "Chargebee Technologies Pvt Ltd",
+   "status_billed": 1.0,
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Karthick Pandian",
+   "order_date": "23.05.2026",
+   "last_bill": "02.06.2026",
+   "total_pct": 100.0,
+   "billed_pct": 100.0,
+   "to_bill_pct": 0.0,
+   "milestones": [
+    {
+     "pct": 50.0,
+     "desc": "On appointment",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 50.0,
+     "desc": "On Completion and handover",
+     "status": "billed",
+     "colour": "92D050"
+    }
+   ]
+  },
+  {
+   "row": 113,
+   "sno": "=A112+1",
+   "client": "Natraj and Venkat Architects",
+   "job": "Office Building in Kotturpuram for Indus Life Sciences",
+   "status_billed": 0.166666,
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Bijoy",
+   "order_date": "07.05.2026",
+   "last_bill": "2026-06-03 00:00:00",
+   "total_pct": 100.0,
+   "billed_pct": 17.0,
+   "to_bill_pct": 83.0,
+   "milestones": [
+    {
+     "pct": 30.0,
+     "desc": "along with Work Order",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 20.0,
+     "desc": "on submission of Design basis report",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 20.0,
+     "desc": "on submission of schematic drawings",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 25.0,
+     "desc": "on submission of final drawings and BOQ",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 5.0,
+     "desc": "on completion",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 114,
+   "sno": "=A113+1",
+   "client": "Eshwari & Co",
+   "job": "Skipper @ Kolkatta",
+   "status_billed": 0.35,
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Karthick Pandian",
+   "order_date": "",
+   "last_bill": "2026-06-19 00:00:00",
+   "total_pct": 100.0,
+   "billed_pct": 35.0,
+   "to_bill_pct": 65.0,
+   "milestones": []
+  },
+  {
+   "row": 115,
+   "sno": "=A114+1",
+   "client": "Intellect Design arena Limited",
+   "job": "Polaris",
+   "status_billed": 0.0,
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Karthick Pandian",
+   "order_date": "2026-06-16 00:00:00",
+   "last_bill": "",
+   "total_pct": 100.0,
+   "billed_pct": 0.0,
+   "to_bill_pct": 100.0,
+   "milestones": []
+  },
+  {
+   "row": 116,
+   "sno": "=A115+1",
+   "client": "Encoverplus Packaging Limited",
+   "job": "Malayala Manhorama",
+   "status_billed": 0.95,
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Nallasivaraman",
+   "order_date": "2026-07-09 00:00:00",
+   "last_bill": "",
+   "total_pct": 100.0,
+   "billed_pct": 95.0,
+   "to_bill_pct": 5.0,
+   "milestones": [
+    {
+     "pct": 30.0,
+     "desc": "Advance Along with Work Order",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 20.0,
+     "desc": "on submission of Design basis report",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 20.0,
+     "desc": "On Submission of schematic drawings",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 25.0,
+     "desc": "on submission of final drawings and BOQ",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 5.0,
+     "desc": "On Completion",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 117,
+   "sno": "=A116+1",
+   "client": "Space Matrix Design Consultants Private Limited",
+   "job": "EPAM _Phase 2_D&B",
+   "status_billed": 0.95,
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Karthick Pandian",
+   "order_date": "2026-07-03 00:00:00",
+   "last_bill": "",
+   "total_pct": 100.0,
+   "billed_pct": 95.0,
+   "to_bill_pct": 5.0,
+   "milestones": [
+    {
+     "pct": 30.0,
+     "desc": "Advance Along with Work Order",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 40.0,
+     "desc": "On Submission of schematic drawings",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 25.0,
+     "desc": "on submission of final drawings and BOQ",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 5.0,
+     "desc": "On Completion",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 118,
+   "sno": "=A117+1",
+   "client": "Sabari Realtors Private Limited",
+   "job": "Sabari Serenity",
+   "status_billed": 0.1,
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Bijoy",
+   "order_date": "2026-09-02 00:00:00",
+   "last_bill": "",
+   "total_pct": 100.0,
+   "billed_pct": 10.0,
+   "to_bill_pct": 90.0,
+   "milestones": [
+    {
+     "pct": 10.0,
+     "desc": "Retainer Fee, payable with this work order",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 20.0,
+     "desc": "Design basis Report and schematic drawings for all services",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "On receipt of statuatory approvals and NOCs under clause 5.4A",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "Design development and preliminary services drawings",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 25.0,
+     "desc": "GFC drawings, tender documents and BOQ",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 25.0,
+     "desc": "During construction stage - payable quaterly in equal installment over the actual construction period",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 119,
+   "sno": "=A118+1",
+   "client": "SAN ACADEMY",
+   "job": "SAN ACADEMY Institutional Building",
+   "status_billed": 0.3,
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Moganavel",
+   "order_date": "",
+   "last_bill": "",
+   "total_pct": 100.0,
+   "billed_pct": 30.0,
+   "to_bill_pct": 70.0,
+   "milestones": [
+    {
+     "pct": 30.0,
+     "desc": "Along with work order",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 20.0,
+     "desc": "On submission of concept approval",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 20.0,
+     "desc": "On submission of schematic drawings",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 25.0,
+     "desc": "On submission of final drawings",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 5.0,
+     "desc": "on completion",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 120,
+   "sno": "=A119+1",
+   "client": "RARE SS PROPERTIES INDIA PRIVATE LIMITED",
+   "job": "PROPOSED HOTEL AND ROOM PROJECT AT PORUR",
+   "status_billed": 0.3,
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Moganavel",
+   "order_date": "2026-09-27 00:00:00",
+   "last_bill": "",
+   "total_pct": 100.0,
+   "billed_pct": 30.0,
+   "to_bill_pct": 70.0,
+   "milestones": [
+    {
+     "pct": 30.0,
+     "desc": "Along with work order",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 20.0,
+     "desc": "On submission of concept approval",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 20.0,
+     "desc": "On submission of schematic drawings",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 25.0,
+     "desc": "On submission of final drawings",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 5.0,
+     "desc": "on completion",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 121,
+   "sno": "=A120+1",
+   "client": "Amogha Office Infra Solution Private Limited",
+   "job": "MEP consultancy services for HVAC",
+   "status_billed": "#REF!",
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Karthick Pandian",
+   "order_date": "2026-09-28 00:00:00",
+   "last_bill": "",
+   "total_pct": 100.0,
+   "billed_pct": 47.5,
+   "to_bill_pct": 52.5,
+   "milestones": [
+    {
+     "pct": 30.0,
+     "desc": "Along with work order",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 40.0,
+     "desc": "On submission of schematic drawings",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 25.0,
+     "desc": "On submission of final drawings and BOQ",
+     "status": "pending",
+     "colour": "FFFF00"
+    },
+    {
+     "pct": 5.0,
+     "desc": "on completion",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 122,
+   "sno": "=A121+1",
+   "client": "WOW FACTORY",
+   "job": "MEPF",
+   "status_billed": 0.7,
+   "sheet": "Active Job Sheet",
+   "lead": "Mr. Karthick Pandian",
+   "order_date": "2026-09-11 00:00:00",
+   "last_bill": "",
+   "total_pct": 100.0,
+   "billed_pct": 70.0,
+   "to_bill_pct": 30.0,
+   "milestones": [
+    {
+     "pct": 10.0,
+     "desc": "Along with work order",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 40.0,
+     "desc": "On submission of schematic drawings",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 25.0,
+     "desc": "On submission of final drawings and BOQ",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 20.0,
+     "desc": "On project Progress",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 5.0,
+     "desc": "On Completion",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 123,
+   "sno": "=A122+1",
+   "client": "Rathinam Global Foundation",
+   "job": "Chiller Plant with Hot Water Facility",
+   "status_billed": 0.68,
+   "sheet": "Active Job Sheet",
+   "lead": "",
+   "order_date": "2026-09-25 00:00:00",
+   "last_bill": "",
+   "total_pct": 100.0,
+   "billed_pct": 68.0,
+   "to_bill_pct": 32.0,
+   "milestones": [
+    {
+     "pct": 100.0,
+     "desc": "Prorata Basis",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 124,
+   "sno": "=A123+1",
+   "client": "Indian Terrain Fashions Limited",
+   "job": "ITFL New office",
+   "status_billed": 1.0,
+   "sheet": "Active Job Sheet",
+   "lead": "",
+   "order_date": "2026-08-28 00:00:00",
+   "last_bill": "",
+   "total_pct": 100.0,
+   "billed_pct": 100.0,
+   "to_bill_pct": 0.0,
+   "milestones": [
+    {
+     "pct": 30.0,
+     "desc": "Along with work order",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 40.0,
+     "desc": "On Submission of schematic drawings",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 25.0,
+     "desc": "on submission of final drawings and BOQ",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 5.0,
+     "desc": "On completion",
+     "status": "billed",
+     "colour": "92D050"
+    }
+   ]
+  },
+  {
+   "row": 125,
+   "sno": "=A124+1",
+   "client": "BASF CATALYSTS INDIA PVT LTD",
+   "job": "consultancy services for building ventilation",
+   "status_billed": 0.0,
+   "sheet": "Active Job Sheet",
+   "lead": "",
+   "order_date": "2026-10-12 00:00:00",
+   "last_bill": "",
+   "total_pct": 100.0,
+   "billed_pct": 0.0,
+   "to_bill_pct": 100.0,
+   "milestones": [
+    {
+     "pct": 30.0,
+     "desc": "Along with work order",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 20.0,
+     "desc": "On submission of space planning",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 20.0,
+     "desc": "On sumission of schematic drawings",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 25.0,
+     "desc": "On submission of final drawings & BOQ",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 5.0,
+     "desc": "On completion",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 126,
+   "sno": "101.0",
+   "client": "MWP Energy Infra Private Limited",
+   "job": "BESS projects TN CIVIL and EBoP",
+   "status_billed": 0.0,
+   "sheet": "Active Job Sheet",
+   "lead": "",
+   "order_date": "2026-10-17 00:00:00",
+   "last_bill": "",
+   "total_pct": 100.0,
+   "billed_pct": 0.0,
+   "to_bill_pct": 100.0,
+   "milestones": [
+    {
+     "pct": 10.0,
+     "desc": "Advance",
+     "status": "pending",
+     "colour": "FFFF00"
+    },
+    {
+     "pct": 10.0,
+     "desc": "All electrical SLD layout for BESS",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "all electrical SLD / Layout for PCS INV including layout for approval",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "for foundation design drawings and BESS foundation drawings",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "upon furnishing complete BOQ and approval of same",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "for MRS / FF / NLC office building drawing & design",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "on electrical SLD/layout approval from NLC / TANTRANSCO",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "on submission of calculations wherever needed like SC/DLSP for TANTRANSCO / CEIG etc.",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "on installation completion",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "on COD against submission of as built drawings",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 127,
+   "sno": "102.0",
+   "client": "Cauvery Buildtech",
+   "job": "MEP design Consultancy Serivices as per",
+   "status_billed": 0.0,
+   "sheet": "Active Job Sheet",
+   "lead": "",
+   "order_date": "2026-11-20 00:00:00",
+   "last_bill": "",
+   "total_pct": 100.0,
+   "billed_pct": 0.0,
+   "to_bill_pct": 100.0,
+   "milestones": [
+    {
+     "pct": 30.0,
+     "desc": "Advance",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 20.0,
+     "desc": "on submission of Design basis report",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 20.0,
+     "desc": "On submission of schematic drawings",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 25.0,
+     "desc": "On submission of final drawings and BOQ",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 5.0,
+     "desc": "On Completion",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 128,
+   "sno": "103.0",
+   "client": "Space Matrix Design Consultants Private Limited",
+   "job": "Adani Group_DB_Chennai",
+   "status_billed": 0.95,
+   "sheet": "Active Job Sheet",
+   "lead": "",
+   "order_date": "2026-10-26 00:00:00",
+   "last_bill": "",
+   "total_pct": 100.0,
+   "billed_pct": 95.0,
+   "to_bill_pct": 5.0,
+   "milestones": [
+    {
+     "pct": 30.0,
+     "desc": "Advance",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 40.0,
+     "desc": "On Submission of schematic drawings",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 25.0,
+     "desc": "on submission of final drawings and BOQ",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 5.0,
+     "desc": "On Completion",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 129,
+   "sno": "104.0",
+   "client": "HIGHLAND VALLEY CORPORATION PRIVATE",
+   "job": "Charges for MEP design - ZOHO",
+   "status_billed": 0.0,
+   "sheet": "Active Job Sheet",
+   "lead": "",
+   "order_date": "2026-11-20 00:00:00",
+   "last_bill": "",
+   "total_pct": 100.0,
+   "billed_pct": 0.0,
+   "to_bill_pct": 0.0,
+   "milestones": [
+    {
+     "pct": 30.0,
+     "desc": "Advance",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 20.0,
+     "desc": "on submission of Design basis report",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 20.0,
+     "desc": "On submission of schematicdrawings",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 25.0,
+     "desc": "On submission of final drawings and BOQ",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 5.0,
+     "desc": "On Completion",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 130,
+   "sno": "105.0",
+   "client": "CBRE South Asia Pvt. Ltd",
+   "job": "MEP Consultancy for CMA CGM,",
+   "status_billed": 1.0,
+   "sheet": "Active Job Sheet",
+   "lead": "",
+   "order_date": "2026-11-09 00:00:00",
+   "last_bill": "",
+   "total_pct": 100.0,
+   "billed_pct": 100.0,
+   "to_bill_pct": 0.0,
+   "milestones": [
+    {
+     "pct": 100.0,
+     "desc": "On completion of work",
+     "status": "billed",
+     "colour": "92D050"
+    }
+   ]
+  },
+  {
+   "row": 131,
+   "sno": "106.0",
+   "client": "FLEXTRONICS TECH (I) Pvt Ltd.",
+   "job": "Design & Consultancy for the existing Bu",
+   "status_billed": 0.0,
+   "sheet": "Active Job Sheet",
+   "lead": "",
+   "order_date": "2026-11-16 00:00:00",
+   "last_bill": "",
+   "total_pct": 100.0,
+   "billed_pct": 0.0,
+   "to_bill_pct": 0.0,
+   "milestones": [
+    {
+     "pct": 20.0,
+     "desc": "On design/Layout approval",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 30.0,
+     "desc": "On good for construction/ tendor document submission",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 40.0,
+     "desc": "On pro-rata basis work on site",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "On completion, handover & vetting done by user team",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 132,
+   "sno": "107.0",
+   "client": "Span Ventures Pvt Ltd",
+   "job": "IT Park Projects",
+   "status_billed": 0.0,
+   "sheet": "Active Job Sheet",
+   "lead": "",
+   "order_date": "2026-11-13 00:00:00",
+   "last_bill": "",
+   "total_pct": 100.0,
+   "billed_pct": 0.0,
+   "to_bill_pct": 0.0,
+   "milestones": [
+    {
+     "pct": 100.0,
+     "desc": "On completion of work",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 133,
+   "sno": "108.0",
+   "client": "Span Ventures Pvt Ltd",
+   "job": "IT Park Projects",
+   "status_billed": 0.0,
+   "sheet": "Active Job Sheet",
+   "lead": "",
+   "order_date": "2026-11-13 00:00:00",
+   "last_bill": "",
+   "total_pct": 100.0,
+   "billed_pct": 0.0,
+   "to_bill_pct": 0.0,
+   "milestones": [
+    {
+     "pct": 100.0,
+     "desc": "On completion of work",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 134,
+   "sno": "109.0",
+   "client": "Span Ventures Pvt Ltd",
+   "job": "RATHINAM- VWR SEZ IT PARK-OPTION -01",
+   "status_billed": 0.0,
+   "sheet": "Active Job Sheet",
+   "lead": "",
+   "order_date": "2026-10-31 00:00:00",
+   "last_bill": "",
+   "total_pct": 100.0,
+   "billed_pct": 0.0,
+   "to_bill_pct": 0.0,
+   "milestones": [
+    {
+     "pct": 100.0,
+     "desc": "On completion of work",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 135,
+   "sno": "110.0",
+   "client": "Span Ventures Pvt Ltd",
+   "job": "RATHINAM VWR SEZ IT PARK OPTION -2",
+   "status_billed": 0.0,
+   "sheet": "Active Job Sheet",
+   "lead": "",
+   "order_date": "2026-10-31 00:00:00",
+   "last_bill": "",
+   "total_pct": 100.0,
+   "billed_pct": 0.0,
+   "to_bill_pct": 0.0,
+   "milestones": [
+    {
+     "pct": 100.0,
+     "desc": "On completion of work",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 136,
+   "sno": "111.0",
+   "client": "GENOME VALLEY PHARMA PARKS AND INCUBATORS",
+   "job": "NMRD Project",
+   "status_billed": 0.15,
+   "sheet": "Active Job Sheet",
+   "lead": "",
+   "order_date": "2026-11-05 00:00:00",
+   "last_bill": "",
+   "total_pct": 100.0,
+   "billed_pct": 85.0,
+   "to_bill_pct": 0.0,
+   "milestones": [
+    {
+     "pct": 15.0,
+     "desc": "Upon Appointment",
+     "status": "billed",
+     "colour": "92D050"
+    },
+    {
+     "pct": 25.0,
+     "desc": "Upon submission and approval of final design set aong with the tendor",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 15.0,
+     "desc": "Upon appointment of Contractor and completion of 25% of the Work Progress",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 15.0,
+     "desc": "Upon appointment of Contractor and completion of 50% of the Work Progress",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 15.0,
+     "desc": "Upon appointment of Contractor and completion of 75% of the Work Progress",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 15.0,
+     "desc": "Upon Completion of the Construction and Handover of the Project",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  },
+  {
+   "row": 137,
+   "sno": "112.0",
+   "client": "Syngenta Bioscineces Pvt Ltd",
+   "job": "Consulting services for CPM",
+   "status_billed": 0.0,
+   "sheet": "Active Job Sheet",
+   "lead": "",
+   "order_date": "2026-11-14 00:00:00",
+   "last_bill": "",
+   "total_pct": 100.0,
+   "billed_pct": null,
+   "to_bill_pct": null,
+   "milestones": [
+    {
+     "pct": 20.0,
+     "desc": "on submission and Client acceptance of the existing- submission and Client acceptance of the existing- system study report, including necessary recommendations and suggestions for rectification.",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "on submission of the Design Basis Report.",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 20.0,
+     "desc": "on submission of schematic drawings.",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 25.0,
+     "desc": "on submission of final drawings, BOQ & activity schedule (sequencing)",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 15.0,
+     "desc": "on review and approval of Technical Data Sheets (TDS) for the proposed materials/equipment submitted by the vendor, for obtaining Client approval.",
+     "status": "not_started",
+     "colour": ""
+    },
+    {
+     "pct": 10.0,
+     "desc": "on completion, following final site inspection, verification of completed modification works and handover.",
+     "status": "not_started",
+     "colour": ""
+    }
+   ]
+  }
+ ]
+}

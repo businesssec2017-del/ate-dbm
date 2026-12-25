@@ -5,102 +5,130 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ATE Finance</title>
 <style>
-:root{--bg:#090d16;--panel:#0e131f;--line:#22304a;--line2:#3e4c66;--txt:#e2e8f0;--mut:#94a3b8;--dim:#64748b;--em:#10b981;--em2:#34d399;--amb:#f59e0b;--red:#f87171}
+:root{
+  --navy:#0D1B2A; --navy2:#1B2D42; --accent:#1F7A4D; --page:#F2F5F8; --surface:#FFFFFF;
+  --ink:#2B2F33; --muted:#5A6470; --border:#DCE2E8; --success:#1F7A4D; --warning:#B45309; --danger:#B91C1C;
+}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
-body{background:var(--bg);color:var(--txt);font:14px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{background:var(--page);color:var(--ink);font:14px/1.5 'Segoe UI',Arial,sans-serif}
 button,input,select,textarea{font:inherit}
-a{color:var(--em2)}
+a{color:var(--accent)}
 .hide{display:none!important}
 
 /* ---------- login ---------- */
-#login{min-height:100vh;display:grid;grid-template-columns:1.15fr 1fr}
+#login{min-height:100vh;display:grid;grid-template-columns:1.05fr 1fr;background:var(--page)}
 .hero{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:48px;background:
- radial-gradient(900px 500px at 15% 10%,rgba(16,185,129,.22),transparent 60%),
- radial-gradient(700px 500px at 90% 90%,rgba(245,158,11,.10),transparent 60%),
- linear-gradient(160deg,#0b1220,#0a1a17 55%,#0b1220)}
-.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(circle at 30% 30%,#000,transparent 75%)}
+  radial-gradient(900px 520px at 12% 8%,rgba(31,122,77,.35),transparent 62%),
+  linear-gradient(155deg,#0D1B2A 0%,#10263a 55%,#0D1B2A 100%);color:#fff}
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:46px 46px;mask-image:radial-gradient(circle at 30% 30%,#000,transparent 78%)}
 .hero>*{position:relative}
 .brandrow{display:flex;align-items:center;gap:12px}
-.logo{background:#fff;border-radius:12px;padding:8px 14px;font-weight:800;color:#0b3b2e;letter-spacing:.5px}
-.pill{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);border-radius:999px;padding:4px 12px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.2em;color:#a7f3d0}
-.hero h1{margin:16px 0 0;font-size:44px;line-height:1.08;font-weight:800;color:#fff}
-.hero h1 span{background:linear-gradient(90deg,#6ee7b7,#34d399,#10b981);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p.lead{margin:18px 0 0;max-width:34rem;color:rgba(255,255,255,.8)}
-.eyebrow{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.25em;color:#6ee7b7}
-.dot{width:8px;height:8px;border-radius:50%;background:#34d399;display:inline-block}
-.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:32px}
-.cards3 div{border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.07);border-radius:16px;padding:16px}
-.cards3 b{display:block;font-size:20px;color:#fff}
+.logo{background:#fff;border-radius:10px;padding:8px 14px;font-weight:800;color:var(--navy);letter-spacing:.5px}
+.pill{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);border-radius:999px;padding:4px 12px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.18em;color:#9fe0bd}
+.hero h1{margin:16px 0 0;font-size:42px;line-height:1.1;font-weight:800;color:#fff}
+.hero h1 span{color:#5fd39a}
+.hero p.lead{margin:18px 0 0;max-width:34rem;color:rgba(255,255,255,.78);font-size:15px}
+.eyebrow{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.22em;color:#5fd39a}
+.dot{width:8px;height:8px;border-radius:50%;background:#5fd39a;display:inline-block}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:30px}
+.cards3 div{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);border-radius:14px;padding:16px}
+.cards3 b{display:block;font-size:19px;color:#fff}
 .cards3 small{color:rgba(255,255,255,.7);font-size:12px}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
-.tags span{border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.1);border-radius:6px;padding:4px 8px;font-size:11px;font-weight:600;letter-spacing:.04em;color:#a7f3d0}
-.loginside{display:flex;align-items:center;justify-content:center;padding:48px 24px;position:relative}
-.loginside .glow{position:absolute;right:0;top:0;width:288px;height:288px;border-radius:50%;background:rgba(245,158,11,.1);filter:blur(64px);pointer-events:none}
-.logincard{position:relative;width:100%;max-width:420px}
-.logincard h2{margin:0;font-size:28px;font-weight:700;letter-spacing:-.02em;color:#fff}
-.logincard .sub{margin:6px 0 0;color:var(--mut)}
+.tags span{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);border-radius:6px;padding:4px 8px;font-size:11px;font-weight:600;letter-spacing:.04em;color:#9fe0bd}
+.loginside{display:flex;align-items:center;justify-content:center;padding:48px 24px}
+.logincard{width:100%;max-width:420px}
+.logincard h2{margin:0;font-size:28px;font-weight:700;letter-spacing:-.02em;color:var(--navy)}
+.logincard .sub{margin:6px 0 0;color:var(--muted)}
 label.f{display:block;margin-top:16px}
-label.f>span{display:flex;justify-content:space-between;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
-input.i,select.i,textarea.i{width:100%;margin-top:6px;height:44px;border-radius:12px;border:1px solid var(--line2);background:var(--panel);padding:0 12px;color:#f1f5f9;outline:none}
+label.f>span{display:flex;justify-content:space-between;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+input.i,select.i,textarea.i{width:100%;margin-top:6px;height:44px;border-radius:10px;border:1px solid var(--border);background:#fff;padding:0 12px;color:var(--ink);outline:none}
 textarea.i{height:auto;padding:10px 12px;resize:vertical}
-input.i:focus,select.i:focus,textarea.i:focus{border-color:var(--em2)}
-.btn{height:44px;width:100%;border:0;border-radius:12px;background:var(--em);color:#090d16;font-weight:600;font-size:15px;cursor:pointer}
-.btn:hover{background:var(--em2)}
-.btn:disabled{opacity:.5;cursor:default}
-.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--txt);height:38px;font-size:13px;width:auto;padding:0 14px}
-.btn.ghost:hover{border-color:var(--em2);color:var(--em2)}
+input.i:focus,select.i:focus,textarea.i:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(31,122,77,.12)}
+.btn{height:44px;width:100%;border:0;border-radius:10px;background:var(--accent);color:#fff;font-weight:600;font-size:15px;cursor:pointer}
+.btn:hover{background:#186340}
+.btn:disabled{opacity:.55;cursor:default}
+.btn.ghost{background:#fff;border:1px solid var(--border);color:var(--ink);height:38px;font-size:13px;width:auto;padding:0 14px}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
 .btn.sm{height:32px;font-size:12px;padding:0 10px;width:auto;border-radius:8px}
-.btn.danger{background:transparent;border:1px solid #7f1d1d;color:#fca5a5}
-.btn.danger:hover{background:#7f1d1d;color:#fff}
-.err{margin-top:12px;background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.35);color:#fca5a5;border-radius:10px;padding:10px 12px;font-size:13px}
-.or{display:flex;align-items:center;gap:12px;margin:24px 0;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.2em;color:var(--dim)}
-.or:before,.or:after{content:"";height:1px;flex:1;background:#334155}
-.foot{margin-top:32px;text-align:center;font-size:11px;color:var(--dim)}
+.btn.danger{background:#fff;border:1px solid #f0c4c4;color:var(--danger)}
+.btn.danger:hover{background:var(--danger);color:#fff;border-color:var(--danger)}
+.err{margin-top:12px;background:#fdf2f2;border:1px solid #f0c4c4;color:var(--danger);border-radius:10px;padding:10px 12px;font-size:13px}
+.or{display:flex;align-items:center;gap:12px;margin:24px 0;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.18em;color:var(--muted)}
+.or:before,.or:after{content:"";height:1px;flex:1;background:var(--border)}
+.foot{margin-top:32px;text-align:center;font-size:11px;color:var(--muted)}
 
 /* ---------- app ---------- */
-#app{min-height:100vh;display:grid;grid-template-columns:240px 1fr}
-aside{background:#0b101b;border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:4px}
+#app{min-height:100vh;display:grid;grid-template-columns:236px 1fr}
+aside{background:var(--navy);padding:20px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh;overflow:auto}
 aside .brand{display:flex;align-items:center;gap:10px;padding:4px 8px 18px}
 aside .brand b{font-size:15px;color:#fff}
-aside .brand small{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--em2)}
-nav button{display:flex;align-items:center;gap:10px;width:100%;background:transparent;border:0;color:var(--mut);padding:10px 12px;border-radius:10px;cursor:pointer;text-align:left;font-size:13.5px}
-nav button:hover{background:#111a2b;color:#e2e8f0}
-nav button.on{background:rgba(16,185,129,.12);color:#6ee7b7;font-weight:600}
+aside .brand small{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#5fd39a}
+nav button{display:flex;align-items:center;gap:10px;width:100%;background:transparent;border:0;color:#b9c6d4;padding:10px 12px;border-radius:9px;cursor:pointer;text-align:left;font-size:13.5px}
+nav button:hover{background:var(--navy2);color:#fff}
+nav button.on{background:var(--accent);color:#fff;font-weight:600}
 aside .sp{flex:1}
-aside .who{padding:12px;border:1px solid var(--line);border-radius:12px;font-size:12px;color:var(--mut)}
-aside .who b{display:block;color:#e2e8f0;font-size:12.5px;overflow:hidden;text-overflow:ellipsis}
-main{padding:28px 32px;min-width:0}
-header.top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px}
-header.top h1{margin:0;font-size:24px;font-weight:700;letter-spacing:-.02em;color:#fff}
-header.top p{margin:4px 0 0;color:var(--mut);font-size:13px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:22px}
-.kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
-.kpi small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);font-weight:600}
-.kpi b{display:block;margin-top:6px;font-size:22px;color:#fff;font-variant-numeric:tabular-nums}
-.kpi span{font-size:12px;color:var(--mut)}
-.kpi.good b{color:#6ee7b7}.kpi.warn b{color:#fbbf24}.kpi.bad b{color:#fca5a5}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:18px}
-.card h3{margin:0 0 12px;font-size:14px;font-weight:600;color:#fff}
+aside .who{padding:12px;border:1px solid var(--navy2);border-radius:10px;font-size:12px;color:#9fb0c2}
+aside .who b{display:block;color:#fff;font-size:12.5px;overflow:hidden;text-overflow:ellipsis}
+aside .who .btn{background:transparent;border:1px solid var(--navy2);color:#dbe5ef}
+aside .who .btn:hover{background:var(--navy2)}
+main{padding:26px 30px;min-width:0}
+header.top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px}
+header.top h1{margin:0;font-size:24px;font-weight:700;letter-spacing:-.02em;color:var(--navy)}
+header.top p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:20px}
+.kpi{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px}
+.kpi small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:600}
+.kpi b{display:block;margin-top:6px;font-size:22px;color:var(--navy);font-variant-numeric:tabular-nums}
+.kpi span{font-size:12px;color:var(--muted)}
+.kpi.good b{color:var(--success)}.kpi.warn b{color:var(--warning)}.kpi.bad b{color:var(--danger)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:16px}
+.card h3{margin:0 0 12px;font-size:14px;font-weight:600;color:var(--navy)}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 table{width:100%;border-collapse:collapse;font-size:13px}
-th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
-td{padding:9px 10px;border-bottom:1px solid #172033;color:#cbd5e1;vertical-align:top}
+th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#fff;background:var(--navy);padding:9px 10px;white-space:nowrap}
+th:first-child{border-radius:8px 0 0 8px}th:last-child{border-radius:0 8px 8px 0}
+td{padding:9px 10px;border-bottom:1px solid var(--border);color:var(--ink);vertical-align:top}
+tbody tr:nth-child(even) td{background:#f7f9fb}
 td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 tr:last-child td{border-bottom:0}
-.empty{color:var(--dim);padding:18px 4px;font-size:13px}
+.empty{color:var(--muted);padding:18px 4px;font-size:13px}
 .badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;border:1px solid}
-.b-ok{color:#6ee7b7;border-color:rgba(52,211,153,.4);background:rgba(16,185,129,.1)}
-.b-warn{color:#fbbf24;border-color:rgba(251,191,36,.4);background:rgba(245,158,11,.1)}
-.b-bad{color:#fca5a5;border-color:rgba(248,113,113,.4);background:rgba(248,113,113,.1)}
-.b-mut{color:#94a3b8;border-color:#334155;background:#111a2b}
-.modal{position:fixed;inset:0;background:rgba(3,7,15,.72);display:flex;align-items:flex-start;justify-content:center;padding:40px 16px;overflow:auto;z-index:50}
-.modal .box{background:#0d1320;border:1px solid var(--line);border-radius:16px;width:100%;max-width:620px;padding:22px}
-.modal h2{margin:0 0 4px;font-size:18px;color:#fff}
+.b-ok{color:var(--success);border-color:#bfe0cd;background:#eaf5ef}
+.b-warn{color:var(--warning);border-color:#f0d5b0;background:#fdf4e7}
+.b-bad{color:var(--danger);border-color:#f0c4c4;background:#fdf2f2}
+.b-mut{color:var(--muted);border-color:var(--border);background:#f2f5f8}
+.bar{height:8px;border-radius:999px;background:#e6ebf0;overflow:hidden}
+.bar>i{display:block;height:100%;border-radius:999px;background:var(--accent)}
+.bar>i.warn{background:#d97706}.bar>i.bad{background:var(--danger)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.pcard{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px}
+.pcard h4{margin:0;font-size:15px;color:var(--navy)}
+.pcard .meta{font-size:12px;color:var(--muted);margin-top:2px}
+.pcard .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.pcard .stats div{background:var(--page);border:1px solid var(--border);border-radius:8px;padding:8px}
+.pcard .stats small{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.pcard .stats b{font-size:13px;color:var(--navy);font-variant-numeric:tabular-nums}
+.ring{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--navy);background:conic-gradient(var(--accent) var(--p,0%),#e6ebf0 0);position:relative;flex:none}
+.ring:after{content:"";position:absolute;inset:5px;border-radius:50%;background:#fff}
+.ring span{position:relative;z-index:1}
+.ms{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;margin-bottom:6px;background:#fff}
+.ms .p{width:52px;text-align:right;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+.ms .d{flex:1;font-size:13px}
+.ms .s{font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;border:1px solid}
+.ms.billed{border-left:4px solid var(--success)}
+.ms.pending{border-left:4px solid var(--warning)}
+.ms.not_started{border-left:4px solid #cbd5e1}
+.ms .s.billed{color:var(--success);background:#eaf5ef;border-color:#bfe0cd}
+.ms .s.pending{color:var(--warning);background:#fdf4e7;border-color:#f0d5b0}
+.ms .s.not_started{color:var(--muted);background:#f2f5f8;border-color:var(--border)}
+.modal{position:fixed;inset:0;background:rgba(13,27,42,.55);display:flex;align-items:flex-start;justify-content:center;padding:40px 16px;overflow:auto;z-index:50}
+.modal .box{background:#fff;border:1px solid var(--border);border-radius:14px;width:100%;max-width:620px;padding:22px}
+.modal h2{margin:0 0 4px;font-size:18px;color:var(--navy)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
-.msg{margin-top:10px;font-size:13px;color:#6ee7b7}
-@media(max-width:900px){#login{grid-template-columns:1fr}.hero{display:none}#app{grid-template-columns:1fr}aside{flex-direction:row;overflow:auto;border-right:0;border-bottom:1px solid var(--line);padding:10px}aside .brand,aside .who,aside .sp{display:none}nav{display:flex;gap:4px}nav button{white-space:nowrap}main{padding:18px}.grid2,.grid3{grid-template-columns:1fr}}
+@media(max-width:900px){#login{grid-template-columns:1fr}.hero{display:none}#app{grid-template-columns:1fr}aside{flex-direction:row;overflow:auto;height:auto;position:static;padding:10px}aside .brand,aside .who,aside .sp{display:none}nav{display:flex;gap:4px}nav button{white-space:nowrap}main{padding:16px}.grid2,.grid3{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -115,17 +143,16 @@ tr:last-child td{border-bottom:0}
     <div>
       <p class="eyebrow"><span class="dot"></span>Project finance · Chennai</p>
       <h1>Track every rupee,<br><span>on every project, on time.</span></h1>
-      <p class="lead">One ledger for project budgets, invoices, receipts and site spending. See cash in hand and budget left per project, with the workbook kept as the single source of truth.</p>
+      <p class="lead">One ledger for project budgets, billing milestones, receipts and site spending. See what is billed, what is pending and what is still to be claimed, project by project.</p>
       <div class="cards3">
         <div><b>Budget</b><small>Approved vs actual</small></div>
-        <div><b>Billing</b><small>Invoices and dues</small></div>
+        <div><b>Billing</b><small>Milestones and claims</small></div>
         <div><b>Live</b><small>Cash and balance per project</small></div>
       </div>
     </div>
     <div class="tags"><span>PLAN</span><span>COST</span><span>BILL</span><span>CASH</span><span>AUDIT</span></div>
   </section>
   <section class="loginside">
-    <div class="glow"></div>
     <div class="logincard">
       <h2>Welcome back</h2>
       <p class="sub">Sign in to ATE Finance.</p>
@@ -133,14 +160,14 @@ tr:last-child td{border-bottom:0}
         <label class="f"><span>Email</span>
           <input class="i" id="email" name="email" type="email" required placeholder="you@company.com" autocomplete="username">
         </label>
-        <label class="f"><span>Password <button type="button" class="btn ghost sm" id="showPw" style="height:auto;border:0;color:#6ee7b7;padding:0">Show</button></span>
+        <label class="f"><span>Password <button type="button" class="btn ghost sm" id="showPw" style="height:auto;border:0;color:var(--accent);padding:0">Show</button></span>
           <input class="i" id="password" name="password" type="password" required placeholder="••••••••" autocomplete="current-password">
         </label>
         <button class="btn" id="signinBtn" type="submit" style="margin-top:20px">Sign in</button>
         <div id="loginErr" class="err hide"></div>
       </form>
       <div class="or">or</div>
-      <p style="text-align:center;font-size:11px;color:var(--dim);margin:0">Use the account issued by the ATE finance administrator.</p>
+      <p style="text-align:center;font-size:11px;color:var(--muted);margin:0">Use the account issued by the ATE finance administrator.</p>
       <p class="foot">© 2026 Air Treatment Engineering · Confidential</p>
     </div>
   </section>
@@ -153,13 +180,14 @@ tr:last-child td{border-bottom:0}
     <nav id="nav">
       <button data-v="dash" class="on">Dashboard</button>
       <button data-v="projects">Projects</button>
+      <button data-v="billing">Billing</button>
       <button data-v="budget">Budget &amp; Costing</button>
-      <button data-v="invoices">Billing</button>
+      <button data-v="invoices">Invoices</button>
       <button data-v="receipts">Receipts</button>
       <button data-v="expenses">Expenses</button>
     </nav>
     <div class="sp"></div>
-    <div class="who"><b id="whoEmail">—</b><span style="display:block;margin:6px 0 8px">Signed in</span><button class="btn ghost sm" id="logoutBtn" style="width:100%">Sign out</button></div>
+    <div class="who"><b id="whoEmail">—</b><span style="display:block;margin:6px 0 8px">Signed in</span><button class="btn sm" id="logoutBtn" style="width:100%">Sign out</button></div>
   </aside>
   <main>
     <header class="top">
@@ -177,11 +205,12 @@ const SB_URL='https://qnosbneuvvvqnkglmdoy.supabase.co';
 const SB_KEY='sb_publishable_-Hz-NEx1yOH8FpAk_X9SxQ_K9EJ88VG';
 const $=s=>document.querySelector(s);
 const S={token:localStorage.getItem('ate_token')||'',email:localStorage.getItem('ate_email')||''};
-const state={projects:[],budget:[],invoices:[],receipts:[],expenses:[],view:'dash'};
+const state={projects:[],budget:[],invoices:[],receipts:[],expenses:[],milestones:[],view:'dash',q:'',status:'All',openProject:null};
 
 const money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:0});
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const today=()=>new Date().toISOString().slice(0,10);
+const pct=v=>Number(v||0).toFixed(Number(v||0)%1?1:0)+'%';
 
 async function api(path,{method='GET',body,headers={}}={}){
   const r=await fetch(SB_URL+'/rest/v1/'+path,{
@@ -211,34 +240,39 @@ function logout(){
   localStorage.removeItem('ate_token');localStorage.removeItem('ate_email');
   $('#app').classList.add('hide');$('#login').classList.remove('hide');
 }
-
 $('#showPw').onclick=()=>{const p=$('#password');p.type=p.type==='password'?'text':'password';$('#showPw').textContent=p.type==='password'?'Show':'Hide';};
 $('#loginForm').onsubmit=async e=>{
   e.preventDefault();
   const btn=$('#signinBtn'),err=$('#loginErr');
   err.classList.add('hide');btn.disabled=true;btn.textContent='Signing in…';
-  try{
-    await signIn($('#email').value.trim(),$('#password').value);
-    await boot();
-  }catch(ex){
-    err.textContent=ex.message;err.classList.remove('hide');
-  }finally{btn.disabled=false;btn.textContent='Sign in';}
+  try{await signIn($('#email').value.trim(),$('#password').value);await boot();}
+  catch(ex){err.textContent=ex.message;err.classList.remove('hide');}
+  finally{btn.disabled=false;btn.textContent='Sign in';}
 };
 $('#logoutBtn').onclick=logout;
 
 /* ---------- data ---------- */
 async function loadAll(){
-  const [p,b,i,r,e]=await Promise.all([
-    api('projects?select=*&order=created_at.desc'),
+  const [p,b,i,r,e,m]=await Promise.all([
+    api('projects?select=*&order=name.asc'),
     api('budget_lines?select=*&order=created_at.desc'),
     api('invoices?select=*&order=created_at.desc'),
     api('receipts?select=*&order=created_at.desc'),
     api('expenses?select=*&order=created_at.desc'),
+    api('billing_milestones?select=*&order=seq.asc'),
   ]);
-  state.projects=p||[];state.budget=b||[];state.invoices=i||[];state.receipts=r||[];state.expenses=e||[];
+  state.projects=p||[];state.budget=b||[];state.invoices=i||[];state.receipts=r||[];state.expenses=e||[];state.milestones=m||[];
 }
-
-function projName(id){const p=state.projects.find(x=>x.id===id);return p?p.name:'—';}
+const projName=id=>{const p=state.projects.find(x=>x.id===id);return p?p.name:'—';};
+const msOf=id=>state.milestones.filter(m=>m.project_id===id).sort((a,b)=>a.seq-b.seq);
+function billingOf(id){
+  const ms=msOf(id);
+  const billed=ms.filter(m=>m.status==='billed').reduce((s,m)=>s+Number(m.pct||0),0);
+  const pending=ms.filter(m=>m.status==='pending').reduce((s,m)=>s+Number(m.pct||0),0);
+  const left=ms.filter(m=>m.status==='not_started').reduce((s,m)=>s+Number(m.pct||0),0);
+  const total=ms.reduce((s,m)=>s+Number(m.pct||0),0);
+  return {billed,pending,left,total};
+}
 function totals(){
   const budget=state.projects.reduce((s,p)=>s+Number(p.approved_budget||0),0);
   const contract=state.projects.reduce((s,p)=>s+Number(p.contract_value||0),0);
@@ -251,13 +285,13 @@ function totals(){
 /* ---------- views ---------- */
 const TITLES={
   dash:['Dashboard','Project-wise commercial overview'],
-  projects:['Projects','One row per live project'],
+  projects:['Projects','Project master from the ERP job list'],
+  billing:['Billing','Milestones: billed, pending and to be claimed'],
   budget:['Budget & Costing','Approved budget vs actual cost by category'],
-  invoices:['Billing','Invoices and milestones raised'],
+  invoices:['Invoices','Invoices and milestones raised'],
   receipts:['Receipts','Payments received against invoices'],
   expenses:['Expenses','Approved project spending']
 };
-
 function render(){
   const v=state.view;
   $('#viewTitle').textContent=TITLES[v][0];
@@ -271,48 +305,108 @@ function render(){
     expenses:'<button class="btn sm" onclick="openExpense()">+ Add expense</button>'
   }[v]||'';
   $('#viewActions').innerHTML=actions;
-  $('#view').innerHTML=({dash:viewDash,projects:viewProjects,budget:viewBudget,invoices:viewInvoices,receipts:viewReceipts,expenses:viewExpenses})[v]();
+  $('#view').innerHTML=({dash:viewDash,projects:viewProjects,billing:viewBilling,budget:viewBudget,invoices:viewInvoices,receipts:viewReceipts,expenses:viewExpenses})[v]();
 }
 
 function viewDash(){
   const t=totals();
-  if(!state.projects.length)return '<div class="card"><div class="empty">No projects yet. Start with <b>Projects → New project</b>.</div></div>';
-  const rows=state.projects.map(p=>{
-    const inv=state.invoices.filter(i=>i.project_id===p.id).reduce((s,i)=>s+Number(i.amount||0)+Number(i.tax||0),0);
-    const rec=state.receipts.filter(r=>r.project_id===p.id).reduce((s,r)=>s+Number(r.amount||0),0);
-    const exp=state.expenses.filter(e=>e.project_id===p.id).reduce((s,e)=>s+Number(e.amount||0)+Number(e.tax||0),0)+state.budget.filter(b=>b.project_id===p.id).reduce((s,b)=>s+Number(b.actual_cost||0),0);
-    const bud=Number(p.approved_budget||0);
-    const pct=bud>0?Math.round(exp/bud*100):0;
-    const cls=pct>100?'b-bad':pct>80?'b-warn':'b-ok';
-    return `<tr><td><b>${esc(p.name)}</b><br><small style="color:#64748b">${esc(p.project_number||'')} ${p.project_lead?'· '+esc(p.project_lead):''}</small></td>
-      <td class="num">${money(p.contract_value)}</td><td class="num">${money(bud)}</td><td class="num">${money(exp)}</td>
-      <td class="num"><span class="badge ${cls}">${pct}%</span></td><td class="num">${money(inv)}</td><td class="num">${money(rec)}</td>
-      <td class="num">${money(inv-rec)}</td></tr>`;
+  const all=state.milestones;
+  const billed=all.filter(m=>m.status==='billed').reduce((s,m)=>s+Number(m.pct||0),0);
+  const pending=all.filter(m=>m.status==='pending').reduce((s,m)=>s+Number(m.pct||0),0);
+  const left=all.filter(m=>m.status==='not_started').reduce((s,m)=>s+Number(m.pct||0),0);
+  const total=billed+pending+left||1;
+  const list=state.projects.filter(p=>!state.q||p.name.toLowerCase().includes(state.q)||(p.client||'').toLowerCase().includes(state.q)||(p.project_lead||'').toLowerCase().includes(state.q));
+  const statuses=['All','Active','On Hold','Planning','Completed'];
+  const cards=list.slice(0,60).map(p=>{
+    const b=billingOf(p.id);
+    const pctv=b.total?Math.round(b.billed/b.total*100):0;
+    const cls=pctv>=100?'':pctv>=50?'':'';
+    return `<div class="pcard">
+      <div class="row" style="justify-content:space-between;align-items:flex-start">
+        <div><h4>${esc(p.name)}</h4><div class="meta">${esc(p.client||'—')}${p.project_lead?' · '+esc(p.project_lead):''}</div></div>
+        <div class="ring" style="--p:${pctv}%"><span>${pctv}%</span></div>
+      </div>
+      <div class="stats">
+        <div><small>Billed</small><b>${b.total?pct(b.billed):'—'}</b></div>
+        <div><small>Pending</small><b>${b.total?pct(b.pending):'—'}</b></div>
+        <div><small>To claim</small><b>${b.total?pct(b.left):'—'}</b></div>
+      </div>
+      <div class="bar"><i class="${pctv>=100?'':''}" style="width:${Math.min(100,pctv)}%"></i></div>
+      <div class="row" style="margin-top:10px;justify-content:space-between">
+        <span class="badge ${p.status==='Active'?'b-ok':p.status==='On Hold'?'b-warn':'b-mut'}">${esc(p.status||'—')}</span>
+        <button class="btn ghost sm" onclick="openProjectBilling(${p.id})">Billing detail</button>
+      </div>
+    </div>`;
   }).join('');
   return `<div class="kpis">
-    <div class="kpi"><small>Live projects</small><b>${state.projects.length}</b><span>In the ledger</span></div>
-    <div class="kpi"><small>Approved budget</small><b>${money(t.budget)}</b><span>Across projects</span></div>
-    <div class="kpi ${t.left<0?'bad':'good'}"><small>Budget left</small><b>${money(t.left)}</b><span>Budget less spend</span></div>
+    <div class="kpi"><small>Projects</small><b>${state.projects.length}</b><span>In the ledger</span></div>
+    <div class="kpi good"><small>Billed</small><b>${pct(billed/total*100)}</b><span>${billed.toFixed(0)}% of milestones</span></div>
+    <div class="kpi warn"><small>Pending</small><b>${pct(pending/total*100)}</b><span>${pending.toFixed(0)}% in progress</span></div>
+    <div class="kpi"><small>To be claimed</small><b>${pct(left/total*100)}</b><span>${left.toFixed(0)}% not started</span></div>
     <div class="kpi"><small>Invoiced</small><b>${money(t.invoiced)}</b><span>Including tax</span></div>
-    <div class="kpi"><small>Received</small><b>${money(t.received)}</b><span>Receipts booked</span></div>
     <div class="kpi ${t.outstanding>0?'warn':'good'}"><small>Outstanding</small><b>${money(t.outstanding)}</b><span>Invoiced less received</span></div>
   </div>
-  <div class="card"><h3>Project position</h3><div style="overflow:auto"><table>
-    <thead><tr><th>Project</th><th class="num">Contract</th><th class="num">Budget</th><th class="num">Spent</th><th class="num">Used</th><th class="num">Invoiced</th><th class="num">Received</th><th class="num">Due</th></tr></thead>
-    <tbody>${rows}</tbody></table></div></div>`;
+  <div class="card">
+    <div class="row" style="justify-content:space-between;margin-bottom:12px">
+      <h3 style="margin:0">Projects</h3>
+      <div class="row">
+        <input class="i" id="q" placeholder="Search projects by name, client, lead…" style="margin:0;height:38px;width:260px" value="${esc(state.q)}" oninput="state.q=this.value.toLowerCase();render();document.getElementById('q').focus()">
+        <select class="i" style="margin:0;height:38px;width:150px" onchange="state.status=this.value;render()">${statuses.map(s=>`<option ${state.status===s?'selected':''}>${s}</option>`).join('')}</select>
+      </div>
+    </div>
+    <div class="pgrid">${cards||'<div class="empty">No projects match.</div>'}</div>
+  </div>`;
 }
 
 function viewProjects(){
-  if(!state.projects.length)return '<div class="card"><div class="empty">No projects yet.</div></div>';
+  const list=state.projects;
+  if(!list.length)return '<div class="card"><div class="empty">No projects yet.</div></div>';
   return `<div class="card"><div style="overflow:auto"><table>
-    <thead><tr><th>Project</th><th>Client</th><th>Lead</th><th>Status</th><th class="num">Contract</th><th class="num">Budget</th><th></th></tr></thead>
-    <tbody>${state.projects.map(p=>`<tr>
-      <td><b>${esc(p.name)}</b><br><small style="color:#64748b">${esc(p.project_number||'')}</small></td>
-      <td>${esc(p.client||'—')}</td><td>${esc(p.project_lead||'—')}</td>
-      <td><span class="badge ${p.status==='Active'?'b-ok':p.status==='Completed'?'b-mut':'b-warn'}">${esc(p.status)}</span></td>
-      <td class="num">${money(p.contract_value)}</td><td class="num">${money(p.approved_budget)}</td>
-      <td><button class="btn ghost sm" onclick="openProject(${p.id})">Edit</button> <button class="btn danger sm" onclick="delRow('projects',${p.id})">Del</button></td>
-    </tr>`).join('')}</tbody></table></div></div>`;
+    <thead><tr><th>Project</th><th>Client</th><th>Lead</th><th>Code</th><th>Status</th><th class="num">Billed</th><th class="num">To claim</th><th></th></tr></thead>
+    <tbody>${list.map(p=>{const b=billingOf(p.id);return `<tr>
+      <td><b>${esc(p.name)}</b></td><td>${esc(p.client||'—')}</td><td>${esc(p.project_lead||'—')}</td><td>${esc(p.project_code||'—')}</td>
+      <td><span class="badge ${p.status==='Active'?'b-ok':p.status==='On Hold'?'b-warn':'b-mut'}">${esc(p.status||'—')}</span></td>
+      <td class="num">${b.total?pct(b.billed):'—'}</td><td class="num">${b.total?pct(b.left):'—'}</td>
+      <td><button class="btn ghost sm" onclick="openProjectBilling(${p.id})">Billing</button> <button class="btn ghost sm" onclick="openProject(${p.id})">Edit</button> <button class="btn danger sm" onclick="delRow('projects',${p.id})">Del</button></td>
+    </tr>`}).join('')}</tbody></table></div></div>`;
+}
+
+function viewBilling(){
+  const list=state.projects.filter(p=>msOf(p.id).length);
+  if(!list.length)return '<div class="card"><div class="empty">No billing milestones imported.</div></div>';
+  return `<div class="card"><div class="empty" style="padding:0 0 12px">Green = billed / claimed. Amber = in progress, to be completed. Grey = not started.</div>
+  <div style="overflow:auto"><table>
+    <thead><tr><th>Project</th><th>Client</th><th>Lead</th><th class="num">Milestones</th><th class="num">Billed</th><th class="num">Pending</th><th class="num">To claim</th><th></th></tr></thead>
+    <tbody>${list.map(p=>{const b=billingOf(p.id);const n=msOf(p.id).length;return `<tr>
+      <td><b>${esc(p.name)}</b></td><td>${esc(p.client||'—')}</td><td>${esc(p.project_lead||'—')}</td><td class="num">${n}</td>
+      <td class="num"><span class="badge b-ok">${pct(b.billed)}</span></td>
+      <td class="num"><span class="badge ${b.pending?'b-warn':'b-mut'}">${pct(b.pending)}</span></td>
+      <td class="num"><span class="badge ${b.left?'b-mut':'b-ok'}">${pct(b.left)}</span></td>
+      <td><button class="btn ghost sm" onclick="openProjectBilling(${p.id})">Open</button></td>
+    </tr>`}).join('')}</tbody></table></div></div>`;
+}
+
+function openProjectBilling(id){
+  const p=state.projects.find(x=>x.id===id);if(!p)return;
+  const ms=msOf(id);const b=billingOf(id);
+  modal(p.name,`
+    <p style="margin:0 0 4px;color:var(--muted);font-size:13px">${esc(p.client||'')}${p.project_lead?' · '+esc(p.project_lead):''}${p.project_code?' · '+esc(p.project_code):''}</p>
+    <div class="kpis" style="margin:14px 0">
+      <div class="kpi good"><small>Billed</small><b>${pct(b.billed)}</b></div>
+      <div class="kpi warn"><small>Pending</small><b>${pct(b.pending)}</b></div>
+      <div class="kpi"><small>To claim</small><b>${pct(b.left)}</b></div>
+    </div>
+    <div style="max-height:46vh;overflow:auto">${ms.map(m=>`<div class="ms ${m.status}">
+      <div class="p">${pct(m.pct)}</div><div class="d">${esc(m.description||'—')}</div>
+      <div class="s ${m.status}">${m.status==='billed'?'Billed':m.status==='pending'?'Pending':'Not started'}</div>
+      <button class="btn ghost sm" onclick="cycleMs(${m.id})">Change</button>
+    </div>`).join('')||'<div class="empty">No milestones.</div>'}</div>
+    <div class="row" style="margin-top:14px"><button class="btn ghost" onclick="closeModal()">Close</button></div>`);
+}
+async function cycleMs(id){
+  const m=state.milestones.find(x=>x.id===id);if(!m)return;
+  const next={billed:'pending',pending:'not_started',not_started:'billed'}[m.status]||'not_started';
+  try{await api('billing_milestones?id=eq.'+id,{method:'PATCH',body:{status:next}});await loadAll();openProjectBilling(m.project_id);render();}catch(e){alert(e.message);}
 }
 
 function viewBudget(){
@@ -373,7 +467,7 @@ const num=(id,label,val=0)=>fld(id,label,val,'number','step="0.01"');
 function openProject(id){
   const p=state.projects.find(x=>x.id===id)||{};
   modal(id?'Edit project':'New project',`
-    <div class="grid2">${fld('p_name','Project name',p.name||'','text','required')}${fld('p_num','Project number',p.project_number||'')}
+    <div class="grid2">${fld('p_name','Project name',p.name||'','text','required')}${fld('p_num','Project code',p.project_code||'')}
     ${fld('p_client','Client',p.client||'')}${fld('p_lead','Project lead',p.project_lead||'')}
     ${fld('p_loc','Location',p.location||'')}${fld('p_scope','Scope',p.scope||'')}
     ${num('p_contract','Contract value (INR)',p.contract_value||0)}${num('p_budget','Approved budget (INR)',p.approved_budget||0)}
@@ -384,8 +478,7 @@ function openProject(id){
     <div id="mErr" class="err hide"></div>`);
 }
 async function saveProject(id){
-  const body={name:$('#p_name').value.trim(),project_number:$('#p_num').value.trim()||null,client:$('#p_client').value.trim()||null,project_lead:$('#p_lead').value.trim()||null,location:$('#p_loc').value.trim()||null,scope:$('#p_scope').value.trim()||null,contract_value:Number($('#p_contract').value||0),approved_budget:Number($('#p_budget').value||0),start_date:$('#p_start').value||null,target_date:$('#p_target').value||null,status:$('#p_status').value,notes:$('#p_notes').value.trim()||null};
-  await save('projects',id,body);
+  await save('projects',id,{name:$('#p_name').value.trim(),project_code:$('#p_num').value.trim()||null,client:$('#p_client').value.trim()||null,project_lead:$('#p_lead').value.trim()||null,location:$('#p_loc').value.trim()||null,scope:$('#p_scope').value.trim()||null,contract_value:Number($('#p_contract').value||0),approved_budget:Number($('#p_budget').value||0),start_date:$('#p_start').value||null,target_date:$('#p_target').value||null,status:$('#p_status').value,notes:$('#p_notes').value.trim()||null});
 }
 
 function openBudget(id){
@@ -467,7 +560,6 @@ async function delRow(table,id){
 
 /* ---------- boot ---------- */
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{state.view=b.dataset.v;render();});
-
 async function boot(){
   $('#whoEmail').textContent=S.email;
   await loadAll();
@@ -475,11 +567,7 @@ async function boot(){
   $('#app').classList.remove('hide');
   render();
 }
-(async()=>{
-  if(S.token){
-    try{await boot();}catch(e){logout();}
-  }
-})();
+(async()=>{if(S.token){try{await boot();}catch(e){logout();}}})();
 </script>
 </body>
 </html>
