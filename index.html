@@ -152,6 +152,8 @@ tr:last-child td{border-bottom:0}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
 @media(max-width:900px){#login{grid-template-columns:1fr}.hero{display:none}#app{grid-template-columns:1fr}aside{flex-direction:row;overflow:auto;height:auto;position:static;padding:10px}aside .brand,aside .who,aside .sp{display:none}nav{display:flex;gap:4px}nav button{white-space:nowrap}main{padding:16px}.grid2,.grid3{grid-template-columns:1fr}}
+/* Reports: cards are the phone layout; the table is the desktop one. */
+.rcards{display:none}
 /* Phone: the 13-item nav was one 1185px strip inside a 390px viewport, so
    Reports / Users / Activity sat off-screen behind a sideways swipe. Wrap it
    into rows so every item is visible without scrolling. */
@@ -163,6 +165,12 @@ tr:last-child td{border-bottom:0}
   .pcard .row>div:first-child{min-width:0;flex:1}
   .pcard h4{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .pcard .meta{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  /* Reports: an 8-column table cannot fit 390px, so phones get cards
+     instead of a sideways-scrolling grid with the buttons off-screen. */
+  .rtable{display:none}
+  .rcards{display:block}
+  .rcards .pcard h4{white-space:normal;overflow:visible}
+  .rcards .row{flex-wrap:wrap}
 }
 /* Mobile login: the brand panel is hidden, so show a compact brand header
    above the form instead of dropping the identity entirely. */
@@ -831,7 +839,7 @@ function viewReports(){
   const totRec=rows.reduce((s,r)=>s+r.received,0);
   const totSpend=rows.reduce((s,r)=>s+r.spend,0);
   const totBudget=rows.reduce((s,r)=>s+r.bg.approved,0);
-  const table=withData.length?`<div class="card" style="margin-bottom:16px"><div style="overflow:auto"><table>
+  const table=withData.length?`<div class="card rtable" style="margin-bottom:16px"><div style="overflow:auto"><table>
     <thead><tr><th>Project</th><th class="num">Budget</th><th class="num">Spend</th><th class="num">Used</th><th class="num">Invoiced</th><th class="num">Received</th><th class="num">Outstanding</th><th></th></tr></thead>
     <tbody>${withData.map(r=>`<tr>
       <td><b>${esc(r.p.name)}</b></td>
@@ -839,7 +847,23 @@ function viewReports(){
       <td class="num">${r.bg.used==null?'—':r.bg.used+'%'}</td>
       <td class="num">${money(r.invoiced)}</td><td class="num">${money(r.received)}</td><td class="num">${money(r.outstanding)}</td>
       <td><button class="btn ghost sm" onclick="printReport(${r.p.id})">Print</button> <button class="btn ghost sm" onclick="exportProjectCsv(${r.p.id})">CSV</button></td>
-    </tr>`).join('')}</tbody></table></div></div>`:'<div class="card" style="margin-bottom:16px"><div class="empty">No project has financial data yet. Add invoices, receipts, expenses or a budget to build a report.</div></div>';
+    </tr>`).join('')}</tbody></table></div></div>
+  <div class="rcards" style="margin-bottom:16px">${withData.map(r=>`<div class="pcard" style="margin-bottom:12px">
+    <h4>${esc(r.p.name)}</h4>
+    <div class="meta">${esc(r.p.client||'—')}${r.p.project_lead?' · '+esc(r.p.project_lead):''}</div>
+    <div class="stats" style="grid-template-columns:repeat(2,1fr)">
+      <div><small>Budget</small><b>${money(r.bg.approved)}</b></div>
+      <div><small>Spend</small><b>${money(r.spend)}</b></div>
+      <div><small>Used</small><b>${r.bg.used==null?'—':r.bg.used+'%'}</b></div>
+      <div><small>Invoiced</small><b>${money(r.invoiced)}</b></div>
+      <div><small>Received</small><b>${money(r.received)}</b></div>
+      <div><small>Outstanding</small><b>${money(r.outstanding)}</b></div>
+    </div>
+    <div class="row" style="gap:8px">
+      <button class="btn ghost sm" onclick="printReport(${r.p.id})">Print report</button>
+      <button class="btn ghost sm" onclick="exportProjectCsv(${r.p.id})">Download CSV</button>
+    </div>
+  </div>`).join('')}</div>`:'<div class="card" style="margin-bottom:16px"><div class="empty">No project has financial data yet. Add invoices, receipts, expenses or a budget to build a report.</div></div>';
   return `<div class="kpis six" style="margin-bottom:16px">
     <div class="kpi"><small>Projects</small><b>${state.projects.length}</b><span>in the ledger</span></div>
     <div class="kpi"><small>With data</small><b>${withData.length}</b><span>reportable projects</span></div>
