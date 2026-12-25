@@ -315,9 +315,11 @@ function viewDash(){
   const pending=all.filter(m=>m.status==='pending').reduce((s,m)=>s+Number(m.pct||0),0);
   const left=all.filter(m=>m.status==='not_started').reduce((s,m)=>s+Number(m.pct||0),0);
   const total=billed+pending+left||1;
-  const list=state.projects.filter(p=>!state.q||p.name.toLowerCase().includes(state.q)||(p.client||'').toLowerCase().includes(state.q)||(p.project_lead||'').toLowerCase().includes(state.q));
+  const list=state.projects.filter(p=>
+    (state.status==='All'||p.status===state.status) &&
+    (!state.q||p.name.toLowerCase().includes(state.q)||(p.client||'').toLowerCase().includes(state.q)||(p.project_lead||'').toLowerCase().includes(state.q)));
   const statuses=['All','Active','On Hold','Planning','Completed'];
-  const cards=list.slice(0,60).map(p=>{
+  const cards=list.map(p=>{
     const b=billingOf(p.id);
     const pctv=b.total?Math.round(b.billed/b.total*100):0;
     const cls=pctv>=100?'':pctv>=50?'':'';
@@ -340,9 +342,9 @@ function viewDash(){
   }).join('');
   return `<div class="kpis">
     <div class="kpi"><small>Projects</small><b>${state.projects.length}</b><span>In the ledger</span></div>
-    <div class="kpi good"><small>Billed</small><b>${pct(billed/total*100)}</b><span>${billed.toFixed(0)}% of milestones</span></div>
-    <div class="kpi warn"><small>Pending</small><b>${pct(pending/total*100)}</b><span>${pending.toFixed(0)}% in progress</span></div>
-    <div class="kpi"><small>To be claimed</small><b>${pct(left/total*100)}</b><span>${left.toFixed(0)}% not started</span></div>
+    <div class="kpi good"><small>Billed</small><b>${pct(billed/total*100)}</b><span>${all.filter(m=>m.status==='billed').length} milestones claimed</span></div>
+    <div class="kpi warn"><small>Pending</small><b>${pct(pending/total*100)}</b><span>${all.filter(m=>m.status==='pending').length} in progress</span></div>
+    <div class="kpi"><small>To be claimed</small><b>${pct(left/total*100)}</b><span>${all.filter(m=>m.status==='not_started').length} not started</span></div>
     <div class="kpi"><small>Invoiced</small><b>${money(t.invoiced)}</b><span>Including tax</span></div>
     <div class="kpi ${t.outstanding>0?'warn':'good'}"><small>Outstanding</small><b>${money(t.outstanding)}</b><span>Invoiced less received</span></div>
   </div>
