@@ -80,6 +80,13 @@ header.top{display:flex;align-items:flex-end;justify-content:space-between;gap:1
 header.top h1{margin:0;font-size:24px;font-weight:700;letter-spacing:-.02em;color:var(--navy)}
 header.top p{margin:4px 0 0;color:var(--muted);font-size:13px}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:20px}
+.kpis.six{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.kpis.six .kpi{padding:13px 12px}
+.kpis.six .kpi small{font-size:10px;letter-spacing:.05em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpis.six .kpi b{font-size:19px;margin-top:5px}
+.kpis.six .kpi span{display:block;font-size:11px;line-height:1.35}
+@media(max-width:1150px){.kpis.six{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.kpis.six{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .kpi{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px}
 .kpi small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:600}
 .kpi b{display:block;margin-top:6px;font-size:22px;color:var(--navy);font-variant-numeric:tabular-nums}
@@ -357,11 +364,11 @@ function viewDash(){
       </div>
     </div>`;
   }).join('');
-  return `<div class="kpis">
+  return `<div class="kpis six">
     <div class="kpi"><small>Projects</small><b>${state.projects.length}</b><span>In the ledger</span></div>
-    <div class="kpi good"><small>Billed</small><b>${pct(billed/total*100)}</b><span>Column K, ${withK.length} projects</span></div>
-    <div class="kpi warn"><small>Pending</small><b>${pct(pending/total*100)}</b><span>In progress, to complete</span></div>
-    <div class="kpi"><small>To be claimed</small><b>${pct(left/total*100)}</b><span>Column L, to be billed</span></div>
+    <div class="kpi good"><small>Billed</small><b>${pct(billed/total*100)}</b><span>Col K · ${withK.length} projects</span></div>
+    <div class="kpi warn"><small>Pending</small><b>${pct(pending/total*100)}</b><span>In progress</span></div>
+    <div class="kpi"><small>To be claimed</small><b>${pct(left/total*100)}</b><span>Col L · to be billed</span></div>
     <div class="kpi"><small>Invoiced</small><b>${money(t.invoiced)}</b><span>Including tax</span></div>
     <div class="kpi ${t.outstanding>0?'warn':'good'}"><small>Outstanding</small><b>${money(t.outstanding)}</b><span>Invoiced less received</span></div>
   </div>
