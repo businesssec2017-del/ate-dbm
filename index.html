@@ -195,6 +195,7 @@ tr:last-child td{border-bottom:0}
       <button data-v="receipts">Receipts</button>
       <button data-v="expenses">Expenses</button>
       <button data-v="md">MD Report</button>
+      <button data-v="init">Initiation Form</button>
     </nav>
     <div class="sp"></div>
     <div class="who"><b id="whoEmail">—</b><span style="display:block;margin:6px 0 8px">Signed in</span><button class="btn sm" id="logoutBtn" style="width:100%">Sign out</button></div>
@@ -263,7 +264,7 @@ $('#logoutBtn').onclick=logout;
 
 /* ---------- data ---------- */
 async function loadAll(){
-  const [p,b,i,r,e,m,q]=await Promise.all([
+  const [p,b,i,r,e,m,q,f]=await Promise.all([
     api('projects?select=*&order=name.asc'),
     api('budget_lines?select=*&order=created_at.desc'),
     api('invoices?select=*&order=created_at.desc'),
@@ -271,8 +272,9 @@ async function loadAll(){
     api('expenses?select=*&order=created_at.desc'),
     api('billing_milestones?select=*&order=seq.asc'),
     api('quotations?select=*&order=created_at.desc'),
+    api('project_initiations?select=*&order=created_at.desc'),
   ]);
-  state.projects=p||[];state.budget=b||[];state.invoices=i||[];state.receipts=r||[];state.expenses=e||[];state.milestones=m||[];state.quotations=q||[];
+  state.projects=p||[];state.budget=b||[];state.invoices=i||[];state.receipts=r||[];state.expenses=e||[];state.milestones=m||[];state.quotations=q||[];state.inits=f||[];
 }
 const projName=id=>{const p=state.projects.find(x=>x.id===id);return p?p.name:'—';};
 const msOf=id=>state.milestones.filter(m=>m.project_id===id).sort((a,b)=>a.seq-b.seq);
@@ -314,7 +316,8 @@ const TITLES={
   invoices:['Invoices','Invoices and milestones raised'],
   receipts:['Receipts','Payments received against invoices'],
   expenses:['Expenses','Approved project spending'],
-  md:['MD Report','KPSR Sir requirements — weekly money collection report']
+  md:['MD Report','KPSR Sir requirements — weekly money collection report'],
+  init:['New Project Initiation Form','DocuMan & ERP project onboarding — fill, save, print as A4']
 };
 function render(){
   const v=state.view;
@@ -329,7 +332,7 @@ function render(){
     expenses:'<button class="btn sm" onclick="openExpense()">+ Add expense</button>'
   }[v]||'';
   $('#viewActions').innerHTML=actions;
-  $('#view').innerHTML=({dash:viewDash,projects:viewProjects,billing:viewBilling,budget:viewBudget,invoices:viewInvoices,receipts:viewReceipts,expenses:viewExpenses,md:viewMD})[v]();
+  $('#view').innerHTML=({dash:viewDash,projects:viewProjects,billing:viewBilling,budget:viewBudget,invoices:viewInvoices,receipts:viewReceipts,expenses:viewExpenses,md:viewMD,init:viewInit})[v]();
 }
 
 function viewDash(){
@@ -643,6 +646,165 @@ function openQuotation(id){
 }
 async function saveQuotation(id){
   await save('quotations',id,{project_id:Number($('#q_proj').value),quotation_no:$('#q_no').value.trim()||null,quotation_date:$('#q_date').value||null,scope_item:$('#q_scope').value.trim(),sow_type:$('#q_sow').value.trim()||null,amount:Number($('#q_amt').value||0),status:$('#q_status').value,remarks:$('#q_rem').value.trim()||null});
+}
+
+/* ---------- New Project Initiation Form ---------- */
+const INIT_DISCIPLINES=['MEP Overall Lead','HVAC - HS','HVAC - LS','Electrical (ELE)','Plumbing (PHE)','Fire (FPS)','IBMS','Site'];
+const INIT_SCOPES=['HVAC - HS','HVAC - LS','Electrical','Plumbing (PHE)','Fire Protection (FPS)','IBMS','Site Supervision'];
+const INIT_TYPES=['Residential','Commercial','Health Care & Hospital','Data Center & Industrial','Education & Institution','Retail'];
+function initDraft(){
+  return JSON.parse(localStorage.getItem('ate_init_draft')||'null')||{scopes:[],team:{}};
+}
+function saveDraft(d){localStorage.setItem('ate_init_draft',JSON.stringify(d));}
+function viewInit(){
+  const list=state.inits;
+  return `<div class="row" style="justify-content:space-between;margin-bottom:14px">
+    <span style="font-size:13px;color:var(--muted)">Single-page A4 printable &amp; fillable form. Saved forms appear below.</span>
+    <div class="row"><button class="btn sm" onclick="openInit()">+ New form</button><button class="btn ghost sm" onclick="printInit()">Print / Save PDF</button></div>
+  </div>
+  <div id="initSheet"></div>
+  ${list.length?`<div class="card"><h3>Saved initiation forms</h3><div style="overflow:auto"><table>
+    <thead><tr><th>Project number</th><th>Project name</th><th>Client</th><th>PM</th><th>Status</th><th>WO</th><th></th></tr></thead>
+    <tbody>${list.map(f=>`<tr>
+      <td>${esc(f.project_number||'—')}</td><td><b>${esc(f.project_name||'—')}</b></td><td>${esc(f.client_name||'—')}</td>
+      <td>${esc(f.project_manager||'—')}</td><td>${esc(f.pstatus||'—')}</td><td>${esc(f.wo_received||'—')}</td>
+      <td><button class="btn ghost sm" onclick="openInit(${f.id})">Open</button> <button class="btn danger sm" onclick="delRow('project_initiations',${f.id})">Del</button></td>
+    </tr>`).join('')}</tbody></table></div></div>`:''}`;
+}
+function openInit(id){
+  const f=id?(state.inits.find(x=>x.id===id)||{}):initDraft();
+  const d=f;
+  const chk=(name,label)=>`<label><input type="checkbox" class="if-scope" value="${name}" ${((d.scopes||[]).includes(name))?'checked':''}> ${label}</label>`;
+  const teamRow=disc=>`<tr><td><b>${disc}</b></td><td><input class="if-team" data-k="${disc}:lead" value="${esc((d.team||{})[disc+'|lead']||'')}"></td><td><input class="if-team" data-k="${disc}:eng" value="${esc((d.team||{})[disc+'|eng']||'')}"></td><td><input type="number" class="if-team num" data-k="${disc}:hrs" value="${esc((d.team||{})[disc+'|hrs']||'')}"></td></tr>`;
+  $('#modalHost').innerHTML=`<div class="modal" onclick="if(event.target===this)closeModal()"><div class="box" style="max-width:860px">
+    <h2>${id?'Edit initiation form':'New Project Initiation Form'}</h2>
+    <div class="grid2" style="margin-top:12px">
+      ${fld('if_pnum','Project number *',d.project_number||'','text','placeholder="e.g. 385-2026"')}
+      ${fld('if_enq','Enquiry no.',d.enquiry_no||'')}
+      ${fld('if_date','Initiation date',d.initiation_date||today(),'date')}
+      ${fld('if_name','Project name *',d.project_name||'')}
+      ${fld('if_loc','Location',d.location||'')}
+      <label class="f"><span>Type (sector)</span><select class="i" id="if_type">${['<option value="">Select type...</option>'].concat(INIT_TYPES.map(t=>`<option ${d.ptype===t?'selected':''}>${t}</option>`)).join('')}</select></label>
+      ${fld('if_sub','Sub-type',d.subtype||'','text','placeholder="e.g. Apartment, IT Park, Mall"')}
+      <label class="f"><span>Project status</span><select class="i" id="if_status">${['Active','Tender / Pre-WO','On Hold - Client / Arch','Completed'].map(s=>`<option ${d.pstatus===s?'selected':''}>${s}</option>`).join('')}</select></label>
+      ${fld('if_stage','Project stage',d.stage||'','text','placeholder="e.g. Concept / Schematic / GFC"')}
+      ${fld('if_client','Client name',d.client_name||'')}
+      ${fld('if_arch','Architect / PMC name',d.architect_pmc||'')}
+      ${fld('if_pm','Project manager *',d.project_manager||'')}
+      ${num('if_area','Area (sq.ft)',d.area_sqft||0)}
+      ${fld('if_job','Job no.',d.job_no||'')}
+      ${fld('if_po','PO / WO ref',d.po_wo_ref||'')}
+    </div>
+    <label class="f"><span>Scope of works / DocuMan folder structure</span><div class="checks" style="border:1px solid var(--border);border-radius:8px;padding:8px 10px;display:flex;flex-wrap:wrap;gap:6px 14px">${INIT_SCOPES.map(s=>chk(s,s)).join('')}</div></label>
+    <div class="grid3" style="margin-top:8px">
+      ${fld('if_dmstart','DocuMan start date *',d.dm_start||'','date')}
+      ${fld('if_dmend','DocuMan target end date *',d.dm_end||'','date')}
+      ${fld('if_quote','Quote # & date',d.quote_ref||'')}
+    </div>
+    <div class="grid3" style="margin-top:8px">
+      <label class="f"><span>WO received?</span><select class="i" id="if_wo">${['Yes','No (LOI / Mail Approval)','Pending'].map(s=>`<option ${d.wo_received===s?'selected':''}>${s}</option>`).join('')}</select></label>
+      ${fld('if_invto','Invoice assigned to',d.invoice_assigned_to||'')}
+      ${num('if_stages','Payment / submission stages',d.payment_stages||0)}
+    </div>
+    ${num('if_hours','Total planned man-hours',d.planned_manhours||0)}
+    <h3 style="margin:14px 0 6px;font-size:13px;color:var(--navy)">ATE project team &amp; planned hours</h3>
+    <div style="overflow:auto"><table>
+      <thead><tr><th>Discipline</th><th>Department lead</th><th>Assigned engineer(s)</th><th class="num">Planned hours</th></tr></thead>
+      <tbody>${INIT_DISCIPLINES.map(teamRow).join('')}</tbody>
+    </table></div>
+    <div class="grid2" style="margin-top:12px">
+      ${fld('if_cc','Client contact person *',d.client_contact||'')}
+      ${fld('if_cpe','Client phone / email',d.client_phone_email||'')}
+      ${fld('if_ac','Architect contact person',d.arch_contact||'')}
+      ${fld('if_ape','Architect phone / email',d.arch_phone_email||'')}
+    </div>
+    <div class="row" style="margin-top:16px"><button class="btn" style="width:auto;padding:0 18px" onclick="saveInit(${id||'null'})">Save</button><button class="btn ghost" onclick="closeModal()">Cancel</button></div>
+    <div id="mErr" class="err hide"></div>
+  </div></div>`;
+}
+function collectInit(){
+  const scopes=[...document.querySelectorAll('.if-scope:checked')].map(x=>x.value);
+  const team={};
+  document.querySelectorAll('.if-team').forEach(x=>{team[x.dataset.k.replace(':','|')]=x.value;});
+  const g=id=>{const el=document.getElementById(id);return el?el.value.trim():'';};
+  const n=id=>{const el=document.getElementById(id);return el?Number(el.value||0):0;};
+  return {project_number:g('if_pnum'),enquiry_no:g('if_enq'),initiation_date:g('if_date')||null,project_name:g('if_name'),location:g('if_loc'),ptype:g('if_type'),subtype:g('if_sub'),pstatus:g('if_status'),stage:g('if_stage'),client_name:g('if_client'),architect_pmc:g('if_arch'),project_manager:g('if_pm'),area_sqft:n('if_area'),job_no:g('if_job'),po_wo_ref:g('if_po'),scopes,team,dm_start:g('if_dmstart')||null,dm_end:g('if_dmend')||null,quote_ref:g('if_quote'),wo_received:g('if_wo'),invoice_assigned_to:g('if_invto'),payment_stages:n('if_stages'),planned_manhours:n('if_hours'),client_contact:g('if_cc'),client_phone_email:g('if_cpe'),arch_contact:g('if_ac'),arch_phone_email:g('if_ape')};
+}
+async function saveInit(id){
+  const body=collectInit();
+  if(!body.project_name||!body.project_number||!body.project_manager){const e=$('#mErr');e.textContent='Project number, name and project manager are required.';e.classList.remove('hide');return;}
+  try{
+    if(id)await api('project_initiations?id=eq.'+id,{method:'PATCH',body});
+    else await api('project_initiations',{method:'POST',body});
+    localStorage.removeItem('ate_init_draft');
+    closeModal();await loadAll();render();
+  }catch(ex){const e=$('#mErr');if(e){e.textContent=ex.message;e.classList.remove('hide');}else alert(ex.message);}
+}
+function printInit(){
+  const d=initDraft();
+  const scopeLine=(d.scopes||[]).join(', ')||'—';
+  const teamRows=INIT_DISCIPLINES.map(k=>{const t=d.team||{};return `<tr><td><b>${k}</b></td><td>${esc(t[k+'|lead']||'')}</td><td>${esc(t[k+'|eng']||'')}</td><td class="num">${esc(t[k+'|hrs']||'')}</td></tr>`;}).join('');
+  const w=window.open('','_blank');
+  w.document.write(`<!doctype html><html><head><title>ATE – New Project Initiation Form</title><style>
+    @page{size:A4 portrait;margin:10mm}
+    body{font-family:'Segoe UI',Arial,sans-serif;font-size:11.5px;color:#2B2F33;margin:0;padding:16px;background:#fff}
+    .header{background:#0D1B2A;color:#fff;padding:10px 14px;border-radius:6px;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+    .header h1{margin:0;font-size:15px}.header small{display:block;font-size:10px;color:#CBD5E1;margin-top:2px}
+    .st{background:#F2F5F8;border-left:4px solid #1F7A4D;color:#0D1B2A;font-weight:700;font-size:11.5px;padding:4px 8px;margin:9px 0 6px;text-transform:uppercase}
+    table{width:100%;border-collapse:collapse;font-size:10.5px;margin-top:4px}
+    th,td{border:1px solid #CBD5E1;padding:4px 6px;text-align:left}
+    th{background:#0D1B2A;color:#fff;font-weight:600;font-size:10px}
+    .num{text-align:right}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 10px}
+    .f label{font-size:10px;font-weight:700;color:#0D1B2A;display:block}.f span{font-size:11px}
+    .sign{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+    .sb{border:1px solid #CBD5E1;border-radius:5px;padding:7px 9px;min-height:62px;display:flex;flex-direction:column;justify-content:space-between}
+    .sb .r{font-size:10px;font-weight:700;color:#0D1B2A;text-transform:uppercase}.sb .l{border-top:1px dashed #94A3B8;padding-top:3px;font-size:10px;color:#52606D;display:flex;justify-content:space-between}
+  </style></head><body>
+  <div class="header"><div><h1>NEW PROJECT INITIATION FORM</h1><small>Air Treatment Engineering (ATE) · DocuMan &amp; ERP Project Onboarding</small></div>
+  <div style="text-align:right;font-size:11px"><b>${esc(d.project_number||'')}</b><br>${esc(d.initiation_date||'')}</div></div>
+  <div class="st">1. DocuMan Project Details</div>
+  <div class="grid">
+    <div class="f"><label>Project Name</label><span>${esc(d.project_name||'')}</span></div>
+    <div class="f"><label>Location</label><span>${esc(d.location||'')}</span></div>
+    <div class="f"><label>Type</label><span>${esc(d.ptype||'')}</span></div>
+    <div class="f"><label>Sub-type</label><span>${esc(d.subtype||'')}</span></div>
+    <div class="f"><label>Status</label><span>${esc(d.pstatus||'')}</span></div>
+    <div class="f"><label>Stage</label><span>${esc(d.stage||'')}</span></div>
+    <div class="f"><label>Client</label><span>${esc(d.client_name||'')}</span></div>
+    <div class="f"><label>Architect / PMC</label><span>${esc(d.architect_pmc||'')}</span></div>
+    <div class="f"><label>Project Manager</label><span>${esc(d.project_manager||'')}</span></div>
+    <div class="f"><label>Area (sq.ft)</label><span>${esc(d.area_sqft||'')}</span></div>
+    <div class="f"><label>Job No.</label><span>${esc(d.job_no||'')}</span></div>
+    <div class="f"><label>PO / WO Ref</label><span>${esc(d.po_wo_ref||'')}</span></div>
+    <div class="f" style="grid-column:span 3"><label>Scope of Works</label><span>${esc(scopeLine)}</span></div>
+  </div>
+  <div class="st">2. Schedule, Billing &amp; DocuMan Proposal Setup</div>
+  <div class="grid">
+    <div class="f"><label>DocuMan Start</label><span>${esc(d.dm_start||'')}</span></div>
+    <div class="f"><label>DocuMan Target End</label><span>${esc(d.dm_end||'')}</span></div>
+    <div class="f"><label>Quote # &amp; Date</label><span>${esc(d.quote_ref||'')}</span></div>
+    <div class="f"><label>WO Received?</label><span>${esc(d.wo_received||'')}</span></div>
+    <div class="f"><label>Invoice Assigned To</label><span>${esc(d.invoice_assigned_to||'')}</span></div>
+    <div class="f"><label>Payment Stages</label><span>${esc(d.payment_stages||'')}</span></div>
+    <div class="f"><label>Total Planned Man-Hours</label><span>${esc(d.planned_manhours||'')}</span></div>
+  </div>
+  <div class="st">3. ATE Project Team &amp; Planned Hours</div>
+  <table><thead><tr><th>Discipline</th><th>Department Lead</th><th>Assigned Engineer(s)</th><th class="num">Planned Hours</th></tr></thead><tbody>${teamRows}</tbody></table>
+  <div class="st">4. Stakeholder Contacts</div>
+  <div class="grid">
+    <div class="f"><label>Client Contact Person</label><span>${esc(d.client_contact||'')}</span></div>
+    <div class="f"><label>Client Phone / Email</label><span>${esc(d.client_phone_email||'')}</span></div>
+    <div class="f"><label>Architect Contact Person</label><span>${esc(d.arch_contact||'')}</span></div>
+    <div class="f"><label>Architect Phone / Email</label><span>${esc(d.arch_phone_email||'')}</span></div>
+  </div>
+  <div class="sign">
+    <div class="sb"><div class="r">Prepared By (Project Lead / Engg.)</div><div class="l"><span>Name &amp; Signature</span><span>Date</span></div></div>
+    <div class="sb"><div class="r">Admin / Commercial Verification</div><div class="l"><span>Quote / WO Verified</span><span>Date</span></div></div>
+    <div class="sb"><div class="r">Approved By — P. Selvakumar (Director)</div><div class="l"><span>Signature</span><span>Date</span></div></div>
+  </div>
+  </body></html>`);
+  w.document.close();w.focus();w.print();
 }
 
 /* ---------- modal forms ---------- */
