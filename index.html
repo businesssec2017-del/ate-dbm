@@ -194,6 +194,7 @@ tr:last-child td{border-bottom:0}
       <button data-v="invoices">Invoices</button>
       <button data-v="receipts">Receipts</button>
       <button data-v="expenses">Expenses</button>
+      <button data-v="md">MD Report</button>
     </nav>
     <div class="sp"></div>
     <div class="who"><b id="whoEmail">—</b><span style="display:block;margin:6px 0 8px">Signed in</span><button class="btn sm" id="logoutBtn" style="width:100%">Sign out</button></div>
@@ -214,7 +215,7 @@ const SB_URL='https://qnosbneuvvvqnkglmdoy.supabase.co';
 const SB_KEY='sb_publishable_-Hz-NEx1yOH8FpAk_X9SxQ_K9EJ88VG';
 const $=s=>document.querySelector(s);
 const S={token:localStorage.getItem('ate_token')||'',email:localStorage.getItem('ate_email')||''};
-const state={projects:[],budget:[],invoices:[],receipts:[],expenses:[],milestones:[],view:'dash',q:'',status:'All',openProject:null};
+const state={projects:[],budget:[],invoices:[],receipts:[],expenses:[],milestones:[],quotations:[],view:'dash',q:'',status:'All',openProject:null};
 
 const money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:0});
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -262,15 +263,16 @@ $('#logoutBtn').onclick=logout;
 
 /* ---------- data ---------- */
 async function loadAll(){
-  const [p,b,i,r,e,m]=await Promise.all([
+  const [p,b,i,r,e,m,q]=await Promise.all([
     api('projects?select=*&order=name.asc'),
     api('budget_lines?select=*&order=created_at.desc'),
     api('invoices?select=*&order=created_at.desc'),
     api('receipts?select=*&order=created_at.desc'),
     api('expenses?select=*&order=created_at.desc'),
     api('billing_milestones?select=*&order=seq.asc'),
+    api('quotations?select=*&order=created_at.desc'),
   ]);
-  state.projects=p||[];state.budget=b||[];state.invoices=i||[];state.receipts=r||[];state.expenses=e||[];state.milestones=m||[];
+  state.projects=p||[];state.budget=b||[];state.invoices=i||[];state.receipts=r||[];state.expenses=e||[];state.milestones=m||[];state.quotations=q||[];
 }
 const projName=id=>{const p=state.projects.find(x=>x.id===id);return p?p.name:'—';};
 const msOf=id=>state.milestones.filter(m=>m.project_id===id).sort((a,b)=>a.seq-b.seq);
@@ -311,7 +313,8 @@ const TITLES={
   budget:['Budget & Costing','Approved budget vs actual cost by category'],
   invoices:['Invoices','Invoices and milestones raised'],
   receipts:['Receipts','Payments received against invoices'],
-  expenses:['Expenses','Approved project spending']
+  expenses:['Expenses','Approved project spending'],
+  md:['MD Report','KPSR Sir requirements — weekly money collection report']
 };
 function render(){
   const v=state.view;
@@ -326,7 +329,7 @@ function render(){
     expenses:'<button class="btn sm" onclick="openExpense()">+ Add expense</button>'
   }[v]||'';
   $('#viewActions').innerHTML=actions;
-  $('#view').innerHTML=({dash:viewDash,projects:viewProjects,billing:viewBilling,budget:viewBudget,invoices:viewInvoices,receipts:viewReceipts,expenses:viewExpenses})[v]();
+  $('#view').innerHTML=({dash:viewDash,projects:viewProjects,billing:viewBilling,budget:viewBudget,invoices:viewInvoices,receipts:viewReceipts,expenses:viewExpenses,md:viewMD})[v]();
 }
 
 function viewDash(){
@@ -481,6 +484,165 @@ function viewExpenses(){
       <td><span class="badge ${e.approval_status==='Approved'?'b-ok':'b-warn'}">${esc(e.approval_status)}</span></td>
       <td><button class="btn ghost sm" onclick="openExpense(${e.id})">Edit</button> <button class="btn danger sm" onclick="delRow('expenses',${e.id})">Del</button></td>
     </tr>`).join('')}</tbody></table></div></div>`;
+}
+
+/* ---------- MD Report (KPSR Sir requirements) ---------- */
+function mdMoney(n){return money(n);}
+function mdWeeks(){
+  // last 8 ISO weeks ending Sunday
+  const out=[];const now=new Date();
+  for(let k=0;k<8;k++){
+    const d=new Date(now);d.setDate(d.getDate()-7*k);
+    const day=(d.getDay()+6)%7; // Monday=0
+    const end=new Date(d);end.setDate(d.getDate()+(6-day));
+    const start=new Date(end);start.setDate(end.getDate()-6);
+    const iso=x=>x.toISOString().slice(0,10);
+    out.push({label:iso(start)+' → '+iso(end),start:iso(start),end:iso(end)});
+  }
+  return out.reverse();
+}
+function mdProjected(p){
+  // projection: remaining to-bill % of contract value
+  const b=billingOf(p.id);
+  const cv=Number(p.contract_value||0);
+  const toBillPct=b.left!=null&&b.total?b.left:0;
+  return {cv,toBillPct,proj:cv*toBillPct/100};
+}
+function viewMD(){
+  const weeks=mdWeeks();
+  const t=totals();
+  const active=state.projects.filter(p=>p.status==='Active'||p.status==='Planning');
+  const projRows=active.map(p=>{const m=mdProjected(p);return {p,...m};});
+  const projTotal=projRows.reduce((s,r)=>s+r.proj,0);
+
+  // collection vs achieved: receipts vs invoiced per project
+  const collRows=state.projects.map(p=>{
+    const inv=state.invoices.filter(i=>i.project_id===p.id).reduce((s,i)=>s+Number(i.amount||0)+Number(i.tax||0),0);
+    const rec=state.receipts.filter(r=>r.project_id===p.id).reduce((s,r)=>s+Number(r.amount||0),0);
+    const b=billingOf(p.id);
+    const achieved=b.total?b.billed:0;
+    return {p,inv,rec,achieved,gap:inv-rec};
+  }).filter(x=>x.inv||x.rec||x.achieved);
+
+  // deliverables needed to hit collection target = unbilled milestones
+  const delivRows=[];
+  state.projects.forEach(p=>{
+    msOf(p.id).filter(m=>m.status!=='billed').forEach(m=>delivRows.push({p,m}));
+  });
+
+  // stage-wise delivery vs billing milestones
+  const stageRows=state.projects.filter(p=>msOf(p.id).length).map(p=>{
+    const ms=msOf(p.id);
+    const billed=ms.filter(m=>m.status==='billed').length;
+    const pending=ms.filter(m=>m.status==='pending').length;
+    const left=ms.filter(m=>m.status==='not_started').length;
+    const b=billingOf(p.id);
+    return {p,n:ms.length,billed,pending,left,billedPct:b.source==='K'?b.billed:null};
+  });
+
+  // cost of production & profit per project
+  const costRows=state.projects.map(p=>{
+    const bud=Number(p.approved_budget||0);
+    const actual=state.budget.filter(b=>b.project_id===p.id).reduce((s,b)=>s+Number(b.actual_cost||0),0)
+      +state.expenses.filter(e=>e.project_id===p.id).reduce((s,e)=>s+Number(e.amount||0)+Number(e.tax||0),0);
+    const inv=state.invoices.filter(i=>i.project_id===p.id).reduce((s,i)=>s+Number(i.amount||0)+Number(i.tax||0),0);
+    const rec=state.receipts.filter(r=>r.project_id===p.id).reduce((s,r)=>s+Number(r.amount||0),0);
+    const cv=Number(p.contract_value||0);
+    return {p,bud,actual,inv,rec,cv,profit:cv-actual,marginPct:cv?(cv-actual)/cv*100:0};
+  }).filter(x=>x.bud||x.actual||x.cv);
+
+  // cost breakdown categories
+  const catMap={};
+  state.expenses.forEach(e=>{const k=e.category||'Uncategorised';catMap[k]=(catMap[k]||0)+Number(e.amount||0)+Number(e.tax||0);});
+  state.budget.forEach(b=>{const k=b.category||'Uncategorised';catMap[k]=(catMap[k]||0)+Number(b.actual_cost||0);});
+  const catRows=Object.entries(catMap).sort((a,b)=>b[1]-a[1]);
+  const catTotal=catRows.reduce((s,c)=>s+c[1],0)||1;
+
+  // quotations -> scope matrix -> SOW
+  const qRows=state.quotations;
+  const sowTypes={};
+  qRows.forEach(q=>{const k=q.sow_type||'Unspecified';(sowTypes[k]=sowTypes[k]||[]).push(q);});
+
+  const kpi=(l,v,s,cls='')=>`<div class="kpi ${cls}"><small>${l}</small><b>${v}</b><span>${s}</span></div>`;
+  const projCollected=state.receipts.reduce((s,r)=>s+Number(r.amount||0),0);
+
+  return `<div class="kpis six">
+    ${kpi('Projected collection',mdMoney(projTotal),'To-bill % × contract value')}
+    ${kpi('Collected to date',mdMoney(projCollected),projCollected?'Receipts booked':'No receipts yet',projCollected?'good':'')}
+    ${kpi('Invoiced',mdMoney(t.invoiced),'Including tax')}
+    ${kpi('Outstanding',mdMoney(t.outstanding),'Invoiced less received',t.outstanding>0?'warn':'good')}
+    ${kpi('Cost of production',mdMoney(t.spend),'Actuals across projects')}
+    ${kpi('Profit (contract − cost)',mdMoney(state.projects.reduce((s,p)=>s+Number(p.contract_value||0),0)-t.spend),'Across all projects')}
+  </div>
+
+  <div class="card"><h3>1 · Projection of money to be collected</h3>
+    <p class="empty" style="padding:0 0 10px">Remaining to-be-billed % (column L) × contract value, per active project.</p>
+    <div style="overflow:auto"><table>
+      <thead><tr><th>Project</th><th class="num">Contract value</th><th class="num">To be billed %</th><th class="num">Projected collection</th></tr></thead>
+      <tbody>${projRows.map(r=>`<tr><td>${esc(r.p.name)}</td><td class="num">${mdMoney(r.cv)}</td><td class="num">${pct(r.toBillPct)}</td><td class="num"><b>${mdMoney(r.proj)}</b></td></tr>`).join('')||'<tr><td colspan="4" class="empty">No active projects with contract values yet.</td></tr>'}</tbody>
+    </table></div></div>
+
+  <div class="card"><h3>2 · Collection vs achieved</h3>
+    <div style="overflow:auto"><table>
+      <thead><tr><th>Project</th><th class="num">Achieved (billed %)</th><th class="num">Invoiced</th><th class="num">Collected</th><th class="num">Gap</th></tr></thead>
+      <tbody>${collRows.map(r=>`<tr><td>${esc(r.p.name)}</td><td class="num">${r.achieved?pct(r.achieved):'—'}</td><td class="num">${mdMoney(r.inv)}</td><td class="num">${mdMoney(r.rec)}</td><td class="num">${r.gap>0?`<span class="badge b-warn">${mdMoney(r.gap)}</span>`:`<span class="badge b-ok">${mdMoney(r.gap)}</span>`}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">No invoices or receipts recorded yet.</td></tr>'}</tbody>
+    </table></div></div>
+
+  <div class="card"><h3>3 · Deliverables needed to hit the billing requirement</h3>
+    <p class="empty" style="padding:0 0 10px">Every unbilled milestone, by project — these are the deliverables to complete to raise the next bills.</p>
+    <div style="overflow:auto;max-height:340px"><table>
+      <thead><tr><th>Project</th><th class="num">%</th><th>Deliverable / milestone</th><th>Status</th></tr></thead>
+      <tbody>${delivRows.map(r=>`<tr><td>${esc(r.p.name)}</td><td class="num">${pct(r.m.pct)}</td><td>${esc(r.m.description||'—')}</td><td><span class="badge ${r.m.status==='pending'?'b-warn':'b-mut'}">${r.m.status==='pending'?'In progress':'Not started'}</span></td></tr>`).join('')||'<tr><td colspan="4" class="empty">All milestones billed.</td></tr>'}</tbody>
+    </table></div></div>
+
+  <div class="card"><h3>4 · Billing stage-wise delivery module</h3>
+    <div style="overflow:auto"><table>
+      <thead><tr><th>Project</th><th class="num">Stages</th><th class="num">Billed</th><th class="num">In progress</th><th class="num">Not started</th><th class="num">Billed % (Col K)</th></tr></thead>
+      <tbody>${stageRows.map(r=>`<tr><td>${esc(r.p.name)}</td><td class="num">${r.n}</td><td class="num">${r.billed}</td><td class="num">${r.pending}</td><td class="num">${r.left}</td><td class="num">${r.billedPct!=null?pct(r.billedPct):'—'}</td></tr>`).join('')||'<tr><td colspan="6" class="empty">No milestone data.</td></tr>'}</tbody>
+    </table></div></div>
+
+  <div class="card"><h3>5 · Cost of production &amp; profit of each project</h3>
+    <div style="overflow:auto"><table>
+      <thead><tr><th>Project</th><th class="num">Contract value</th><th class="num">Approved budget</th><th class="num">Actual cost</th><th class="num">Profit</th><th class="num">Margin</th></tr></thead>
+      <tbody>${costRows.map(r=>`<tr><td>${esc(r.p.name)}</td><td class="num">${mdMoney(r.cv)}</td><td class="num">${mdMoney(r.bud)}</td><td class="num">${mdMoney(r.actual)}</td><td class="num"><b style="color:${r.profit>=0?'var(--success)':'var(--danger)'}">${mdMoney(r.profit)}</b></td><td class="num">${r.cv?pct(r.marginPct):'—'}</td></tr>`).join('')||'<tr><td colspan="6" class="empty">No cost data yet.</td></tr>'}</tbody>
+    </table></div></div>
+
+  <div class="card"><h3>5a · Cost breakdown</h3>
+    <p class="empty" style="padding:0 0 10px">Salary, office admin, travel (paid by company) and individual spends (phone etc.) are entered as expenses with these categories.</p>
+    ${catRows.length?catRows.map(([k,v])=>`<div class="row" style="margin-bottom:8px;align-items:center"><span style="width:220px;font-size:13px">${esc(k)}</span><div class="bar" style="flex:1"><i style="width:${Math.round(v/catTotal*100)}%"></i></div><b style="width:130px;text-align:right;font-variant-numeric:tabular-nums">${mdMoney(v)}</b></div>`).join(''):'<div class="empty">No expenses recorded yet. Add them in Expenses with categories like Salary, Office Admin, Travel, Phone.</div>'}
+  </div>
+
+  <div class="card"><h3>6 · Quotation → Scope matrix → SOW types</h3>
+    <div class="row" style="justify-content:space-between;margin-bottom:10px">
+      <span class="empty" style="padding:0">Each quotation line carries a scope item and its SOW type.</span>
+      <button class="btn sm" onclick="openQuotation()">+ Add quotation line</button>
+    </div>
+    ${qRows.length?`<div style="overflow:auto"><table>
+      <thead><tr><th>Project</th><th>Quotation</th><th>Scope item</th><th>SOW type</th><th class="num">Amount</th><th>Status</th><th></th></tr></thead>
+      <tbody>${qRows.map(q=>`<tr><td>${esc(projName(q.project_id))}</td><td>${esc(q.quotation_no||'—')}</td><td>${esc(q.scope_item)}</td><td><span class="badge b-mut">${esc(q.sow_type||'—')}</span></td><td class="num">${mdMoney(q.amount)}</td><td><span class="badge ${q.status==='Approved'?'b-ok':q.status==='Submitted'?'b-warn':'b-mut'}">${esc(q.status)}</span></td><td><button class="btn ghost sm" onclick="openQuotation(${q.id})">Edit</button> <button class="btn danger sm" onclick="delRow('quotations',${q.id})">Del</button></td></tr>`).join('')}</tbody>
+    </table></div>
+    <h3 style="margin-top:16px">SOW type matrix</h3>
+    <div style="overflow:auto"><table>
+      <thead><tr><th>SOW type</th><th class="num">Lines</th><th class="num">Total value</th></tr></thead>
+      <tbody>${Object.entries(sowTypes).map(([k,arr])=>`<tr><td><b>${esc(k)}</b></td><td class="num">${arr.length}</td><td class="num">${mdMoney(arr.reduce((s,q)=>s+Number(q.amount||0),0))}</td></tr>`).join('')}</tbody>
+    </table></div>`:'<div class="empty">No quotation lines yet. Add scope items per quotation, each tagged with its SOW type (e.g. HVAC design, Electrical design, Green building, Site supervision).</div>'}
+  </div>`;
+}
+
+function openQuotation(id){
+  const qt=state.quotations.find(x=>x.id===id)||{};
+  modal(id?'Edit quotation line':'Add quotation line',`
+    <label class="f"><span>Project</span><select class="i" id="q_proj">${projOpts(qt.project_id)}</select></label>
+    <div class="grid2">${fld('q_no','Quotation number',qt.quotation_no||'')}${fld('q_date','Quotation date',qt.quotation_date||'','date')}
+    ${fld('q_scope','Scope item',qt.scope_item||'','text','required')}${fld('q_sow','SOW type',qt.sow_type||'')}
+    ${num('q_amt','Amount (INR)',qt.amount||0)}</div>
+    <label class="f"><span>Status</span><select class="i" id="q_status">${['Draft','Submitted','Approved','Rejected'].map(s=>`<option ${qt.status===s?'selected':''}>${s}</option>`).join('')}</select></label>
+    <label class="f"><span>Remarks</span><textarea class="i" id="q_rem" rows="2">${esc(qt.remarks||'')}</textarea></label>
+    <div class="row" style="margin-top:16px"><button class="btn" style="width:auto;padding:0 18px" onclick="saveQuotation(${id||'null'})">Save</button><button class="btn ghost" onclick="closeModal()">Cancel</button></div>
+    <div id="mErr" class="err hide"></div>`);
+}
+async function saveQuotation(id){
+  await save('quotations',id,{project_id:Number($('#q_proj').value),quotation_no:$('#q_no').value.trim()||null,quotation_date:$('#q_date').value||null,scope_item:$('#q_scope').value.trim(),sow_type:$('#q_sow').value.trim()||null,amount:Number($('#q_amt').value||0),status:$('#q_status').value,remarks:$('#q_rem').value.trim()||null});
 }
 
 /* ---------- modal forms ---------- */
