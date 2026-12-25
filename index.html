@@ -129,6 +129,13 @@ tr:last-child td{border-bottom:0}
 .gauge small{display:block;margin-top:8px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 .gauge span{display:block;margin-top:2px;font-size:11px;color:var(--muted)}
 .ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.sbar-list{display:flex;flex-direction:column;gap:8px}
+.sbar{display:flex;align-items:center;gap:10px;font-size:12px}
+.sbar-name{width:190px;flex:0 0 190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}
+.sbar-track{flex:1;height:8px;border-radius:999px;background:#e6ebf0;overflow:hidden}
+.sbar-track>i{display:block;height:100%;border-radius:999px;background:#d97706}
+.sbar-val{width:96px;flex:0 0 96px;text-align:right;font-variant-numeric:tabular-nums;color:var(--navy);font-weight:600}
+@media(max-width:620px){.sbar-name{width:110px;flex-basis:110px}.sbar-val{width:78px;flex-basis:78px}}
 .ms{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;margin-bottom:6px;background:#fff}
 .ms .p{width:52px;text-align:right;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
 .ms .d{flex:1;font-size:13px}
@@ -438,6 +445,15 @@ function viewActivity(){
     </tr>`).join('')}</tbody></table></div></div>`;
 }
 
+function avgBudgetUsed(){
+  const rows=state.projects.map(p=>budgetOf(p.id)).filter(b=>b.approved>0);
+  if(!rows.length)return {avg:null,n:0,total:state.projects.length};
+  return {avg:Math.round(rows.reduce((s,b)=>s+b.used,0)/rows.length),n:rows.length,total:state.projects.length};
+}
+function spendByProject(){
+  return state.projects.map(p=>({p,actual:budgetOf(p.id).actual}))
+    .filter(x=>x.actual>0).sort((a,b)=>b.actual-a.actual);
+}
 function viewDash(){
   const t=totals();
   const all=state.milestones;
@@ -467,6 +483,11 @@ function viewDash(){
         <div><small>To claim</small><b>${b.total?pct(b.left):'—'}</b></div>
       </div>
       <div class="bar"><i class="${pctv>=100?'':''}" style="width:${Math.min(100,pctv)}%"></i></div>
+      ${(()=>{const bg=budgetOf(p.id);const u=bg.used;
+        return `<div style="margin-top:12px">
+          <div class="row" style="justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:4px"><span>Budget used</span><span>${u==null?'not set':u+'%'}</span></div>
+          <div class="bar"><i class="${u>100?'bad':u>=80?'warn':''}" style="width:${Math.min(100,u||0)}%"></i></div>
+        </div>`;})()}
       <div class="row" style="margin-top:10px;justify-content:space-between">
         <span class="badge ${p.status==='Active'?'b-ok':p.status==='On Hold'?'b-warn':'b-mut'}">${esc(p.status||'—')}</span>
         <button class="btn ghost sm" onclick="openProjectBilling(${p.id})">Billing detail</button>
@@ -487,6 +508,18 @@ function viewDash(){
     <div class="kpi ${budgetTotals().over?'bad':'good'}"><small>Over budget</small><b>${budgetTotals().over}</b><span>projects above 100%</span></div>
     <div class="kpi ${budgetTotals().watch?'warn':'good'}"><small>To watch</small><b>${budgetTotals().watch}</b><span>80–100% used</span></div>
   </div>
+  ${(()=>{const a=avgBudgetUsed();const s=spendByProject();const max=s.length?Math.max(...s.map(x=>x.actual),1):1;
+    return `<div class="card" style="margin-bottom:16px">
+      <div class="row" style="justify-content:space-between;margin-bottom:12px">
+        <h3 style="margin:0">Portfolio</h3>
+        <span class="badge b-mut">Avg budget used ${a.avg==null?'—':a.avg+'% ('+a.n+' of '+a.total+' budgeted)'}</span>
+      </div>
+      ${s.length?`<div class="sbar-list">${s.map(x=>`<div class="sbar">
+        <span class="sbar-name" title="${esc(x.p.name)}">${esc(x.p.name)}</span>
+        <div class="sbar-track"><i style="width:${Math.max(2,Math.round(x.actual/max*100))}%"></i></div>
+        <span class="sbar-val">${money(x.actual)}</span>
+      </div>`).join('')}</div>`:'<div class="empty">No spend recorded yet.</div>'}
+    </div>`;})()}
   <div class="card">
     <div class="row" style="justify-content:space-between;margin-bottom:12px">
       <h3 style="margin:0">Projects</h3>
@@ -495,6 +528,7 @@ function viewDash(){
         <select class="i" style="margin:0;height:38px;width:150px" onchange="state.status=this.value;render()">${statuses.map(s=>`<option ${state.status===s?'selected':''}>${s}</option>`).join('')}</select>
       </div>
     </div>
+    <div class="empty" style="padding:0 0 12px">${list.length} of ${state.projects.length} shown</div>
     <div class="pgrid">${cards||'<div class="empty">No projects match.</div>'}</div>
   </div>`;
 }
