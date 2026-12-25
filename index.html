@@ -613,11 +613,33 @@ function csvEscape(v){
 }
 function downloadCsv(name,rows){
   const csv=rows.map(r=>r.map(csvEscape).join(',')).join('\r\n');
-  const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'});
+  const data='data:text/csv;charset=utf-8,'+encodeURIComponent('\ufeff'+csv);
+  const w=window.open('','_blank');
+  if(w){
+    const head=rows[0]||[];
+    const body=rows.slice(1);
+    w.document.write(`<!doctype html><html><head><title>${esc(name)}</title><style>
+      body{font-family:'Segoe UI',Arial,sans-serif;font-size:12px;color:#2B2F33;margin:0;padding:18px;background:#fff}
+      h1{font-size:15px;color:#0D1B2A;margin:0 0 4px}
+      p{color:#5A6470;font-size:11px;margin:0 0 12px}
+      a.btn{display:inline-block;background:#1F7A4D;color:#fff;text-decoration:none;padding:8px 14px;border-radius:6px;font-weight:600;font-size:12px}
+      table{border-collapse:collapse;font-size:10.5px;margin-top:14px;width:100%}
+      th,td{border:1px solid #CBD5E1;padding:4px 6px;text-align:left}
+      th{background:#0D1B2A;color:#fff;font-weight:600;font-size:10px}
+    </style></head><body>
+    <h1>${esc(name)}</h1>
+    <p>${body.length} rows · generated ${today()}</p>
+    <a class="btn" href="${data}" download="${esc(name)}">Download CSV</a>
+    <table><thead><tr>${head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead>
+    <tbody>${body.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>
+    </body></html>`);
+    w.document.close();
+    return;
+  }
   const a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);a.download=name;
+  a.href=data;a.download=name;
   document.body.appendChild(a);a.click();
-  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);
+  setTimeout(()=>a.remove(),1000);
 }
 function exportPortfolioCsv(){
   const rows=[['Project','Client','Lead','Status','Contract value','Approved budget','Actual spend','Budget used %','Billed %','To claim %','Invoiced','Received','Outstanding']];
