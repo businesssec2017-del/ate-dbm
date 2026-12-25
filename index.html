@@ -122,6 +122,13 @@ tr:last-child td{border-bottom:0}
 .ring{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--navy);background:conic-gradient(var(--accent) var(--p,0%),#e6ebf0 0);position:relative;flex:none}
 .ring:after{content:"";position:absolute;inset:5px;border-radius:50%;background:#fff}
 .ring span{position:relative;z-index:1}
+.gauge{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 10px;text-align:center}
+.gwrap{position:relative;width:96px;height:96px;margin:0 auto}
+.gwrap svg{position:absolute;inset:0;width:100%;height:100%}
+.gwrap b{position:absolute;inset:0;display:grid;place-items:center;font-size:17px;font-variant-numeric:tabular-nums}
+.gauge small{display:block;margin-top:8px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.gauge span{display:block;margin-top:2px;font-size:11px;color:var(--muted)}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
 .ms{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;margin-bottom:6px;background:#fff}
 .ms .p{width:52px;text-align:right;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
 .ms .d{flex:1;font-size:13px}
@@ -472,6 +479,12 @@ function viewDash(){
     <div class="kpi"><small>Invoiced</small><b>${money(t.invoiced)}</b><span>Including tax</span></div>
     <div class="kpi ${t.outstanding>0?'warn':'good'}"><small>Outstanding</small><b>${money(t.outstanding)}</b><span>Invoiced less received</span></div>
   </div>
+  <div class="kpis six" style="margin-top:-8px">
+    <div class="kpi ${budgetTotals().used==null?'':budgetTotals().used>100?'bad':budgetTotals().used>=80?'warn':'good'}"><small>Budget used</small><b>${budgetTotals().used==null?'—':budgetTotals().used+'%'}</b><span>${money(budgetTotals().actual)} of ${money(budgetTotals().approved)}</span></div>
+    <div class="kpi"><small>Budget set</small><b>${budgetTotals().count}</b><span>projects with a budget</span></div>
+    <div class="kpi ${budgetTotals().over?'bad':'good'}"><small>Over budget</small><b>${budgetTotals().over}</b><span>projects above 100%</span></div>
+    <div class="kpi ${budgetTotals().watch?'warn':'good'}"><small>To watch</small><b>${budgetTotals().watch}</b><span>80–100% used</span></div>
+  </div>
   <div class="card">
     <div class="row" style="justify-content:space-between;margin-bottom:12px">
       <h3 style="margin:0">Projects</h3>
@@ -522,6 +535,14 @@ function openProjectBilling(id){
       <div class="kpi warn"><small>Pending</small><b>${pct(b.pending)}</b></div>
       <div class="kpi"><small>To claim</small><b>${pct(b.left)}</b></div>
     </div>
+    ${(()=>{const bg=budgetOf(id);return bg.approved>0?`<div class="card" style="margin:0 0 14px;padding:12px">
+      <div class="row" style="justify-content:space-between;align-items:center">
+        <div>${gauge(bg.used,'Budget used',money(bg.actual)+' of '+money(bg.approved))}</div>
+        <div style="flex:1;padding-left:16px">
+          <div class="bar"><i class="${bg.used>100?'bad':bg.used>=80?'warn':''}" style="width:${Math.min(100,bg.used||0)}%"></i></div>
+          <p style="margin:8px 0 0;font-size:12px;color:var(--muted)">Approved ${money(bg.approved)} · Actual ${money(bg.actual)} · Balance ${money(bg.approved-bg.actual)}</p>
+        </div>
+      </div></div>`:'';})()}
     <div style="max-height:46vh;overflow:auto">${ms.map(m=>`<div class="ms ${m.status}">
       <div class="p">${pct(m.pct)}</div><div class="d">${esc(m.description||'—')}</div>
       <div class="s ${m.status}">${m.status==='billed'?'Billed':m.status==='pending'?'Pending':'Not started'}</div>
@@ -535,9 +556,61 @@ async function cycleMs(id){
   try{await api('billing_milestones?id=eq.'+id,{method:'PATCH',body:{status:next}});await loadAll();openProjectBilling(m.project_id);render();}catch(e){alert(e.message);}
 }
 
+/* ---------- budget gauge ---------- */
+function budgetOf(id){
+  const p=state.projects.find(x=>x.id===id)||{};
+  const lines=state.budget.filter(b=>b.project_id===id);
+  const lineApproved=lines.reduce((s,b)=>s+Number(b.approved_budget||0),0);
+  const approved=lineApproved>0?lineApproved:Number(p.approved_budget||0);
+  const actual=lines.reduce((s,b)=>s+Number(b.actual_cost||0),0)
+    +state.expenses.filter(e=>e.project_id===id).reduce((s,e)=>s+Number(e.amount||0)+Number(e.tax||0),0);
+  const used=approved>0?Math.round(actual/approved*100):null;
+  return {approved,actual,used};
+}
+function budgetTotals(){
+  const rows=state.projects.map(p=>budgetOf(p.id)).filter(b=>b.approved>0);
+  const approved=rows.reduce((s,b)=>s+b.approved,0);
+  const actual=rows.reduce((s,b)=>s+b.actual,0);
+  return {
+    approved,actual,count:rows.length,
+    used:approved>0?Math.round(actual/approved*100):null,
+    over:rows.filter(b=>b.used!=null&&b.used>100).length,
+    watch:rows.filter(b=>b.used!=null&&b.used>=80&&b.used<=100).length
+  };
+}
+function gauge(used,label,sub){
+  const p=used==null?0:Math.max(0,Math.min(100,used));
+  const r=42,c=2*Math.PI*r,sweep=c*0.75,filled=(p/100)*sweep;
+  const color=used==null?'#94a3b8':used>100?'#B91C1C':used>=80?'#B45309':'#1F7A4D';
+  const text=used==null?'—':used+'%';
+  return `<div class="gauge">
+    <div class="gwrap"><svg viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="${r}" fill="none" stroke="#e6ebf0" stroke-width="10" stroke-dasharray="${sweep} ${c}" transform="rotate(135 50 50)"/>
+      ${filled>0?`<circle cx="50" cy="50" r="${r}" fill="none" stroke="${color}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${filled} ${c}" transform="rotate(135 50 50)"/>`:''}
+    </svg><b style="color:${color}">${text}</b></div>
+    <small>${esc(label)}</small>${sub?`<span>${esc(sub)}</span>`:''}
+  </div>`;
+}
 function viewBudget(){
-  if(!state.budget.length)return '<div class="card"><div class="empty">No budget lines yet.</div></div>';
-  return `<div class="card"><div style="overflow:auto"><table>
+  const withBudget=state.projects.map(p=>({p,b:budgetOf(p.id)})).filter(x=>x.b.approved>0);
+  const totApproved=withBudget.reduce((s,x)=>s+x.b.approved,0);
+  const totActual=withBudget.reduce((s,x)=>s+x.b.actual,0);
+  const totUsed=totApproved>0?Math.round(totActual/totApproved*100):null;
+  const over=withBudget.filter(x=>x.b.used!=null&&x.b.used>100).length;
+  const watch=withBudget.filter(x=>x.b.used!=null&&x.b.used>=80&&x.b.used<=100).length;
+  const gauges=`<div class="card" style="margin-bottom:16px">
+    <div class="row" style="justify-content:space-between;margin-bottom:14px">
+      <h3 style="margin:0">Budget used</h3>
+      <span class="badge ${over?'b-bad':watch?'b-warn':'b-ok'}">${over?over+' over budget':watch?watch+' to watch':'Within budget'}</span>
+    </div>
+    <div class="ggrid">
+      ${gauge(totUsed,'All projects',money(totActual)+' of '+money(totApproved))}
+      ${withBudget.slice().sort((a,b)=>(b.b.used||0)-(a.b.used||0)).map(x=>gauge(x.b.used,x.p.name,money(x.b.actual)+' of '+money(x.b.approved))).join('')}
+    </div>
+    ${withBudget.length?'':'<div class="empty">No project has an approved budget set yet.</div>'}
+  </div>`;
+  if(!state.budget.length)return gauges+'<div class="card"><div class="empty">No budget lines yet.</div></div>';
+  return gauges+`<div class="card"><div style="overflow:auto"><table>
     <thead><tr><th>Project</th><th>Category</th><th>Description</th><th class="num">Estimate</th><th class="num">Approved</th><th class="num">Actual</th><th class="num">Balance</th><th>Status</th><th></th></tr></thead>
     <tbody>${state.budget.map(b=>`<tr>
       <td>${esc(projName(b.project_id))}</td><td>${esc(b.category)}</td><td>${esc(b.description||'')}</td>
