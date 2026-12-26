@@ -178,6 +178,13 @@ tr:last-child td{border-bottom:0}
   .mtop{display:flex;align-items:center;gap:10px}
   .mtop h1{font-size:19px}
   #menuBtn{display:inline-flex}
+  /* Header on phones: stack the action button under the title so a long
+     title and "+ New project" do not fight for the same row. */
+  header.top{flex-wrap:wrap;align-items:flex-start;gap:10px;margin-bottom:14px}
+  header.top .mtop+div,header.top>#viewActions{flex:0 0 100%}
+  header.top #viewActions{display:flex;gap:8px}
+  header.top #viewActions .btn{width:auto;padding:0 14px}
+  header.top p{margin-top:2px}
   nav button{width:100%;padding:9px 12px;font-size:13px}
   body.nav-open{overflow:hidden}
   .pcard .row{flex-wrap:nowrap}
