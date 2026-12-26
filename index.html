@@ -189,8 +189,9 @@ tr:last-child td{border-bottom:0}
   body.nav-open{overflow:hidden}
   .pcard .row{flex-wrap:nowrap}
   .pcard .row>div:first-child{min-width:0;flex:1}
-  .pcard h4{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .pcard .meta{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  /* Title wraps to two lines instead of cutting off a long project name. */
+  .pcard h4{white-space:normal;overflow:visible}
+  .pcard .meta{white-space:normal;overflow:visible}
   /* Reports: an 8-column table cannot fit 390px, so phones get cards
      instead of a sideways-scrolling grid with the buttons off-screen. */
   .rtable{display:none}
@@ -212,6 +213,18 @@ tr:last-child td{border-bottom:0}
   .modal .kpi{padding:9px 10px}
   .modal .kpi small{font-size:9px;letter-spacing:.03em}
   .modal .kpi b{font-size:17px;margin-top:3px}
+  /* Dashboard on a phone: 10 KPI tiles at full size pushed the project list
+     far down, and the filters sat on the title row with a fixed 260px input. */
+  .kpis.six{gap:8px;margin-bottom:12px}
+  .kpis.six .kpi{padding:9px 10px}
+  .kpis.six .kpi small{font-size:9px;letter-spacing:.03em}
+  .kpis.six .kpi b{font-size:17px;margin-top:3px}
+  .kpis.six .kpi span{font-size:10px}
+  .dhead{flex-wrap:wrap;gap:8px}
+  .dfilter{flex:1 1 100%;flex-wrap:wrap;gap:8px}
+  .dfilter #q{flex:1 1 100%;width:100%!important;min-width:0}
+  .dfilter select{flex:1 1 100%;width:100%!important;min-width:0}
+  .pgrid{grid-template-columns:1fr;gap:10px}
 }
 /* Mobile login: the brand panel is hidden, so show a compact brand header
    above the form instead of dropping the identity entirely. */
@@ -672,10 +685,10 @@ function viewDash(){
         <span class="sbar-val">${money(x.actual)}</span>
       </div>`).join('')}</div>`:'<div class="empty">No spend recorded yet.</div>'}
     </div>`;})()}
-  <div class="card">
-    <div class="row" style="justify-content:space-between;margin-bottom:12px">
+  <div class="card dproj">
+    <div class="row dhead" style="justify-content:space-between;margin-bottom:12px">
       <h3 style="margin:0">Projects</h3>
-      <div class="row">
+      <div class="row dfilter">
         <input class="i" id="q" placeholder="Search projects by name, client, lead…" style="margin:0;height:38px;width:260px" value="${esc(state.q)}" oninput="state.q=this.value.toLowerCase();render();document.getElementById('q').focus()">
         <select class="i" style="margin:0;height:38px;width:150px" onchange="state.status=this.value;render()">${statuses.map(s=>`<option ${state.status===s?'selected':''}>${s}</option>`).join('')}</select>
       </div>
