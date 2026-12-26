@@ -178,6 +178,11 @@ tr:last-child td{border-bottom:0}
   .pcards{display:block}
   .pcards .pcard h4{white-space:normal;overflow:visible}
   .pcards .row{flex-wrap:wrap}
+  /* Modal: trim the padding so a tall dialog (billing detail) sits closer to
+     the fold on a phone; the overlay still scrolls when it overflows. */
+  .modal{padding:18px 10px}
+  .modal .box{padding:16px}
+  .modal .kpis{margin:10px 0}
 }
 /* Mobile login: the brand panel is hidden, so show a compact brand header
    above the form instead of dropping the identity entirely. */
