@@ -182,7 +182,12 @@ tr:last-child td{border-bottom:0}
      the fold on a phone; the overlay still scrolls when it overflows. */
   .modal{padding:18px 10px}
   .modal .box{padding:16px}
-  .modal .kpis{margin:10px 0}
+  /* The modal KPI tiles fell one per row (min 180px each) and pushed the
+     Close button off the fold; put the three side by side and shrink them. */
+  .modal .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+  .modal .kpi{padding:9px 10px}
+  .modal .kpi small{font-size:9px;letter-spacing:.03em}
+  .modal .kpi b{font-size:17px;margin-top:3px}
 }
 /* Mobile login: the brand panel is hidden, so show a compact brand header
    above the form instead of dropping the identity entirely. */
